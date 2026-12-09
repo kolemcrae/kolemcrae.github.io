@@ -71,22 +71,27 @@
                     <path d="M20,78 C105,20 175,134 270,72 C340,16 395,122 470,68 C495,55 515,82 535,78" stroke="#38bdf8" stroke-width="1.1" opacity="0.6" />
                 </g>
 
-                <!-- Whimsical Rocket Ship Cruising Above the Noise -->
-                <g transform="translate(68, 12) rotate(-14 32 22)">
-                    <g class="float-slow">
-                        <!-- Exhaust Flame -->
-                        <path d="M4,24 C-10,20 -14,25 -18,24 C-13,27 -9,31 4,28 Z" fill="#f97316" opacity="0.9" />
-                        <path d="M5,25 C-4,23 -7,26 -10,26 C-6,28 -3,29 5,27 Z" fill="#fbbf24" />
-                        <!-- Top & Bottom Fins -->
-                        <path d="M12,18 L4,10 L18,16 Z" fill="#f97316" />
-                        <path d="M12,32 L4,40 L18,34 Z" fill="#f97316" />
-                        <!-- Rocket Body -->
-                        <path d="M10,18 C22,13 38,14 52,25 C38,36 22,37 10,32 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
-                        <!-- Nose Cone Accent -->
-                        <path d="M39,17 C45,19 49,22 52,25 C49,28 45,31 39,33 C41,28 41,22 39,17 Z" fill="#f97316" />
-                        <!-- Porthole Window -->
-                        <circle cx="27" cy="25" r="4.8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
-                        <circle cx="28.5" cy="23.5" r="1.4" fill="#bae6fd" opacity="0.85" />
+                <!-- Whimsical Rocket Ship Cruising Above the Noise (Hidden Easter Egg Trigger) -->
+                <g id="hero-rocket-trigger" class="rocket-easter-egg" role="button" tabindex="0" aria-label="Launch Signal Runner" transform="translate(68, 12) rotate(-14 32 22)">
+                    <title>Launch Signal Runner</title>
+                    <g class="rocket-thrust">
+                        <g class="float-slow">
+                            <!-- Generous invisible click target -->
+                            <rect x="-20" y="6" width="80" height="40" fill="rgba(0,0,0,0)" pointer-events="all" />
+                            <!-- Exhaust Flame -->
+                            <path d="M4,24 C-10,20 -14,25 -18,24 C-13,27 -9,31 4,28 Z" fill="#f97316" opacity="0.9" />
+                            <path d="M5,25 C-4,23 -7,26 -10,26 C-6,28 -3,29 5,27 Z" fill="#fbbf24" />
+                            <!-- Top & Bottom Fins -->
+                            <path d="M12,18 L4,10 L18,16 Z" fill="#f97316" />
+                            <path d="M12,32 L4,40 L18,34 Z" fill="#f97316" />
+                            <!-- Rocket Body -->
+                            <path d="M10,18 C22,13 38,14 52,25 C38,36 22,37 10,32 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+                            <!-- Nose Cone Accent -->
+                            <path d="M39,17 C45,19 49,22 52,25 C49,28 45,31 39,33 C41,28 41,22 39,17 Z" fill="#f97316" />
+                            <!-- Porthole Window -->
+                            <circle cx="27" cy="25" r="4.8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+                            <circle cx="28.5" cy="23.5" r="1.4" fill="#bae6fd" opacity="0.85" />
+                        </g>
                     </g>
                 </g>
 
@@ -365,5 +370,6 @@
         </div>
     </main>
 
+    <script type="module" src="game/easter-egg.js"></script>
 </body>
 </html>

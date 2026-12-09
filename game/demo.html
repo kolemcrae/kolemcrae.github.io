@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGNAL RUNNER — Standalone Embed Demo</title>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      background: #11111b;
+      color: #cdd6f4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+    }
+    .bar {
+      width: min(960px, 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #9399b2;
+    }
+    .bar strong {
+      color: #89b4fa;
+      letter-spacing: 0.08em;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      border: 1px solid #313244;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: #89b4fa;
+      color: #89b4fa;
+    }
+    #stage {
+      width: min(960px, 100%);
+      aspect-ratio: 16 / 9;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #11111b;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .hint {
+      width: min(960px, 100%);
+      font-size: 12px;
+      color: #6c7086;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <span><strong>SIGNAL RUNNER</strong> // mountGame() DEMO HARNESS</span>
+    <div class="controls">
+      <button id="btn-toggle" type="button">Unmount</button>
+    </div>
+  </div>
+
+  <div id="stage"></div>
+
+  <div class="hint">
+    <span>WASD / Arrows: Fly &middot; Space / Shift: Phase Boost &middot; P: Pause &middot; R: Restart</span>
+    <span>Touch / Mouse: Drag to fly &middot; Double-tap / Right-click: Boost</span>
+  </div>
+
+  <script type="module">
+    import { mountGame } from './index.js';
+
+    const stage = document.getElementById('stage');
+    const toggleBtn = document.getElementById('btn-toggle');
+    let handle = mountGame(stage);
+
+    toggleBtn.addEventListener('click', () => {
+      if (handle) {
+        handle.unmount();
+        handle = null;
+        toggleBtn.textContent = 'Mount';
+      } else {
+        handle = mountGame(stage);
+        toggleBtn.textContent = 'Unmount';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -745,3 +745,20 @@ body.subpage-layout .exhibit-tile .tile-text p {
         gap: 8px;
     }
 }
+
+/* --- Hidden Rocket Ship Easter Egg Trigger --- */
+.rocket-easter-egg {
+    cursor: pointer;
+    outline: none;
+}
+
+.rocket-thrust {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+.rocket-easter-egg:hover .rocket-thrust,
+.rocket-easter-egg:focus-visible .rocket-thrust {
+    transform: translateX(7px);
+    filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.65))
+            drop-shadow(0 0 12px rgba(56, 189, 248, 0.35));
+}
