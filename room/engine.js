@@ -203,10 +203,195 @@
     playShadesDing() {},
     playRadioStatic() {},
     playRadioLock() {},
+    playSqueak() {},
+    playSip() {},
+    playSpin() {},
     togglePodMusic: () => false,
     stopPodMusic() {},
     isPodMusicPlaying: () => false,
   };
+
+  // Pure-fun, non-puzzle odd item-on-prop reactions ("<itemId>+<hotspotId>")
+  const ITEM_PROP_GAGS = {
+    'umbrella+monster_slippers': {
+      sfx: 'squeak',
+      line: 'Poked the monster slippers with the umbrella tip. They didn’t bite back, which honestly feels like a missed opportunity.',
+    },
+    'wrench+monster_slippers': {
+      sfx: 'click',
+      line: 'Tightening fuzzy monster slippers is not covered under standard pod-maintenance protocol.',
+    },
+    'glow_vial+monster_slippers': {
+      line: 'Tempting—glow-in-the-dark monster slippers would slap at 2 AM—but I probably shouldn’t spill lab phosphor on the rug.',
+    },
+    'faded_stars+monster_slippers': {
+      sfx: 'click',
+      line: 'Balanced a tiny plastic star on the left slipper’s forehead. Very distinguished.',
+    },
+    'glow_stars+monster_slippers': {
+      sfx: 'click',
+      line: 'Wait—save the supercharged stars for up near the ceiling! Though the slipper did look briefly magical.',
+    },
+    'umbrella+vinyl_crate': {
+      sfx: 'click',
+      line: 'Used the curved umbrella handle to flip through the vinyl sleeves hands-free. Peak laziness unlocked.',
+    },
+    'wrench+vinyl_crate': {
+      line: 'Never bring a steel wrench near mint-condition 12-inch vinyl. That’s a felony in at least three record stores.',
+    },
+    'glow_vial+coffee_mug': {
+      line: 'Absolutely NOT making radioactive espresso. ...Wait, how much caffeine is in cyan phosphor? No, bad brain. Stop.',
+    },
+    'wrench+coffee_mug': {
+      sfx: 'sip',
+      line: 'Stirred the coffee with an open-end steel wrench. Tastes faintly of machine oil and questionable life choices.',
+    },
+    'umbrella+coffee_mug': {
+      line: 'Dipped the umbrella tip into hot coffee? What am I, inventing the world’s worst cocktail?',
+    },
+    'wrench+wall_clock': {
+      sfx: 'clang',
+      line: 'Gave the clock gears a gentle whack with the wrench. The minute hand ticked to 10:11... then immediately snapped stubbornly back to 10:10.',
+    },
+    'umbrella+wall_clock': {
+      sfx: 'click',
+      line: 'Poked the minute hand with the umbrella. The clock refused to budge out of pure spite.',
+    },
+    'umbrella+teddy_bear': {
+      sfx: 'squeak',
+      line: 'Held the umbrella politely over the teddy bear. Sure, we’re indoors, but chivalry isn’t dead.',
+    },
+    'glow_vial+teddy_bear': {
+      line: 'I am NOT creating a glowing radioactive teddy bear. That is literally how 1990s sci-fi disasters start.',
+    },
+    'faded_stars+teddy_bear': {
+      sfx: 'squeak',
+      line: 'Stuck a tiny gold star on his fuzzy forehead. Official Chief Morale Officer.',
+    },
+    'wrench+armchair': {
+      sfx: 'click',
+      line: 'Checked the armchair frame. Structurally rated for up to 14 hours of uninterrupted rainy-day napping.',
+    },
+    'key+left_door': {
+      sfx: 'click',
+      line: 'Tried the tiny brass key in the hallway door. Way too small—that’s definitely a desk-drawer key.',
+    },
+    'wrench+crt_computer': {
+      sfx: 'click',
+      line: 'Percussive maintenance is a classic 1993 technique, sure, but this beige 486 is already humming fine.',
+    },
+    'umbrella+tentacle_poster': {
+      sfx: 'squeak',
+      line: 'Gave the grumpy poster tentacle a polite boop with the umbrella tip. It did not look amused.',
+    },
+    'umbrella+space_teddy': {
+      sfx: 'click',
+      line: 'Tapped the umbrella lightly against Major Bear’s glass helmet. *Tink-tink.* Zero flinch.',
+    },
+    'wrench+lava_lamp': {
+      sfx: 'click',
+      line: 'Checked the mounting bolts on the lava lamp. Torqued to orbital spec—zero wax missiles today.',
+    },
+    'wrench+captains_chair': {
+      sfx: 'spin',
+      line: 'Loosened the swivel nut by a quarter-turn. This captain’s chair now achieves dangerous RPMs.',
+    },
+    'umbrella+lava_lamp': {
+      line: 'Even in deep space, I know better than to joust with a hot glass lava lamp.',
+    },
+  };
+
+  // Cycling playful non-puzzle gags ("<hotspotId>:<verb>")
+  const PROP_CYCLE_GAGS = {
+    'monster_slippers:use': {
+      sfx: 'squeak',
+      lines: [
+        'Slipped them on for two seconds. Instant +5 to Home-Office Comfort, -10 to Productivity. Better kick them back off before I abandon this whole secret room.',
+        'Clacked the fuzzy monster slippers together like tiny plush castanets. Nobody asked for this, yet here we are.',
+        'Gave them a quick dramatic stomp across the rug. Their googly eyes look mildly impressed.',
+      ],
+    },
+    'monster_slippers:talk': {
+      sfx: 'squeak',
+      lines: [
+        'Asked the slippers if they’ve seen my wrench. One googly eye drifted lazily to the left.',
+        'Still nothing. Truly the strong, fuzzy, silent type.',
+      ],
+    },
+    'vinyl_crate:pickup': {
+      sfx: 'click',
+      lines: [
+        "Dug out a mint pressing of 'Lo-Fi Beats to Ignore Jira Tickets To (1993 Remaster)'. Tucking it safely back in the crate.",
+        "Ooh—'Heavy Rain & Mild Existential Dread, Vol. 4' on 180-gram translucent vinyl. Classic.",
+        "Found a weird bootleg: 'Synthesizer Sounds Your Cat Hates (Side A: Sawtooth Only)'. Better leave that sleeved.",
+        "A gatefold double LP: 'Toronto Blue Jays Ninth-Inning Heartbreak: The Complete Anthology'. Too real. Putting it back.",
+        "And tucked in the back: the plain white-label sleeve marked 'B-SIDE OVERRIDE'.",
+      ],
+    },
+    'coffee_mug:use': {
+      sfx: 'sip',
+      lines: [
+        'Sip. Ah—lukewarm ambition.',
+        'Another sip. Definitely room-temperature now, yet I refuse to stop drinking it.',
+        'Bottom of the mug. Just enough dark-roast sludge left to power a small vintage synthesizer.',
+      ],
+    },
+    'captains_chair:use': {
+      sfx: 'spin',
+      lines: [
+        'Gave the captain’s chair a full 360-degree executive spin. Wheee.',
+        'Double spin! Getting mildly dizzy in low orbit, zero regrets.',
+        'Third spin—okay, the starship hull is officially orbiting ME now. Stopping.',
+      ],
+    },
+    'lava_lamp:use': {
+      sfx: 'click',
+      lines: [
+        'Warm orange blobs drift hypnotically upward.',
+        'Watched one giant blob split cleanly into two smaller blobs. Easily the highlight of my orbital shift.',
+        'Still mesmerizing. Bolting this to the console was an A+ engineering call.',
+      ],
+    },
+    'rocket_shelf:use': {
+      sfx: 'spin',
+      lines: [
+        'Gave the model rocket a gentle spin and made quiet "psshhh-kwoosh" thruster noises under my breath.',
+        'Checked the fins on the display rocket. Aerodynamically adorable.',
+      ],
+    },
+    'broadcast_mic:use': {
+      sfx: 'click',
+      lines: [
+        "'Testing 1-2. If anything outside the porthole is listening, please stop fogging up the brass glass.'",
+        "'Coming up next on Lost Astronaut Radio: twenty solid minutes of warm vintage synth hum.'",
+        "'This is your captain speaking—we are currently parked illegally behind a crooked wooden bookshelf.'",
+        "'Shout-out to anyone who ignored the giant hazard sign on the big red button. You know who you are.'",
+      ],
+    },
+    'broadcast_mic:talk': {
+      sfx: 'click',
+      lines: [
+        "'You’re listening to Lost Astronaut Radio—all deep-space lo-fi, zero traffic reports.'",
+        "'Live from undisclosed orbital coordinates: tonight’s forecast calls for 100% chance of purple nebula.'",
+        "'Caller on line one? No? Okay, back to tape hiss.'",
+      ],
+    },
+  };
+
+  function playMicroSfx(name) {
+    if (name === 'squeak') AudioFX.playSqueak();
+    else if (name === 'sip') AudioFX.playSip();
+    else if (name === 'spin') AudioFX.playSpin();
+    else if (name === 'clang') AudioFX.playClang();
+    else if (name === 'click') AudioFX.playClick();
+  }
+
+  function nextCycleLine(cycleKey, entry) {
+    const idx = state.gagCounts[cycleKey] || 0;
+    state.gagCounts[cycleKey] = idx + 1;
+    if (entry.sfx) playMicroSfx(entry.sfx);
+    return entry.lines[idx % entry.lines.length];
+  }
 
   function createDefaultGameState() {
     return {
@@ -424,6 +609,7 @@
     touchTargetHotspot: null,
     sfxEnabled: true,
     lookCounts: {},
+    gagCounts: {},
 
     openModal: null, // 'notes' | 'phone' | 'crt' | 'synth' | 'radio' | 'cctv' | null
     phoneDigits: '',
@@ -2370,6 +2556,27 @@ OBJECT:   ${target}`;
         };
       }
 
+      if (itemId === 'umbrella' && hotspot.id === 'do_not_press_button') {
+        const resultLine = handleRedButtonPress(hotspot);
+        return {
+          line: `Poked the big red button from a "safe" three-foot distance with the umbrella! ${resultLine}`,
+        };
+      }
+
+      if (itemId === 'wrench' && hotspot.id === 'do_not_press_button') {
+        const resultLine = handleRedButtonPress(hotspot);
+        return {
+          line: `Gave the big red button a firm tap with the wrench! ${resultLine}`,
+        };
+      }
+
+      const gagKey = `${itemId}+${hotspot.id}`;
+      if (ITEM_PROP_GAGS[gagKey]) {
+        const gag = ITEM_PROP_GAGS[gagKey];
+        if (gag.sfx) playMicroSfx(gag.sfx);
+        return { line: gag.line };
+      }
+
       const comboKey = `useWith:${itemId}`;
       const combo = verbs[comboKey];
 
@@ -2439,6 +2646,12 @@ OBJECT:   ${target}`;
       if (count >= 2 && typeof verbs.look2 === 'string') {
         return { line: verbs.look2 };
       }
+    }
+
+    // Pure-fun cycling non-puzzle prop interactions (slippers, vinyl crate digging, coffee sips, swivel chair, etc.)
+    const cycleKey = `${hotspot.id}:${verbKey}`;
+    if (PROP_CYCLE_GAGS[cycleKey]) {
+      return { line: nextCycleLine(cycleKey, PROP_CYCLE_GAGS[cycleKey]) };
     }
 
     // Special Room 2 fun toy reaction on LED matrix bar click
@@ -3305,6 +3518,7 @@ OBJECT:   ${target}`;
       AudioFX.stopPodMusic();
       state.game = createDefaultGameState();
       state.lookCounts = {};
+      state.gagCounts = {};
       state.convo.asked = {};
       state.ledBurstActive = false;
       try {

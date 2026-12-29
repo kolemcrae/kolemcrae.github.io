@@ -248,6 +248,21 @@
     playTone({ freq: base * 1.25, type: 'triangle', duration: 0.18, gain: 0.08, delay: 0.09 });
   }
 
+  function playSqueak() {
+    playTone({ freq: 520, type: 'triangle', duration: 0.07, gain: 0.08, slideTo: 920 });
+    playTone({ freq: 860, type: 'triangle', duration: 0.08, gain: 0.07, delay: 0.07, slideTo: 480 });
+  }
+
+  function playSip() {
+    playNoiseBurst({ duration: 0.12, gain: 0.04, centerFreq: 950, q: 2.2 });
+    playTone({ freq: 340, type: 'sine', duration: 0.08, gain: 0.05, delay: 0.06, slideTo: 490 });
+  }
+
+  function playSpin() {
+    playTone({ freq: 220, type: 'triangle', duration: 0.22, gain: 0.07, slideTo: 460 });
+    playNoiseBurst({ duration: 0.18, gain: 0.03, centerFreq: 1100, q: 1.2 });
+  }
+
   function startPodMusicTimer() {
     stopPodMusicTimer();
     const pattern = [196.0, 246.94, 293.66, 392.0, 293.66, 246.94, 220.0, 293.66];
@@ -311,6 +326,9 @@
     playShadesDing,
     playRadioStatic,
     playRadioLock,
+    playSqueak,
+    playSip,
+    playSpin,
     togglePodMusic,
     stopPodMusic,
     isPodMusicPlaying,
