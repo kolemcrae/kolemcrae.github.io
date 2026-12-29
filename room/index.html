@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Secret Room — kolemcrae.com</title>
+  <meta name="description" content="A 1993 LucasArts-style point-and-click adventure room on kolemcrae.com." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-cabinet" class="game-cabinet">
+    <!-- Subtle Top Utility Strip -->
+    <header class="top-strip" aria-label="Utility controls">
+      <div class="top-strip-left">
+        <a class="util-link" href="/" title="Back to kolemcrae.com">
+          <span aria-hidden="true">←</span> kolemcrae.com
+        </a>
+        <span id="room-badge" class="room-badge">Room 1 · The Cozy Stormy Study</span>
+      </div>
+      <div class="top-strip-right">
+        <button id="btn-notes" class="util-btn" type="button" title="View objective checklist">Notes</button>
+        <button id="btn-rocket" class="util-btn" type="button" title="Launch ROCKET.EXE on the CRT">Rocket Game</button>
+        <button id="btn-sfx" class="util-btn" type="button" aria-pressed="true" title="Toggle Web Audio sound effects">SFX: On</button>
+        <button id="btn-reset" class="util-btn" type="button" title="Reset room progress">Reset</button>
+      </div>
+    </header>
+
+    <!-- Main 1344x756 (Stage 1344x628 + SCUMM Panel 1344x128) Cabinet Frame -->
+    <main id="game-frame" class="game-frame">
+      <!-- 1344x628 Room Stage -->
+      <div id="stage-viewport" class="stage-viewport" aria-label="Adventure room stage">
+        <img
+          id="room-bg"
+          class="room-bg"
+          src="assets/room1-bg.webp"
+          alt="The Cozy Stormy Study"
+          width="1344"
+          height="628"
+          draggable="false"
+        />
+
+        <!-- Dynamic Visual Overlays Layer (Nebula window, sunglasses, lighting, LED overdrive, alerts) -->
+        <div id="stage-fx-layer" class="stage-fx-layer" aria-hidden="true">
+          <!-- Precision 1344x628 SVG FX Layer -->
+          <svg class="stage-fx-svg" viewBox="0 0 1344 628" preserveAspectRatio="none">
+            <defs>
+              <clipPath id="r1-window-clip">
+                <polygon points="775,204 826,196 838,274 785,283" />
+                <polygon points="840,194 894,185 907,264 851,272" />
+                <polygon points="782,300 905,283 899,360 792,369" />
+              </clipPath>
+              <radialGradient id="nebula-grad" cx="55%" cy="42%" r="65%">
+                <stop offset="0%" stop-color="#c084fc" />
+                <stop offset="32%" stop-color="#6b21a8" />
+                <stop offset="68%" stop-color="#2e1065" />
+                <stop offset="100%" stop-color="#0b0820" />
+              </radialGradient>
+              <radialGradient id="nebula-cloud" cx="35%" cy="62%" r="48%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.58" />
+                <stop offset="55%" stop-color="#a855f7" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#0b0820" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Room 1 Clean-Plate Item Removal Patches (hidden until items are picked up / dropped) -->
+            <image id="fx-no-umbrella" class="hidden" href="assets/patch-no-umbrella.png" x="10" y="426" width="88" height="92" />
+            <image id="fx-no-key" class="hidden" href="assets/patch-no-key.png" x="1026" y="130" width="34" height="42" />
+            <image id="fx-no-wrench" class="hidden" href="assets/patch-no-wrench.png" x="756" y="400" width="82" height="48" />
+
+            <!-- Room 1 Grounded Wrench resting on NEON 0.1 box (visible when gravityFixed && !hasWrench) -->
+            <g id="fx-grounded-wrench" class="hidden" transform="translate(766, 482) rotate(12)">
+              <ellipse cx="26" cy="14" rx="22" ry="5" fill="#120d0a" opacity="0.48" />
+              <path d="M6 12 L38 12" stroke="#181b22" stroke-width="8" stroke-linecap="round" />
+              <path d="M6 12 L38 12" stroke="#c8d6e5" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M36 6 C44 6, 48 9, 48 12 C48 15, 44 18, 36 18 L39 14 L39 10 Z" fill="#c8d6e5" stroke="#181b22" stroke-width="2" stroke-linejoin="round" />
+              <circle cx="8" cy="12" r="4.5" fill="#9fb0c7" stroke="#181b22" stroke-width="2" />
+              <line x1="14" y1="10.5" x2="32" y2="10.5" stroke="#ffffff" stroke-width="1.3" opacity="0.85" />
+            </g>
+
+            <!-- Room 1 Ajar Tilted Hardcover Book on the Crooked Bookshelf Middle Shelf -->
+            <g id="fx-ajar-book" class="fx-ajar-book" transform="translate(304, 294)">
+              <g class="ajar-book-inner">
+                <!-- Drop shadow against neighboring books -->
+                <polygon points="8,6 28,2 44,39 24,45" fill="#140c08" opacity="0.45" />
+                <!-- Cream pages edge sticking out -->
+                <polygon points="2,8 12,4 28,41 18,46" fill="#f3e5c0" stroke="#1b130e" stroke-width="2" stroke-linejoin="round" />
+                <!-- Bold crimson-and-gold tilted spine -->
+                <polygon points="10,4 25,0 41,38 26,43" fill="#b83b3b" stroke="#1b130e" stroke-width="2.4" stroke-linejoin="round" />
+                <!-- Gold decorative spine bands -->
+                <line x1="13" y1="11" x2="27" y2="7" stroke="#f5cb5c" stroke-width="2.6" />
+                <line x1="21" y1="31" x2="35" y2="27" stroke="#f5cb5c" stroke-width="2.6" />
+                <!-- Little golden bookmark ribbon peeking out bottom -->
+                <path d="M12 44 L9 54 L14 51 L17 55 L17 45 Z" fill="#f5cb5c" stroke="#1b130e" stroke-width="1.5" stroke-linejoin="round" />
+              </g>
+            </g>
+
+            <!-- Room 1 Cross-Room Payoff: Swung-Open Alien Mesa Painting & Hidden Brass Wall Safe -->
+            <g id="fx-painting-safe" class="hidden">
+              <!-- Recessed dark brass wall safe revealed behind the frame -->
+              <polygon points="1244,226 1326,212 1328,318 1248,324" fill="#14131c" stroke="#d4a24c" stroke-width="4" stroke-linejoin="round" />
+              <polygon points="1250,232 1320,220 1322,312 1254,317" fill="#1e1b29" stroke="#614922" stroke-width="2" />
+              <!-- Warm golden safe interior glow -->
+              <ellipse cx="1286" cy="272" rx="28" ry="34" fill="#f9e2af" opacity="0.18" />
+              <!-- Tiny Golden Tentacle Figurine waiting inside (hidden once picked up) -->
+              <g id="fx-safe-trophy" transform="translate(1268, 246)">
+                <ellipse cx="18" cy="48" rx="14" ry="4" fill="#0d0a12" opacity="0.6" />
+                <rect x="7" y="42" width="22" height="7" rx="2" fill="#eab854" stroke="#1b130e" stroke-width="2" />
+                <path d="M11 42 C9 26, 12 12, 18 6 C24 12, 27 26, 25 42 Z" fill="#ffd86b" stroke="#1b130e" stroke-width="2.2" stroke-linejoin="round" />
+                <circle cx="18" cy="18" r="3" fill="#9b5de5" stroke="#1b130e" stroke-width="1.3" />
+                <circle cx="18" cy="28" r="3.4" fill="#9b5de5" stroke="#1b130e" stroke-width="1.3" />
+                <line x1="14" y1="12" x2="22" y2="12" stroke="#1b130e" stroke-width="2" />
+              </g>
+              <!-- Swung-out edge of the wooden picture frame on the right -->
+              <polygon points="1322,208 1343,200 1343,328 1324,324" fill="#6b4423" stroke="#1b130e" stroke-width="2.5" />
+            </g>
+
+            <!-- Room 1 Loop-Back Gag #1: Deep-Space Nebula Window -->
+            <g id="fx-space-window" class="hidden" clip-path="url(#r1-window-clip)">
+              <rect x="765" y="180" width="150" height="200" fill="url(#nebula-grad)" />
+              <rect x="765" y="180" width="150" height="200" fill="url(#nebula-cloud)" />
+              <ellipse cx="838" cy="252" rx="48" ry="18" transform="rotate(-18 838 252)" fill="#e879f9" opacity="0.24" />
+              <ellipse cx="852" cy="325" rx="52" ry="16" transform="rotate(-12 852 325)" fill="#38bdf8" opacity="0.22" />
+              <!-- Twinkling pixel stars -->
+              <g class="nebula-stars" fill="#fff7ed">
+                <circle cx="792" cy="218" r="1.7" />
+                <circle cx="814" cy="242" r="1.2" />
+                <circle cx="803" cy="264" r="1.9" />
+                <circle cx="860" cy="208" r="2.1" />
+                <circle cx="884" cy="224" r="1.4" />
+                <circle cx="870" cy="248" r="1.6" />
+                <circle cx="892" cy="256" r="1.2" />
+                <circle cx="802" cy="316" r="1.8" />
+                <circle cx="828" cy="338" r="2.2" />
+                <circle cx="854" cy="306" r="1.3" />
+                <circle cx="878" cy="328" r="1.9" />
+                <circle cx="888" cy="350" r="1.4" />
+                <circle cx="815" cy="354" r="1.3" />
+              </g>
+            </g>
+
+            <!-- Room 1 Loop-Back Gag #2: Pixel Sunglasses on Armchair Teddy Bear -->
+            <g id="fx-r1-shades" class="hidden" transform="translate(1000, 418) rotate(-4)">
+              <rect x="0" y="2" width="32" height="4" fill="#0d0e15" />
+              <rect x="3" y="2" width="11" height="8" rx="1" fill="#11111b" stroke="#000" stroke-width="1" />
+              <rect x="18" y="2" width="11" height="8" rx="1" fill="#11111b" stroke="#000" stroke-width="1" />
+              <rect x="5" y="4" width="3" height="2" fill="#e2e8f0" />
+              <rect x="20" y="4" width="3" height="2" fill="#e2e8f0" />
+            </g>
+
+            <!-- Room 2 Loop-Back Gag #2: Pixel Sunglasses on Astronaut Teddy Bear -->
+            <g id="fx-r2-shades" class="hidden" transform="translate(839, 318) rotate(2)">
+              <rect x="0" y="2" width="32" height="4" fill="#0d0e15" />
+              <rect x="3" y="2" width="11" height="8" rx="1" fill="#11111b" stroke="#000" stroke-width="1" />
+              <rect x="18" y="2" width="11" height="8" rx="1" fill="#11111b" stroke="#000" stroke-width="1" />
+              <rect x="5" y="4" width="3" height="2" fill="#e2e8f0" />
+              <rect x="20" y="4" width="3" height="2" fill="#e2e8f0" />
+            </g>
+
+            <!-- Room 2 ON AIR Carrier Pulse Overlay -->
+            <g id="fx-r2-on-air-pulse" class="hidden">
+              <rect x="498" y="332" width="88" height="42" rx="4" fill="#ff3b5c" opacity="0.32" stroke="#ff758f" stroke-width="3" />
+            </g>
+
+            <!-- Room 2 LED Rocket Overdrive Overlay -->
+            <g id="fx-r2-led-overdrive" class="hidden">
+              <polygon points="975,338 1102,346 1100,384 974,376" fill="#090d16" opacity="0.88" />
+              <g class="led-hyper-group" transform="translate(975, 338) skewY(3.6)">
+                <rect x="4" y="6" width="118" height="26" fill="none" stroke="#ff5e7e" stroke-width="1.5" opacity="0.7" />
+                <line x1="8" y1="12" x2="48" y2="12" stroke="#f9e2af" stroke-width="2" class="led-streak s1" />
+                <line x1="16" y1="19" x2="74" y2="19" stroke="#fb923c" stroke-width="3" class="led-streak s2" />
+                <line x1="8" y1="26" x2="54" y2="26" stroke="#f38ba8" stroke-width="2" class="led-streak s3" />
+                <polygon points="78,12 104,19 78,26 84,19" fill="#e2e8f0" class="led-rocket-sprite" />
+                <circle cx="90" cy="19" r="2.2" fill="#38bdf8" class="led-rocket-sprite" />
+              </g>
+            </g>
+          </svg>
+
+          <!-- Room 1 Lighting FX -->
+          <div id="fx-dim-left" class="fx-dim-left hidden"></div>
+          <div id="fx-dim-right" class="fx-dim-right hidden"></div>
+          <div id="fx-lights-out" class="fx-lights-out hidden">
+            <div class="fx-glow-flask"></div>
+            <div class="fx-glow-neon"></div>
+            <div class="fx-chalk-secret">1993</div>
+          </div>
+
+          <!-- Room 1 Glow-in-the-Dark 90s Ceiling Stars (sits ABOVE darkness so they shine bright when lamps are off!) -->
+          <svg id="fx-ceiling-stars" class="stage-fx-svg fx-ceiling-stars hidden" viewBox="0 0 1344 628" preserveAspectRatio="none">
+            <!-- Constellation lines + hidden 4242 phone code (only visible when Lights Out!) -->
+            <g class="star-dark-only">
+              <polyline points="295,62 430,44 558,76 720,42 868,66 968,48" fill="none" stroke="#7ef9d4" stroke-width="1.3" stroke-dasharray="4 5" opacity="0.55" />
+              <text x="580" y="66" class="star-code-text">★ 4242 ★</text>
+              <!-- Shooting star (enabled once 4242 Starlight Hotline is dialed!) -->
+              <g id="fx-shooting-star" class="fx-shooting-star hidden">
+                <line x1="0" y1="0" x2="64" y2="14" stroke="#b9fff0" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="64" cy="14" r="3" fill="#ffffff" />
+              </g>
+            </g>
+            <!-- Classic 90s plastic ceiling stars & crescent moon -->
+            <g class="plastic-stars">
+              <polygon points="295,52 298,59 306,59 300,64 302,72 295,67 288,72 290,64 284,59 292,59" />
+              <polygon points="364,26 366,31 372,31 367,35 369,41 364,37 359,41 361,35 356,31 362,31" />
+              <polygon points="430,34 433,41 441,41 435,46 437,54 430,49 423,54 425,46 419,41 427,41" />
+              <polygon points="502,22 504,27 510,27 505,31 507,37 502,33 497,37 499,31 494,27 500,27" />
+              <polygon points="558,66 561,73 569,73 563,78 565,86 558,81 551,86 553,78 547,73 555,73" />
+              <polygon points="650,28 652,33 658,33 653,37 655,43 650,39 645,43 647,37 642,33 648,33" />
+              <polygon points="720,32 723,39 731,39 725,44 727,52 720,47 713,52 715,44 709,39 717,39" />
+              <polygon points="794,70 796,75 802,75 797,79 799,85 794,81 789,85 791,79 786,75 792,75" />
+              <polygon points="868,56 871,63 879,63 873,68 875,76 868,71 861,76 863,68 857,63 865,63" />
+              <polygon points="968,38 971,45 979,45 973,50 975,58 968,53 961,58 963,50 957,45 965,45" />
+              <polygon points="1078,34 1080,39 1086,39 1081,43 1083,49 1078,45 1073,49 1075,43 1070,39 1076,39" />
+              <!-- Cute 90s glow-in-the-dark crescent moon -->
+              <path d="M472,62 A12,12 0 1,0 486,76 A9,9 0 1,1 472,62 Z" />
+            </g>
+          </svg>
+
+          <!-- Room 1 Gravity Fixed / Bookshelf Unlatched FX -->
+          <div id="fx-wrench-state" class="fx-wrench-state hidden">
+            <span id="fx-wrench-badge" class="fx-wrench-badge">Fg = 9.8 · GROUNDED</span>
+          </div>
+          <div id="fx-bookshelf-glint" class="fx-bookshelf-glint hidden"></div>
+
+          <!-- Room 2 Red Alert Flash & Pod Music Indicator -->
+          <div id="fx-red-alert" class="fx-red-alert hidden"></div>
+          <div id="fx-pod-music" class="fx-pod-music hidden">♪ TAPE DECK: TRANSMISSIONS LOOP</div>
+        </div>
+
+        <!-- SVG Hotspot Hit-Testing + ?debug=1 Polygon Editor Layer -->
+        <svg
+          id="hotspot-svg"
+          class="hotspot-svg"
+          viewBox="0 0 1344 628"
+          preserveAspectRatio="none"
+          role="img"
+          aria-label="Interactive room hotspots"
+        >
+          <g id="hotspot-polygons"></g>
+          <g id="debug-overlay"></g>
+        </svg>
+
+        <!-- Cold-Open Ringing Rotary Phone Comic Bubble -->
+        <button
+          id="fx-phone-ring"
+          class="fx-phone-ring hidden"
+          type="button"
+          aria-label="Answer ringing rotary telephone"
+          title="Click to answer the ringing rotary phone"
+        >
+          <span class="ring-bubble">RING! RING!</span>
+          <span class="ring-waves" aria-hidden="true">(( ☎ ))</span>
+        </button>
+
+        <!-- Floating Retro Typewriter Dialogue Box -->
+        <div id="dialogue-box" class="dialogue-box hidden" role="status" aria-live="polite">
+          <p id="dialogue-text" class="dialogue-text"></p>
+          <span id="dialogue-hint" class="dialogue-hint" aria-hidden="true">▼</span>
+        </div>
+
+        <!-- 1993 LucasArts Dialogue Tree Topic Picker (for Talk to: Teddy Bears & Porthole Tentacle) -->
+        <div id="convo-box" class="convo-box hidden" role="dialog" aria-label="Conversation topics">
+          <div id="convo-header" class="convo-header">Talking to Scruffy Teddy Bear</div>
+          <div id="convo-choices" class="convo-choices"></div>
+        </div>
+
+        <!-- Compact Touch Verb Popover -->
+        <div id="touch-popover" class="touch-popover hidden" role="menu" aria-label="Choose action">
+          <div id="touch-popover-title" class="touch-popover-title"></div>
+          <div class="touch-popover-actions">
+            <button type="button" data-touch-verb="look">Look at</button>
+            <button type="button" data-touch-verb="use">Use</button>
+            <button type="button" data-touch-verb="pickup">Pick up</button>
+            <button type="button" data-touch-verb="talk">Talk to</button>
+          </div>
+        </div>
+
+        <!-- Toast Feedback Banner -->
+        <div id="stage-toast" class="stage-toast hidden" role="status" aria-live="polite"></div>
+
+        <!-- Room Transition Fade Curtain -->
+        <div id="stage-transition" class="stage-transition" aria-hidden="true"></div>
+
+        <!-- Modal Overlay Backdrop (Notes, Phone, CRT, Synth, Space Radio, Room 1 CCTV) -->
+        <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+          <!-- 1. Notes Checklist Modal -->
+          <section id="modal-notes" class="game-modal modal-notes hidden" aria-labelledby="modal-notes-title">
+            <header class="modal-header">
+              <h2 id="modal-notes-title">Sticky Note · Escape Plan</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body">
+              <p id="notes-intro" class="notes-intro">Unlock the secret broadcast pod behind the crooked bookshelf:</p>
+              <ul id="notes-list" class="notes-list">
+                <li data-obj="wrench">
+                  <span class="obj-check">[ ]</span>
+                  <div class="obj-copy">
+                    <strong>Drop the floating wrench</strong>
+                    <span>NEON rig is stuck at <code>Fg = 0</code></span>
+                  </div>
+                </li>
+                <li data-obj="turntable">
+                  <span class="obj-check">[ ]</span>
+                  <div class="obj-copy">
+                    <strong>Fix the jammed record player</strong>
+                    <span>Override melody is pressed on the B-side</span>
+                  </div>
+                </li>
+                <li data-obj="bookshelf">
+                  <span class="obj-check">[ ]</span>
+                  <div class="obj-copy">
+                    <strong>Unlatch the crooked bookshelf</strong>
+                    <span>Play the 3-note code on the compact synth</span>
+                  </div>
+                </li>
+                <li id="notes-bonus-item" class="hidden" data-obj="crossroom">
+                  <span class="obj-check">[ ]</span>
+                  <div class="obj-copy">
+                    <strong>★ Bonus: Crack the orbital wall safe</strong>
+                    <span>Use Room 2's Nebula + ON AIR carrier to open Room 1's far-right painting, then show the prize to the porthole tentacle</span>
+                  </div>
+                </li>
+              </ul>
+              <p id="notes-footer" class="notes-footer">Stuck? Dial <strong>5555</strong> on the rotary phone for the Hint Desk.</p>
+            </div>
+          </section>
+
+          <!-- 2. Rotary Phone Hotline Modal -->
+          <section id="modal-phone" class="game-modal modal-phone hidden" aria-labelledby="modal-phone-title">
+            <header class="modal-header">
+              <h2 id="modal-phone-title">Rotary Hotline</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body phone-layout">
+              <div class="phone-dial-col">
+                <div id="phone-display" class="phone-display">_ _ _ _</div>
+                <div class="phone-keypad">
+                  <button type="button" data-digit="1">1</button>
+                  <button type="button" data-digit="2">2</button>
+                  <button type="button" data-digit="3">3</button>
+                  <button type="button" data-digit="4">4</button>
+                  <button type="button" data-digit="5">5</button>
+                  <button type="button" data-digit="6">6</button>
+                  <button type="button" data-digit="7">7</button>
+                  <button type="button" data-digit="8">8</button>
+                  <button type="button" data-digit="9">9</button>
+                  <button type="button" id="phone-clear-btn" class="phone-fn">CLR</button>
+                  <button type="button" data-digit="0">0</button>
+                  <button type="button" id="phone-dial-btn" class="phone-call">CALL</button>
+                </div>
+                <button type="button" id="phone-hint-quick" class="phone-quick-btn">Quick Dial: 5555 (Hint Desk)</button>
+              </div>
+              <div class="phone-transcript-col">
+                <div class="phone-status-label">RECEIVER AUDIO</div>
+                <p id="phone-reply" class="phone-reply">Dial a 4-digit extension, or hit Quick Dial 5555 for a deadpan nudge in the right direction.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Retro CRT Dual-Boot Computer Modal -->
+          <section id="modal-crt" class="game-modal modal-crt hidden" aria-labelledby="modal-crt-title">
+            <header class="modal-header crt-header">
+              <h2 id="modal-crt-title">KOLE-PC 486 · CRT MONITOR</h2>
+              <div class="crt-header-actions">
+                <button id="crt-back-btn" class="crt-mini-btn hidden" type="button">← DOS Menu</button>
+                <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+              </div>
+            </header>
+            <div class="crt-screen">
+              <!-- View A: DOS Boot Menu -->
+              <div id="crt-view-menu" class="crt-view">
+                <pre class="crt-banner">KOLE-BIOS v1.93 (C) 1993
+640K BASE MEMORY OK · DRIVE A: <span id="crt-drive-status">EMPTY</span></pre>
+                <div class="crt-menu-list">
+                  <button id="crt-launch-neon" class="crt-menu-btn" type="button">
+                    <span class="crt-key">[1]</span>
+                    <span class="crt-prog">NEON_OS.EXE</span>
+                    <span id="crt-neon-sub" class="crt-sub">Requires NEON_OS.DSK in Drive A:</span>
+                  </button>
+                  <button id="crt-launch-rocket" class="crt-menu-btn" type="button">
+                    <span class="crt-key">[2]</span>
+                    <span class="crt-prog">ROCKET.EXE</span>
+                    <span class="crt-sub">Orbital Mini-Game (Always Ready)</span>
+                  </button>
+                </div>
+                <div id="crt-floppy-prompt" class="crt-floppy-prompt hidden">
+                  <button id="crt-insert-floppy-btn" class="crt-action-btn" type="button">Insert NEON_OS.DSK into Drive A:</button>
+                </div>
+                <p id="crt-menu-msg" class="crt-msg"></p>
+              </div>
+
+              <!-- View B: NEON_OS.EXE Antigravity Utility -->
+              <div id="crt-view-neon" class="crt-view hidden">
+                <pre id="neon-telemetry" class="crt-banner"></pre>
+                <form id="neon-form" class="neon-form">
+                  <label for="neon-fg-input">SET GRAVITY CONSTANT (Fg):</label>
+                  <div class="neon-input-row">
+                    <input id="neon-fg-input" type="text" inputmode="decimal" autocomplete="off" placeholder="9.8" />
+                    <button class="crt-action-btn" type="submit">APPLY</button>
+                  </div>
+                </form>
+                <div class="neon-quick-row">
+                  <button id="neon-restore-btn" class="crt-action-btn is-bright" type="button">[RESTORE EARTH GRAVITY · 9.8]</button>
+                </div>
+                <p id="neon-status-msg" class="crt-msg"></p>
+              </div>
+
+              <!-- View C: ROCKET.EXE Embedded Signal Runner -->
+              <div id="crt-view-rocket" class="crt-view crt-view-rocket hidden">
+                <div class="rocket-toolbar">
+                  <span>C:\GAME\SIGNAL_RUNNER.EXE</span>
+                  <a id="rocket-fullscreen-link" class="crt-mini-btn" href="/game/demo.html" target="_blank" rel="noopener">Open Fullscreen ↗</a>
+                </div>
+                <div id="rocket-frame-wrap" class="rocket-frame-wrap">
+                  <div id="rocket-mount" class="rocket-mount hidden"></div>
+                  <iframe id="rocket-iframe" class="rocket-iframe hidden" title="ROCKET.EXE mini-game"></iframe>
+                  <div id="rocket-fallback" class="rocket-fallback hidden">
+                    <p><strong>C:\GAME\SIGNAL_RUNNER.EXE — READY FOR DEPLOY</strong></p>
+                    <p>No local <code>/game/index.js</code> detected in this standalone folder. Inside <code>kolemcrae.com</code>, this CRT boots Signal Runner directly inside the monitor.</p>
+                    <button id="rocket-force-load" class="crt-action-btn" type="button">Try Loading /game/demo.html Anyway</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Playable 8-Key Compact Synthesizer Modal -->
+          <section id="modal-synth" class="game-modal modal-synth hidden" aria-labelledby="modal-synth-title">
+            <header class="modal-header">
+              <h2 id="modal-synth-title">Compact Analog Synth · Override</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body synth-body">
+              <div class="synth-display-bar">
+                <div class="synth-leds" aria-label="Last three notes played">
+                  <span id="synth-slot-0" class="synth-led">—</span>
+                  <span id="synth-slot-1" class="synth-led">—</span>
+                  <span id="synth-slot-2" class="synth-led">—</span>
+                </div>
+                <div id="synth-status" class="synth-status">PLAY 3-NOTE OVERRIDE</div>
+                <button id="synth-clear-btn" class="util-btn" type="button">Clear</button>
+              </div>
+              <div class="synth-keys" role="group" aria-label="8-key synthesizer keyboard">
+                <button type="button" class="synth-key" data-note="C4" data-label="C"><span>C</span><small>A</small></button>
+                <button type="button" class="synth-key" data-note="D4" data-label="D"><span>D</span><small>S</small></button>
+                <button type="button" class="synth-key" data-note="E4" data-label="E"><span>E</span><small>D</small></button>
+                <button type="button" class="synth-key" data-note="F4" data-label="F"><span>F</span><small>F</small></button>
+                <button type="button" class="synth-key" data-note="G4" data-label="G"><span>G</span><small>G</small></button>
+                <button type="button" class="synth-key" data-note="A4" data-label="A"><span>A</span><small>H</small></button>
+                <button type="button" class="synth-key" data-note="B4" data-label="B"><span>B</span><small>J</small></button>
+                <button type="button" class="synth-key" data-note="C5" data-label="C"><span>C</span><small>K</small></button>
+              </div>
+              <p class="synth-hint">Click keys or use keyboard <code>A S D F G H J K</code>. Cable runs straight behind the crooked bookshelf.</p>
+            </div>
+          </section>
+
+          <!-- 5. Room 2: Deep-Space Radio Frequency Tuner Modal -->
+          <section id="modal-radio" class="game-modal modal-radio hidden" aria-labelledby="modal-radio-title">
+            <header class="modal-header">
+              <h2 id="modal-radio-title">Deep-Space Radio Tuner · Wide-Band</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body radio-body">
+              <div class="radio-top-readout">
+                <div class="radio-freq-box">
+                  <span id="radio-freq-val" class="radio-freq-val">89.7</span>
+                  <span class="radio-freq-unit">MHz</span>
+                </div>
+                <div class="radio-vu-wrap">
+                  <div class="radio-vu-label">
+                    <span id="radio-signal-tag">SIGNAL LOCK</span>
+                    <span id="radio-station-id">CH-01</span>
+                  </div>
+                  <div class="radio-vu-track">
+                    <div id="radio-vu-fill" class="radio-vu-fill" style="width: 92%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="radio-dial-wrap">
+                <div class="radio-scale">
+                  <span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span>
+                </div>
+                <input id="radio-slider" class="radio-slider" type="range" min="88.0" max="108.0" step="0.1" value="89.7" aria-label="Space radio frequency tuner" />
+              </div>
+
+              <div class="radio-presets" role="group" aria-label="Quick-tune stations">
+                <button type="button" class="radio-preset-btn" data-freq="89.7">89.7 · Lo-Fi</button>
+                <button type="button" class="radio-preset-btn" data-freq="93.0">93.0 · Pirate</button>
+                <button type="button" class="radio-preset-btn" data-freq="101.0">101.0 · Clock</button>
+                <button type="button" class="radio-preset-btn" data-freq="107.4">107.4 · Ground</button>
+              </div>
+
+              <div class="radio-transcript">
+                <div id="radio-station-name" class="radio-station-name">89.7 MHz — LOST ASTRONAUT RADIO</div>
+                <p id="radio-transcript-text" class="radio-transcript-text"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. Room 2: Live Room 1 CCTV Security Monitor Modal -->
+          <section id="modal-cctv" class="game-modal modal-cctv hidden" aria-labelledby="modal-cctv-title">
+            <header class="modal-header">
+              <h2 id="modal-cctv-title">BULKHEAD CCTV · CAM-01 (STUDY)</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body cctv-body">
+              <div class="cctv-screen">
+                <img class="cctv-img" src="assets/room1-bg.webp" alt="Live CCTV view of Room 1 Study" draggable="false" />
+                <svg class="cctv-fx-svg" viewBox="0 0 1344 628" preserveAspectRatio="none" aria-hidden="true">
+                  <image id="cctv-no-umbrella" class="hidden" href="assets/patch-no-umbrella.png" x="10" y="426" width="88" height="92" />
+                  <image id="cctv-no-key" class="hidden" href="assets/patch-no-key.png" x="1026" y="130" width="34" height="42" />
+                  <image id="cctv-no-wrench" class="hidden" href="assets/patch-no-wrench.png" x="756" y="400" width="82" height="48" />
+                  <g id="cctv-painting-safe" class="hidden">
+                    <polygon points="1244,226 1326,212 1328,318 1248,324" fill="#14131c" stroke="#f9e2af" stroke-width="5" />
+                    <ellipse cx="1286" cy="272" rx="30" ry="36" fill="#f9e2af" opacity="0.32" />
+                  </g>
+                  <g id="cctv-space-window" class="hidden" clip-path="url(#r1-window-clip)">
+                    <rect x="765" y="180" width="150" height="200" fill="url(#nebula-grad)" />
+                    <rect x="765" y="180" width="150" height="200" fill="url(#nebula-cloud)" />
+                    <g fill="#fff7ed">
+                      <circle cx="792" cy="218" r="2.2" />
+                      <circle cx="860" cy="208" r="2.5" />
+                      <circle cx="828" cy="338" r="2.5" />
+                      <circle cx="878" cy="328" r="2.2" />
+                    </g>
+                  </g>
+                  <g id="cctv-r1-shades" class="hidden" transform="translate(1000, 418) rotate(-4)">
+                    <rect x="0" y="2" width="32" height="4" fill="#0d0e15" />
+                    <rect x="3" y="2" width="11" height="8" rx="1" fill="#11111b" stroke="#000" stroke-width="1" />
+                    <rect x="18" y="2" width="11" height="8" rx="1" fill="#11111b" stroke="#000" stroke-width="1" />
+                    <rect x="5" y="4" width="3" height="2" fill="#e2e8f0" />
+                    <rect x="20" y="4" width="3" height="2" fill="#e2e8f0" />
+                  </g>
+                </svg>
+                <div id="cctv-dim-left" class="fx-dim-left hidden"></div>
+                <div id="cctv-dim-right" class="fx-dim-right hidden"></div>
+                <div id="cctv-lights-out" class="fx-lights-out hidden">
+                  <div class="fx-glow-flask"></div>
+                  <div class="fx-glow-neon"></div>
+                  <div class="fx-chalk-secret">1993</div>
+                </div>
+                <svg id="cctv-ceiling-stars" class="cctv-fx-svg fx-ceiling-stars hidden" viewBox="0 0 1344 628" preserveAspectRatio="none" aria-hidden="true">
+                  <g class="plastic-stars">
+                    <polygon points="295,52 298,59 306,59 300,64 302,72 295,67 288,72 290,64 284,59 292,59" />
+                    <polygon points="430,34 433,41 441,41 435,46 437,54 430,49 423,54 425,46 419,41 427,41" />
+                    <polygon points="558,66 561,73 569,73 563,78 565,86 558,81 551,86 553,78 547,73 555,73" />
+                    <polygon points="720,32 723,39 731,39 725,44 727,52 720,47 713,52 715,44 709,39 717,39" />
+                    <polygon points="868,56 871,63 879,63 873,68 875,76 868,71 861,76 863,68 857,63 865,63" />
+                    <polygon points="968,38 971,45 979,45 973,50 975,58 968,53 961,58 963,50 957,45 965,45" />
+                    <path d="M472,62 A12,12 0 1,0 486,76 A9,9 0 1,1 472,62 Z" />
+                  </g>
+                </svg>
+                <div class="cctv-scanlines"></div>
+                <div class="cctv-hud-top">
+                  <span class="cctv-rec">● REC · CAM-01</span>
+                  <span id="cctv-clock">10:10:00</span>
+                </div>
+              </div>
+              <div id="cctv-status-bar" class="cctv-status-bar"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Real HTML/CSS 1993 SCUMM Panel -->
+      <section class="scumm-panel" aria-label="SCUMM command interface">
+        <!-- Sentence Line -->
+        <div id="sentence-bar" class="sentence-bar" aria-live="polite">
+          <span id="sentence-text" class="sentence-text">Look at</span>
+        </div>
+
+        <!-- Lower Controls: 2x2 Verbs (Left) + 4 Inventory Slots (Right) -->
+        <div class="scumm-controls">
+          <div class="verb-grid" role="group" aria-label="Verbs">
+            <button class="verb-btn is-active" type="button" data-verb="look" aria-pressed="true">Look at</button>
+            <button class="verb-btn" type="button" data-verb="use" aria-pressed="false">Use</button>
+            <button class="verb-btn" type="button" data-verb="pickup" aria-pressed="false">Pick up</button>
+            <button class="verb-btn" type="button" data-verb="talk" aria-pressed="false">Talk to</button>
+          </div>
+
+          <div id="inventory-strip" class="inventory-strip" role="group" aria-label="Inventory">
+            <button class="inv-slot is-empty" type="button" data-slot="0" aria-label="Empty inventory slot 1" disabled></button>
+            <button class="inv-slot is-empty" type="button" data-slot="1" aria-label="Empty inventory slot 2" disabled></button>
+            <button class="inv-slot is-empty" type="button" data-slot="2" aria-label="Empty inventory slot 3" disabled></button>
+            <button class="inv-slot is-empty" type="button" data-slot="3" aria-label="Empty inventory slot 4" disabled></button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ?debug=1 Hotspot Polygon Editor Toolbar (hidden unless ?debug=1) -->
+    <aside id="debug-bar" class="debug-bar hidden" aria-label="Hotspot polygon editor">
+      <div class="debug-row">
+        <div class="debug-group">
+          <span class="debug-pill">DEBUG</span>
+          <button id="dbg-mode-btn" class="dbg-btn is-accent" type="button" title="Switch between dragging vertices and play-testing hotspots">Mode: Edit Polygons</button>
+          <button id="dbg-room1-btn" class="dbg-btn is-active" type="button">Room 1</button>
+          <button id="dbg-room2-btn" class="dbg-btn" type="button">Room 2</button>
+          <span id="dbg-coords" class="dbg-coords">x: 0, y: 0</span>
+        </div>
+
+        <div class="debug-group">
+          <label class="dbg-select-wrap">
+            <span>Hotspot:</span>
+            <select id="dbg-hotspot-select" class="dbg-select"></select>
+          </label>
+          <button id="dbg-new-btn" class="dbg-btn" type="button" title="Add a new starter rectangle hotspot">+ New</button>
+          <button id="dbg-undo-btn" class="dbg-btn" type="button" title="Undo last polygon edit (Ctrl+Z)" disabled>Undo</button>
+          <button id="dbg-copy-points-btn" class="dbg-btn is-primary" type="button" title="Copy selected hotspot's points attribute to clipboard">Copy Points</button>
+          <button id="dbg-copy-json-btn" class="dbg-btn is-primary" type="button" title="Copy full room JSON with updated coordinates to clipboard">Copy Room JSON</button>
+        </div>
+      </div>
+
+      <div class="debug-row debug-row-secondary">
+        <label class="dbg-points-wrap">
+          <span id="dbg-target-file">room/data/room1.json</span>
+          <input id="dbg-points-input" class="dbg-points-input" type="text" spellcheck="false" placeholder="Select a hotspot polygon to inspect or edit coordinates..." />
+        </label>
+        <span class="dbg-help">Drag vertices · Click edge to add vertex · Right-click vertex to delete · Drag polygon to move</span>
+      </div>
+    </aside>
+  </div>
+
+  <script src="audio.js" defer></script>
+  <script src="engine.js" defer></script>
+</body>
+</html>

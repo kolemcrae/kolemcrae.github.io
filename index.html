@@ -367,9 +367,46 @@
                 </div>
             </section>
 
+            <!-- Bottom Right Panel: 1993 Point-and-Click Secret Room -->
+            <section class="panel text-panel-container">
+                <div>
+                    <div class="panel-header">
+                        <h2 class="panel-title">The Secret Room</h2>
+                        <span id="room-tile-tag" class="nav-tag">1993 // PLAY</span>
+                    </div>
+                    <ul class="tree-list">
+                        <li>
+                            <span class="tree-label">Point-and-Click</span>
+                            <ul>
+                                <li><span class="panel-icon">🕹️</span>A 2-room 1993 adventure study tucked right behind this site.</li>
+                                <li><span class="panel-icon">📻</span>Tame an antigravity rig, fix a jammed turntable, and see what's behind the crooked bookshelf.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="panel-exit-node links-list">
+                    <a href="/room/">./room/ <span>&rarr;</span></a>
+                </div>
+            </section>
+
         </div>
     </main>
 
+    <script>
+      try {
+        const s = JSON.parse(localStorage.getItem('kole_room_state_v1') || 'null');
+        const tag = document.getElementById('room-tile-tag');
+        if (s && tag) {
+          if (s.tentacleAppeased) {
+            tag.textContent = '★ 100% MASTER';
+            tag.classList.add('nav-tag-found');
+          } else if (s.visitedRoom2) {
+            tag.textContent = '★ SECRET FOUND';
+            tag.classList.add('nav-tag-found');
+          }
+        }
+      } catch {}
+    </script>
     <script type="module" src="game/easter-egg.js"></script>
 </body>
 </html>

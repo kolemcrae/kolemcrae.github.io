@@ -1,0 +1,195 @@
+{
+  "id": "room2",
+  "title": "The Lost Broadcast Starship Pod",
+  "background": "assets/room2-bg.webp",
+  "viewBox": "0 0 1344 628",
+  "note": "Room 2 reward sandbox. Polygon coordinates are starter bounding boxes mapped to 1344x628\u2014verify/tune with ?debug=1.",
+  "hotspots": [
+    {
+      "id": "secret_door_back",
+      "name": "door back to study",
+      "points": "86,120 392,165 385,595 96,620",
+      "verbs": {
+        "look": "Peeks straight back into the cozy stormy study. Structural zoning behind that bookshelf is deeply illegal.",
+        "use": {
+          "default": "Stepping back into the study...",
+          "action": "enter_room1"
+        },
+        "pickup": "It's a load-bearing secret door.",
+        "talk": "See you on the other side, storm."
+      }
+    },
+    {
+      "id": "on_air_sign",
+      "name": "glowing ON AIR sign",
+      "points": "500,334 586,334 586,374 500,374",
+      "verbs": {
+        "look": {
+          "default": "Glowing bright red. Wired directly to the pod's orbital carrier relay—apparently it can trip magnetic locks back in the study if the sky is clear.",
+          "ifFlag:safeUnlocked": "Glowing steady red. The orbital carrier already tripped the magnetic safe back in Room 1!"
+        },
+        "use": {
+          "default": "Pulsed the ON-AIR carrier relay!",
+          "action": "pulse_on_air"
+        },
+        "pickup": "Bolted to the console.",
+        "talk": "Testing, testing... one, two, cosmic static."
+      }
+    },
+    {
+      "id": "broadcast_mic",
+      "name": "boom broadcast microphone",
+      "points": "440,262 560,262 560,375 440,375",
+      "verbs": {
+        "look": "A classic studio boom mic wired straight into the starship console.",
+        "talk": "'You're listening to Lost Astronaut Radio\u2014all deep-space lo-fi, no traffic reports.'",
+        "use": "'Testing 1-2. If any purple tentacles are listening, please stop pressing your face against the porthole.'",
+        "pickup": "Keep it on the boom arm\u2014it sounds way punchier there."
+      }
+    },
+    {
+      "id": "space_porthole",
+      "name": "brass space porthole",
+      "points": "555,112 832,112 832,350 555,350",
+      "verbs": {
+        "look": {
+          "default": "A thick brass porthole looking out onto a purple nebula\u2014and the exact legless purple tentacle from the study poster drifting right past.",
+          "ifFlag:tentacleAppeased": "The purple tentacle is drifting contentedly outside, admiring his own shiny Golden Tentacle Figurine through the glass."
+        },
+        "use": "Definitely NOT opening an airlock porthole in deep space.",
+        "useWith:trophy": {
+          "default": "Held the Golden Tentacle Figurine up to the porthole! The purple tentacle freezes, looks deeply flattered in complete vacuum silence, and gives a tiny dignified salute—world domination silently postponed until Tuesday.",
+          "action": "appease_tentacle"
+        },
+        "pickup": "Riveted into the hull.",
+        "talk": {
+          "default": "It just glares silently through the thick brass glass. Space is a vacuum, so whatever dramatic monologue it's rehearsing stays strictly pantomime.",
+          "ifFlag:tentacleAppeased": "It gives a single, dignified silent nod toward its shiny new figurine. Zero dialogue—keeps the interstellar lawyers happy."
+        }
+      }
+    },
+    {
+      "id": "radio_console",
+      "name": "starship radio tuner",
+      "points": "500,376 762,376 762,480 500,480",
+      "verbs": {
+        "look": "Glowing analog VU meters, chunky toggle switches, and a wide-band space frequency dial.",
+        "use": {
+          "default": "Opening the space radio tuner...",
+          "action": "open_radio_tuner"
+        },
+        "pickup": "That's the entire flight deck.",
+        "talk": "Static crackles warmly in reply."
+      }
+    },
+    {
+      "id": "space_teddy",
+      "name": "astronaut teddy bear",
+      "points": "815,295 896,295 896,382 815,382",
+      "verbs": {
+        "look": "A miniature glass space helmet on a very serious plush co-pilot.",
+        "look2": "How did he beat me into the secret pod? Best not to question the chief morale officer.",
+        "use": "Tapped his glass helmet. He seems ready for re-entry.",
+        "pickup": "Never remove the co-pilot from the dashboard mid-flight.",
+        "talk": {
+          "default": "Hailing Major Bear on an open channel...",
+          "action": "talk_room2_bear"
+        }
+      }
+    },
+    {
+      "id": "lava_lamp",
+      "name": "bolted lava lamp",
+      "points": "898,266 946,266 946,382 898,382",
+      "verbs": {
+        "look": "Bolted straight to the console so zero-G doesn't turn it into a wax missile.",
+        "use": "Warm orange blobs drift hypnotically upward.",
+        "pickup": "Bolted down for orbital safety.",
+        "talk": "Groovy."
+      }
+    },
+    {
+      "id": "led_matrix_bar",
+      "name": "LED rocket matrix bar",
+      "points": "970,332 1098,332 1098,392 970,392",
+      "verbs": {
+        "look": "A glowing pixel LED bar firing off a tiny rocket celebration loop.",
+        "use": "Fired a fresh pixel rocket across the display!",
+        "pickup": "Hardwired to the telemetry bus.",
+        "talk": "3... 2... 1... tiny pixel liftoff."
+      }
+    },
+    {
+      "id": "reel_to_reel",
+      "name": "reel-to-reel tape deck",
+      "points": "946,390 1076,390 1076,480 946,480",
+      "verbs": {
+        "look": "Dual aluminum reels spinning a secret 'Transmissions' master tape.",
+        "use": {
+          "default": "Toggled the tape deck\u2014warm analog synth loops fill the pod.",
+          "action": "toggle_pod_music"
+        },
+        "pickup": "Built flush into the rack.",
+        "talk": "Just warm tape hiss."
+      }
+    },
+    {
+      "id": "rocket_shelf",
+      "name": "rocket & cyan flask shelf",
+      "points": "986,184 1134,184 1134,306 986,306",
+      "verbs": {
+        "look": "A retro red-and-white rocket model beside a matching glowing cyan flask.",
+        "use": "Gave the model rocket a gentle spin.",
+        "pickup": "Display piece only.",
+        "talk": "One small step for pixel art."
+      }
+    },
+    {
+      "id": "cctv_monitor",
+      "name": "Room 1 CCTV monitor",
+      "points": "1140,140 1310,140 1310,308 1140,308",
+      "verbs": {
+        "look": "A grainy live security feed peeking right back into the study.",
+        "use": {
+          "default": "Opening live Room 1 feed...",
+          "action": "open_cctv_modal"
+        },
+        "pickup": "Mounted to the bulkhead.",
+        "talk": "Wait\u2014if I'm in here, who's watching the study?"
+      }
+    },
+    {
+      "id": "captains_chair",
+      "name": "patchwork captain's chair",
+      "points": "726,386 908,386 908,608 726,608",
+      "verbs": {
+        "look": "A crooked swivel captain's chair draped with a soft faded pastel patchwork blanket.",
+        "look2": "Peak starship command ergonomics. Zero lumbar support, 100% cozy.",
+        "use": "Gave the chair a full 360-degree captain spin. Wheee.",
+        "pickup": "Rolling it through the secret bookshelf door would scratch the floor.",
+        "talk": "Make it cozy."
+      }
+    },
+    {
+      "id": "do_not_press_button",
+      "name": "big red DO NOT PRESS button",
+      "points": "1070,382 1338,382 1338,625 1070,625",
+      "verbs": {
+        "look": "A giant, glossy red dome button surrounded by yellow-and-black hazard stripes and a sign clearly reading 'DO NOT PRESS'. So naturally, we're pressing it.",
+        "use": {
+          "default": "Pressed the giant red button!",
+          "action": "press_red_button",
+          "escalatingLines": [
+            "BZZZT! Warning lights flash! 'I literally bolted a sign to the pedestal.'",
+            "WHOOSH! The LED rocket bar goes into hyperdrive. Nothing exploded... yet.",
+            "CLUNK! Wait\u2014check the CCTV or walk back to Room 1. You just swapped the Toronto storm for a deep-space nebula!",
+            "DING! Deployed emergency pixel sunglasses to all plush personnel across both rooms.",
+            "Okay, you're just pushing my buttons now. (Toggled Room 1 anomaly state!)"
+          ]
+        },
+        "pickup": "It's bolted to a 300-pound steel pedestal.",
+        "talk": "You know I'm going to press you."
+      }
+    }
+  ]
+}

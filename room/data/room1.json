@@ -1,0 +1,422 @@
+{
+  "id": "room1",
+  "title": "The Cozy Stormy Study",
+  "background": "assets/room1-bg.webp",
+  "viewBox": "0 0 1344 628",
+  "note": "Polygon coordinates are starter bounding boxes mapped to the 1344x628 canvas. Use ?debug=1 in the browser to fine-tune vertices cleanly.",
+  "hotspots": [
+    {
+      "id": "left_door",
+      "name": "hallway door",
+      "points": "32,155 204,195 198,556 58,595",
+      "verbs": {
+        "look": "Leads back out to the hallway\u2014and the real world.",
+        "use": "I'd go outside, but it's pouring and the Wi-Fi drops off past the doormat.",
+        "pickup": "Too heavy. Also, my landlord would have questions.",
+        "talk": "Knock, knock. Nobody's there. Just rain."
+      }
+    },
+    {
+      "id": "umbrella_stand",
+      "name": "goofy umbrella stand",
+      "points": "16,442 128,442 135,612 22,612",
+      "verbs": {
+        "look": "An unsettlingly cheerful ceramic stand holding a purple-handled umbrella.",
+        "pickup": {
+          "default": "Grabbed the umbrella. The stand looks mildly betrayed.",
+          "action": "pickup_umbrella",
+          "ifFlag:hasUmbrella": "Just an empty ceramic monster sitting in its own puddle."
+        },
+        "use": {
+          "default": "Better just pick up the umbrella instead of wrestling the stand.",
+          "ifFlag:hasUmbrella": "It's already empty."
+        },
+        "talk": {
+          "default": "Oh boy, here we go...",
+          "action": "talk_umbrella_stand"
+        }
+      }
+    },
+    {
+      "id": "bookshelf",
+      "name": "crooked bookshelf",
+      "points": "224,205 426,205 418,522 232,522",
+      "verbs": {
+        "look": {
+          "default": "Packed with old manuals, sci-fi paperbacks, and one suspiciously tilted hardcover on the middle shelf.",
+          "ifFlag:bookshelfUnlocked": "The latch is open! Pulling that tilted book should swing the whole shelf aside."
+        },
+        "use": {
+          "default": "The tilted book won't budge\u2014there's an acoustic lock humming behind the shelf waiting for a 3-note chime.",
+          "ifFlag:bookshelfUnlocked": "CLUNK! The whole crooked bookshelf groans and swings wide open...",
+          "actionIfUnlocked": "enter_room2"
+        },
+        "pickup": "I'm not carrying an entire bookcase in my pockets. Even in a 1993 adventure game.",
+        "talk": "Hey bookshelf, open sesame. ...Worth a shot."
+      }
+    },
+    {
+      "id": "cyan_flask",
+      "name": "glowing cyan flask",
+      "points": "325,135 376,135 376,208 325,208",
+      "verbs": {
+        "look": {
+          "default": "Bubbling faintly with glowing cyan phosphor—definitely not OSHA-approved. Might shine brighter in the dark, or recharge something faded.",
+          "ifDark": "Whoa—with both lamps off, the cyan glow illuminates a faint chalked number on the ceiling beam: 1993."
+        },
+        "pickup": {
+          "default": "Carefully dipped a tiny dropper vial of glowing cyan phosphor without disturbing the main flask. OSHA still disapproves.",
+          "action": "pickup_glow_vial",
+          "ifFlag:hasGlowVial": "Already siphoned a sample vial of cyan phosphor. Leaving the main flask alone."
+        },
+        "use": "I'm not drinking that. Maybe I can grab a small sample vial to recharge something dull.",
+        "talk": "Blub. Blub."
+      }
+    },
+    {
+      "id": "compact_synth",
+      "name": "compact synthesizer",
+      "points": "295,442 444,442 446,568 295,568",
+      "verbs": {
+        "look": "A chunky little analog synth plugged straight into the wall. Wait\u2014one cable runs right behind the bookshelf.",
+        "use": {
+          "default": "Opening the synth keys...",
+          "action": "open_synth_modal"
+        },
+        "pickup": "Bolted to the stand, and honestly I've got enough gear to haul.",
+        "talk": "It responds with a warm sawtooth hum."
+      }
+    },
+    {
+      "id": "desk_lamp",
+      "name": "red desk lamp",
+      "points": "404,296 502,296 502,455 404,455",
+      "verbs": {
+        "look": "A classic red articulating lamp casting a warm puddle of light over the desk.",
+        "use": {
+          "default": "*Click.* Toggled the desk lamp.",
+          "action": "toggle_desk_lamp"
+        },
+        "pickup": "Bolted down\u2014and I'd rather not work in total darkness unless I mean to.",
+        "talk": "Good lamp. Very bright."
+      }
+    },
+    {
+      "id": "crt_computer",
+      "name": "retro CRT computer",
+      "points": "466,326 606,326 616,458 460,458",
+      "verbs": {
+        "look": "A glorious beige CRT humming at 60Hz. Ready to run ROCKET.EXE or whatever's on a 3.5-inch floppy.",
+        "use": {
+          "default": "Booting the CRT monitor...",
+          "action": "open_crt_modal"
+        },
+        "useWith:floppy": {
+          "default": "Slid NEON_OS.DSK into drive A:. Booting the antigravity utility...",
+          "action": "open_crt_neon_os"
+        },
+        "pickup": "That monitor weighs forty pounds. My back hurts just hovering over it.",
+        "talk": "Computer! Enhance! ...Still nothing."
+      }
+    },
+    {
+      "id": "desk_drawer",
+      "name": "locked desk drawer",
+      "points": "584,458 668,458 668,554 584,554",
+      "verbs": {
+        "look": {
+          "default": "The bottom desk drawer has a small brass keyhole.",
+          "ifFlag:drawerUnlocked": "Unlocked and empty now\u2014already grabbed the boot floppy."
+        },
+        "use": {
+          "default": "Locked tight. I swear I hung the spare brass key somewhere high up so I wouldn't lose it.",
+          "ifFlag:drawerUnlocked": "Nothing else in here except three dead AA batteries and a rubber band."
+        },
+        "useWith:key": {
+          "default": "Click! Inside is a dusty 3.5-inch floppy labeled 'NEON_OS.DSK'.",
+          "action": "unlock_drawer_get_floppy"
+        },
+        "pickup": "It's part of the desk.",
+        "talk": "Open up, pal. No luck."
+      }
+    },
+    {
+      "id": "coffee_mug",
+      "name": "steaming coffee mug",
+      "points": "610,382 658,382 658,434 610,434",
+      "verbs": {
+        "look": "Still steaming. Possibly fueled by dark roast, possibly by pure pixel magic.",
+        "use": "Sip. Ah\u2014lukewarm ambition.",
+        "pickup": "Better leave it on the desk. Walking around with hot coffee near a synth is how tragedies start.",
+        "talk": "Don't talk to me until I've finished you."
+      }
+    },
+    {
+      "id": "chalkboard",
+      "name": "antigravity chalkboard",
+      "points": "508,140 634,126 638,205 516,218",
+      "verbs": {
+        "look": "Scrawled in chalk: 'NEON ANTIGRAVITY: Fg = 0' next to a floating anvil doodle. Earth gravity is 9.8, last I checked.",
+        "use": "Changing it on the chalkboard won't patch the actual firmware. Need the computer for that.",
+        "pickup": "Screwed right into the plaster.",
+        "talk": "Ah yes, classic physics. Fg = 0."
+      }
+    },
+    {
+      "id": "corkboard",
+      "name": "cluttered corkboard",
+      "points": "470,218 666,196 680,336 484,358",
+      "verbs": {
+        "look": {
+          "default": "Pinned diagrams, a dusty sheet of faded 90s glow-in-the-dark star stickers, and a yellow sticky note: '3-note bookshelf override is pressed on the hidden B-side—if the turntable ever stops jamming. Hint Desk: 5555.'",
+          "action": "unlock_checklist",
+          "ifFlag:hasStars": "Pinned diagrams and the yellow sticky note: '3-note bookshelf override is pressed on the hidden B-side—if the turntable ever stops jamming. Hint Desk: 5555.'"
+        },
+        "use": {
+          "default": "Copied the task list into Notes so I don't forget.",
+          "action": "open_notes_modal"
+        },
+        "pickup": {
+          "default": "Unpinned the dusty sheet of faded 90s plastic star stickers! Their glow died decades ago—they'll need something glowing to recharge them.",
+          "action": "pickup_faded_stars",
+          "ifFlag:hasStars": "Already grabbed the star stickers off the corkboard."
+        },
+        "talk": "A wall of reminders judging me silently."
+      }
+    },
+    {
+      "id": "stormy_window",
+      "name": "stormy window",
+      "points": "734,195 894,180 912,390 755,405",
+      "verbs": {
+        "look": {
+          "default": "Lightning, sideways rain, and trees bending in half. Perfect weather to stay tucked inside.",
+          "ifFlag:room1SpaceWindow": "Wait... did pressing that red button turn Toronto into a deep-space nebula? Neat."
+        },
+        "use": "Open a window in this storm? Absolutely not.",
+        "pickup": "Hard pass.",
+        "talk": "Hey storm\u2014keep it down out there."
+      }
+    },
+    {
+      "id": "neon_rig",
+      "name": "NEON 0.1 antigravity rig",
+      "points": "732,396 846,396 846,542 732,542",
+      "verbs": {
+        "look": {
+          "default": "A humming prototype box labeled 'NEON 0.1'. A perfectly good wrench is hovering right above it in a blue field.",
+          "ifFlag:gravityFixed": "The blue field is off\u2014the wrench dropped cleanly onto the casing."
+        },
+        "pickup": {
+          "default": "The antigravity field shoves my hand back! I need to reset Fg = 0 on the computer first.",
+          "ifFlag:gravityFixed": "Grabbed the wrench! Solid steel, zero floating.",
+          "actionIfGravityFixed": "pickup_wrench",
+          "ifFlag:hasWrench": "I already took the wrench. Leaving the glowing vacuum tubes alone."
+        },
+        "use": {
+          "default": "No physical switches on the box\u2014it's controlled by NEON_OS on the CRT.",
+          "ifFlag:gravityFixed": "Gravity is back to normal. Better not poke it again."
+        },
+        "talk": "Good job defying Newton, little buddy. Now give me my wrench."
+      }
+    },
+    {
+      "id": "rotary_phone",
+      "name": "rotary telephone",
+      "points": "846,400 924,400 936,522 842,522",
+      "verbs": {
+        "look": "A heavy cream-colored rotary phone. Could double as a blunt instrument in a pinch.",
+        "use": {
+          "default": "Picking up the receiver...",
+          "action": "open_phone_or_intro"
+        },
+        "talk": {
+          "default": "Picking up the receiver...",
+          "action": "open_phone_or_intro"
+        },
+        "pickup": "Cord's wired straight into the wall jack."
+      }
+    },
+    {
+      "id": "ceiling_mobile",
+      "name": "hanging ceiling mobile",
+      "points": "996,65 1118,65 1118,175 996,175",
+      "verbs": {
+        "look": {
+          "default": "A crooked mobile with a tiny rocket, a moon, a gear... and an actual brass key dangling from the string.",
+          "ifFlag:hasKey": "Just the rocket, moon, and gear spinning gently now."
+        },
+        "pickup": {
+          "default": "Way too high to grab bare-handed. I need something long with a hook.",
+          "ifFlag:hasKey": "Already snagged the key off it."
+        },
+        "useWith:umbrella": {
+          "default": "Hooked the curved umbrella handle around the string\u2014got the Brass Key!",
+          "action": "pickup_key"
+        },
+        "use": "Can't quite reach it without a tool.",
+        "talk": "Come down here, tiny key."
+      }
+    },
+    {
+      "id": "tentacle_poster",
+      "name": "framed tentacle poster",
+      "points": "992,196 1098,196 1106,336 998,336",
+      "verbs": {
+        "look": "A grumpy, legless purple tentacle plotting world domination. Honestly, it's better without legs\u2014didn't have a leg to stand on anyway.",
+        "use": "It's firmly hung. No secret safe behind this one.",
+        "pickup": "Leave it up\u2014it ties the crooked walls together.",
+        "talk": "I feel like I could... take over the world!"
+      }
+    },
+    {
+      "id": "wall_clock",
+      "name": "wonky wall clock",
+      "points": "1165,134 1244,134 1244,254 1165,254",
+      "verbs": {
+        "look": "The hands are frozen at 10:10. Even a broken clock is right twice a day\u2014and weirdly specific as a 4-digit phone code.",
+        "use": "Winding it does nothing. It's committed to 10:10.",
+        "pickup": "Too high and too crooked.",
+        "talk": "Tick. ...No tock."
+      }
+    },
+    {
+      "id": "teddy_bear",
+      "name": "scruffy teddy bear",
+      "points": "986,396 1062,396 1062,482 986,482",
+      "verbs": {
+        "look": "A cozy, slightly scruffy plush bear claiming the best seat in the house.",
+        "look2": "Looks like someone's ready for a rainy-night nap. Honestly, can't blame him.",
+        "pickup": "He looks way too comfortable in that chair. Let him keep watch.",
+        "use": "Gave him a quick pat. Morale +1.",
+        "talk": {
+          "default": "Clearing my throat for a serious heart-to-heart with the bear...",
+          "action": "talk_room1_bear"
+        }
+      }
+    },
+    {
+      "id": "armchair",
+      "name": "worn orange armchair",
+      "points": "942,350 1152,350 1152,550 942,550",
+      "verbs": {
+        "look": "Deep cushions, warm light, storm outside. Dangerous levels of cozy.",
+        "use": "If I sit down right now, this secret room is never getting unlocked.",
+        "pickup": "Way above my carrying capacity.",
+        "talk": "Stop tempting me, chair."
+      }
+    },
+    {
+      "id": "floor_lamp",
+      "name": "tall floor lamp",
+      "points": "1120,256 1218,256 1218,546 1120,546",
+      "verbs": {
+        "look": "A slightly bent brass floor lamp casting a warm amber glow.",
+        "use": {
+          "default": "*Click.* Toggled the floor lamp.",
+          "action": "toggle_floor_lamp"
+        },
+        "pickup": "Too tall for my pockets.",
+        "talk": "I love lamp."
+      }
+    },
+    {
+      "id": "cardboard_box",
+      "name": "cardboard box of parts",
+      "points": "786,518 972,518 972,625 786,625",
+      "verbs": {
+        "look": "An open cardboard box stuffed with spare gears, coils, and a tiny pastel-blue safety-pin sticker on the front panel.",
+        "look2": "A box of old parts, packing material, and... wait, is that a faint crinkling sound? Must be packing peanuts.",
+        "pickup": {
+          "default": "Rummaged through the parts and pulled out a shiny Brass Gear!",
+          "action": "pickup_gear",
+          "ifFlag:hasGear": "Just tangled wires and packing peanuts left in here."
+        },
+        "use": {
+          "default": "Rummaged through the parts and pulled out a shiny Brass Gear!",
+          "action": "pickup_gear",
+          "ifFlag:hasGear": "Already grabbed the useful gear."
+        },
+        "talk": "Hello, box of forgotten weekend projects."
+      }
+    },
+    {
+      "id": "monster_slippers",
+      "name": "monster slippers",
+      "points": "1026,542 1166,542 1166,612 1026,612",
+      "verbs": {
+        "look": "Fuzzy slippers with googly eyes and felt teeth. Peak home-office footwear.",
+        "use": "Tempting, but I need to keep moving.",
+        "pickup": "They're happier guarding the rug.",
+        "talk": "They stare back blankly."
+      }
+    },
+    {
+      "id": "record_player",
+      "name": "vintage record player",
+      "points": "1172,380 1330,380 1330,545 1172,545",
+      "verbs": {
+        "look": {
+          "default": "A chunky turntable with a brass wind-up key on the side. The mechanism looks stripped and jammed.",
+          "ifFlag:turntableFixed": "Spinning smooth as butter now! Drop a record from the crate on it."
+        },
+        "use": {
+          "default": "The wind-up mechanism is jammed\u2014it needs a spare brass gear and a wrench to tighten it down.",
+          "ifFlag:turntableFixed": "Needle drops... \u266a C \u2013 E \u2013 G \u266a plays cleanly off the hidden B-side!",
+          "actionIfFixed": "play_melody"
+        },
+        "useWith:gear": {
+          "default": "Slotted the Brass Gear into the side housing! Still loose\u2014needs a wrench to tighten it.",
+          "action": "install_gear"
+        },
+        "useWith:wrench": {
+          "default": "Need a replacement gear inside before tightening anything.",
+          "ifFlag:gearInstalled": "Tightened it down with the wrench! The turntable is back in business.",
+          "actionIfGearInstalled": "fix_turntable"
+        },
+        "pickup": "Never pick up a turntable while the tonearm's unlocked.",
+        "talk": "Play me something good."
+      }
+    },
+    {
+      "id": "vinyl_crate",
+      "name": "crate of vinyl records",
+      "points": "1218,524 1338,524 1338,618 1218,618",
+      "verbs": {
+        "look": "A wooden crate packed with 12-inch pressings\u2014including one plain white-label sleeve marked 'B-SIDE OVERRIDE'.",
+        "use": {
+          "default": "I'd spin that B-side record, but the turntable right above it is jammed.",
+          "ifFlag:turntableFixed": "Dropped the B-side onto the platter! Out floats a crystal-clear 3-note chime: \u266a C \u2013 E \u2013 G \u266a",
+          "actionIfFixed": "play_melody"
+        },
+        "pickup": "Just grab the B-side once the turntable's actually spinning.",
+        "talk": "Ah, warm analog compression."
+      }
+    },
+    {
+      "id": "alien_painting",
+      "name": "framed alien mesa painting",
+      "points": "1232,216 1344,196 1344,332 1236,336",
+      "verbs": {
+        "look": {
+          "default": "A weirdly soothing painting of an alien mesa. Peeking behind the frame reveals a brass wall safe stamped: 'ORBITAL MAGNETIC LOCK — NEEDS NEBULA LINE-OF-SIGHT + POD ON-AIR CARRIER'.",
+          "ifFlag:safeUnlocked": "Whoa! The Room 2 orbital carrier popped the painting right off its latch—there's a shiny Golden Tentacle Figurine inside the wall safe!",
+          "ifFlag:hasTrophy": "The hidden brass wall safe behind the alien mesa painting is swung open and empty now."
+        },
+        "use": {
+          "default": "Magnetic lock won't budge. The stamp says it needs Nebula line-of-sight on Room 1's window AND a live ON-AIR carrier pulsed from the secret broadcast pod.",
+          "ifFlag:safeUnlocked": "Reached inside the unlocked wall safe and grabbed the limited-edition Golden Tentacle Figurine!",
+          "actionIfSafeUnlocked": "pickup_trophy",
+          "ifFlag:hasTrophy": "Already cleared out the secret safe."
+        },
+        "pickup": {
+          "default": "The painting is held flush against the wall by an orbital magnetic lock.",
+          "ifFlag:safeUnlocked": "Snagged the limited-edition Golden Tentacle Figurine right out of the hidden wall safe!",
+          "actionIfSafeUnlocked": "pickup_trophy",
+          "ifFlag:hasTrophy": "I'll leave the alien mesa painting hanging—already took the treasure behind it."
+        },
+        "talk": "Nice mesa. Terrible real estate."
+      }
+    }
+  ]
+}

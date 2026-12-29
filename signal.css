@@ -271,6 +271,13 @@ body.signal-home {
     border-color: rgba(249, 115, 22, 0.28);
 }
 
+.nav-tag-found {
+    color: #fde68a;
+    background: rgba(251, 191, 36, 0.16);
+    border-color: rgba(251, 191, 36, 0.55);
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+}
+
 /* --- Tree Lists --- */
 .tree-list {
     list-style: none;
