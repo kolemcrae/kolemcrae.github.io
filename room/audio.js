@@ -479,6 +479,16 @@
     playTone({ freq: 783.99, type: 'triangle', duration: 0.28, gain: 0.11, delay: 0.52 });
   }
 
+  function playPhoneRing() {
+    // Crisp vintage double rotary bell trill
+    for (let burst = 0; burst < 2; burst++) {
+      const baseDelay = burst * 0.28;
+      for (let i = 0; i < 4; i++) {
+        playTone({ freq: i % 2 === 0 ? 1180 : 1420, type: 'triangle', duration: 0.045, gain: 0.09, delay: baseDelay + i * 0.045 });
+      }
+    }
+  }
+
   function startPodMusicTimer() {
     stopPodMusicTimer();
     const pattern = [196.0, 246.94, 293.66, 392.0, 293.66, 246.94, 220.0, 293.66];
@@ -555,6 +565,7 @@
     playMicrowaveDefrost,
     playSubBassBoom,
     playPlantGrow,
+    playPhoneRing,
     togglePodMusic,
     stopPodMusic,
     isPodMusicPlaying,

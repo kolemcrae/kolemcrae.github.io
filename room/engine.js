@@ -332,6 +332,7 @@
     playMicrowaveDefrost() {},
     playSubBassBoom() {},
     playPlantGrow() {},
+    playPhoneRing() {},
     togglePodMusic: () => false,
     stopPodMusic() {},
     isPodMusicPlaying: () => false,
@@ -597,6 +598,7 @@
       schemaVersion: SAVE_SCHEMA_VERSION,
       room: 'room1',
       answeredPhone: false,
+      phoneAnsweredStage: -1,
       hasChecklist: false,
       hasUmbrella: false,
       hasKey: false,
@@ -678,6 +680,9 @@
       }
       if (parsed.synthCodePlayed === undefined && merged.bookshelfUnlocked) {
         merged.synthCodePlayed = true;
+      }
+      if (parsed.phoneAnsweredStage === undefined) {
+        merged.phoneAnsweredStage = merged.answeredPhone ? getTargetPhoneStage(merged) : -1;
       }
       if (!merged.dumbwaiter || typeof merged.dumbwaiter !== 'object') {
         merged.dumbwaiter = { currentFloor: 'kitchen', contents: ['seedling'] };
@@ -918,6 +923,7 @@
 
     openModal: null, // 'notes' | 'phone' | 'crt' | 'synth' | 'radio' | 'cctv' | null
     phoneDigits: '',
+    lastRungStage: -1,
     synthBuffer: [],
     rocketChecked: false,
     rocketAvailable: false,
@@ -1809,6 +1815,31 @@
     return Boolean(g.bookshelfUnlocked || g.visitedRoom2);
   }
 
+  function getTargetPhoneStage(g = state.game) {
+    if (g.visitedRoom2 || g.broadcastComplete || g.bookshelfUnlocked) return 3;
+    const locksDone = [g.synthCodePlayed, g.transformerPowered, g.basementBoosterOnline].filter(Boolean).length;
+    if (locksDone >= 2) return 2;
+    if (g.hallwayUnlocked) return 1;
+    return 0;
+  }
+
+  function hasPendingPhoneCall(g = state.game) {
+    if (g.visitedRoom2 || g.broadcastComplete) return false;
+    return (g.phoneAnsweredStage ?? -1) < getTargetPhoneStage(g);
+  }
+
+  function notifyPhoneRingIfNeeded() {
+    if (!hasPendingPhoneCall()) return;
+    const stage = getTargetPhoneStage();
+    if (state.lastRungStage === stage) return;
+    state.lastRungStage = stage;
+    AudioFX.playPhoneRing();
+    updateStageVisuals();
+    if (state.currentRoomId !== 'room1') {
+      showToast('☎ Study rotary phone is ringing! (Next clue)', 3200);
+    }
+  }
+
   function checkBookshelfUnlock() {
     const g = state.game;
     if (!g.bookshelfUnlocked && g.synthCodePlayed && g.transformerPowered && g.basementBoosterOnline) {
@@ -1819,6 +1850,7 @@
       pulseNotesButton();
       updateStageVisuals();
       showToast('★ ALL 3 HOUSE LOCKS CLEAR! The crooked bookshelf in the Study is now unlatched!');
+      window.setTimeout(() => notifyPhoneRingIfNeeded(), 900);
       return true;
     }
     return false;
@@ -1893,8 +1925,8 @@
     dom.fxPaintingSafe.classList.toggle('hidden', !isRoom1 || !g.safeUnlocked);
     dom.fxSafeTrophy.classList.toggle('hidden', !isRoom1 || !g.safeUnlocked || g.hasTrophy);
 
-    // Room 1 Cold-Open Phone Ring Bubble
-    const showPhoneRing = isRoom1 && !g.answeredPhone && !isDebugEdit;
+    // Room 1 Progressive Phone Ring Bubble (rings on cold open + each new milestone!)
+    const showPhoneRing = isRoom1 && hasPendingPhoneCall() && !isDebugEdit;
     dom.fxPhoneRing.classList.toggle('hidden', !showPhoneRing);
 
     // Room 1 Loop-Back Gag #1: Deep-Space Nebula Window
@@ -2022,7 +2054,7 @@
       basement: g.basementBoosterOnline,
     };
 
-    dom.notesAct2Wrap.classList.remove('hidden');
+    dom.notesAct2Wrap.classList.toggle('hidden', !(g.hallwayUnlocked || g.visitedRoom2));
     dom.notesGoLiveRow.classList.toggle('hidden', !g.visitedRoom2);
     dom.notesGoLiveBtn.textContent = g.broadcastComplete
       ? '★ Replay ON AIR Finale'
@@ -2126,22 +2158,44 @@
     openModal('ending');
   }
 
-  /* --- 2. Rotary Phone Intro + Hotline Dialer --- */
+  /* --- 2. Progressive Rotary Phone Calls + Hotline Dialer --- */
   function answerPhoneIntro() {
     const g = state.game;
+    const stage = getTargetPhoneStage(g);
     AudioFX.playClick();
     g.answeredPhone = true;
+    g.phoneAnsweredStage = stage;
     const unlockedNow = !g.hasChecklist;
     g.hasChecklist = true;
     savePersistedState();
     updateStageVisuals();
     if (unlockedNow) {
       pulseNotesButton();
-      showToast('Checklist added to Notes!');
+      showToast('Step 1 added to Notes!');
     }
-    showDialogue(
-      "\"Hey—good timing. I locked myself out of the secret Lost Astronaut Radio pod behind the crooked bookshelf, and three relays across the house are holding the latch shut. First grab the spare brass key up high to unlock the Study hallway door, then restore the Study synth, Living Room 7.5V bus, and Basement breaker whenever you're ready. No rush—the storm isn't going anywhere.\""
-    );
+
+    if (stage === 0) {
+      showDialogue(
+        "\"Hey—good timing. I locked myself out of the secret pod behind the bookshelf. First up: grab that spare brass key hanging up high so you can unlock the Study hallway door.\""
+      );
+    } else if (stage === 1) {
+      showDialogue(
+        "\"Nice—the rest of the house is open! Three relays are keeping the crooked bookshelf shut: the Study synth, the Living Room 7.5V bus, and the Basement breaker. Tackle 'em in any order, no rush.\""
+      );
+    } else if (stage === 2) {
+      const remaining = !g.synthCodePlayed
+        ? 'the Study Synth override (C–E–G)'
+        : !g.transformerPowered
+          ? 'the Living Room 7.5V power bus'
+          : 'the Basement breaker fuse';
+      showDialogue(
+        `"Two relays down, just one left! Clear ${remaining} and that crooked bookshelf is all yours."`
+      );
+    } else {
+      showDialogue(
+        "\"All three house locks are green! Pull that crooked bookshelf wide open and step into the Secret Broadcast Pod!\""
+      );
+    }
   }
 
   function renderPhoneDisplay() {
@@ -2491,6 +2545,7 @@ OBJECT:   ${target}`;
         AudioFX.playObjectiveCheck();
         pulseNotesButton();
         showToast('Lock 1 Clear: Study Synth Override Stored!');
+        notifyPhoneRingIfNeeded();
       }
 
       window.setTimeout(() => {
@@ -2876,6 +2931,7 @@ OBJECT:   ${target}`;
         triggerShake();
         pulseNotesButton();
         showToast('★ Lock 2 Clear: 7.5V Power Bus Online! Train, CRT & Tape Deck active!');
+        notifyPhoneRingIfNeeded();
       }
       renderTransformerModal();
       updateStageVisuals();
@@ -3360,6 +3416,7 @@ OBJECT:   ${target}`;
         updateStageVisuals();
         pulseNotesButton();
         showToast('Hallway Door Unlocked! Rest of the House Open!');
+        window.setTimeout(() => notifyPhoneRingIfNeeded(), 700);
         if (!g.drawerUnlocked) {
           return {
             overrideLine:
@@ -3520,7 +3577,7 @@ OBJECT:   ${target}`;
       }
 
       case 'open_phone_or_intro': {
-        if (!g.answeredPhone) {
+        if (hasPendingPhoneCall()) {
           answerPhoneIntro();
           return { suppressDialogue: true };
         }
@@ -3855,6 +3912,7 @@ OBJECT:   ${target}`;
         triggerShake();
         pulseNotesButton();
         showToast('★ Lock 3 Clear: Sump Pump, Sub-Bass Booster & 4th Dumbwaiter Stop Online!');
+        notifyPhoneRingIfNeeded();
         return;
       }
 
@@ -5236,6 +5294,7 @@ OBJECT:   ${target}`;
       state.game = createDefaultGameState();
       state.lookCounts = {};
       state.gagCounts = {};
+      state.lastRungStage = -1;
       state.convo.asked = {};
       state.ledBurstActive = false;
       try {
