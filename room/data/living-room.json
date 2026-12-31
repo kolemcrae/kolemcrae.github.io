@@ -1,0 +1,171 @@
+{
+  "id": "living-room",
+  "title": "The Living Room (Hoarder's Den)",
+  "background": "assets/living-room-bg.webp",
+  "viewBox": "0 0 1344 628",
+  "audio": {
+    "rainCutoffHz": 550,
+    "rainGain": 0.07,
+    "crtHumHz": 60
+  },
+  "hotspots": [
+    {
+      "id": "exit_hallway",
+      "name": "stairwell & hallway",
+      "points": "36,80 212,135 208,522 72,576",
+      "verbs": {
+        "look": "The main stairwell landing\u2014up leads back to the Cozy Stormy Study, and down leads straight into the Analog Galley Kitchen.",
+        "use": {
+          "default": "Stepping onto the stairwell landing...",
+          "action": "open_living_stairs"
+        },
+        "pickup": "Hard to fit a whole staircase in my jeans.",
+        "talk": "Echo... echo..."
+      }
+    },
+    {
+      "id": "model_train_layout",
+      "name": "miniature train table",
+      "points": "310,432 1030,432 1030,624 310,624",
+      "verbs": {
+        "look": {
+          "default": "Dominates 70% of the room on a massive wooden table. A tiny plastic conductor is stuck inside the east tunnel, rethinking his career.",
+          "ifFlag:transformerPowered": "The 7.5V transformer hums warmly\u2014the tiny locomotive headlight is lit and the 8:15 local to Nowhere is finally cleared for departure!"
+        },
+        "use": {
+          "default": "Without the right juice from the transformer box, the 8:15 local to Nowhere is indefinitely delayed.",
+          "ifFlag:transformerPowered": "Choo-choo! The little HO-scale train glides around the loop cleanly."
+        },
+        "pickup": "It takes up literally 70% of the living room.",
+        "talk": "All aboard for procrastination station."
+      }
+    },
+    {
+      "id": "train_transformer",
+      "name": "model train transformer",
+      "points": "898,488 1006,488 1006,584 898,584",
+      "verbs": {
+        "look": {
+          "default": "A chunky vintage metal power pack with a big red dial. Puts out just enough unregulated voltage to make an electrician weep.",
+          "ifFlag:transformerPowered": "Dialed right to 7.5V\u2014hum is rock-steady and feeding clean power to the CRT TV and floor tape deck."
+        },
+        "use": {
+          "default": "Opening the transformer voltage dial...",
+          "action": "open_transformer"
+        },
+        "pickup": "Wired directly into the train table and the auxiliary wall bus.",
+        "talk": "Give me 7.5 volts of pure analog glory."
+      }
+    },
+    {
+      "id": "exercise_bike",
+      "name": "coat-buried exercise bike",
+      "points": "218,185 418,185 418,505 218,505",
+      "verbs": {
+        "look": "Started life as a New Year's resolution, achieved enlightenment as a winter coat rack.",
+        "use": "I'd have to excavate fourteen parkas just to reach the pedals.",
+        "pickup": "Zero chance I'm carrying fourteen winter coats and a steel flywheel.",
+        "talk": "Next Monday. Definitely next Monday."
+      }
+    },
+    {
+      "id": "taxidermy_badger",
+      "name": "taxidermy badger",
+      "points": "1132,302 1254,302 1254,394 1132,394",
+      "verbs": {
+        "look": {
+          "default": "Missing one glass eye and still judging every choice I've made since 2014. Looks surprisingly dense\u2014would make an excellent counterweight.",
+          "ifFlag:hasBadger": "Just an empty dusty patch on the bookshelf where the judgmental badger used to stare."
+        },
+        "pickup": {
+          "default": "Hoisted the Taxidermy Badger off the shelf! Unreasonably heavy\u2014perfect counterweight material.",
+          "action": "pickup_badger",
+          "ifFlag:hasBadger": "Already took the badger."
+        },
+        "use": {
+          "default": "Better pick him up if I need a heavy counterweight somewhere.",
+          "ifFlag:hasBadger": "He's no longer on the shelf."
+        },
+        "talk": "Nothing. Just pure, stuffed disdain."
+      }
+    },
+    {
+      "id": "static_crt",
+      "name": "static CRT television",
+      "points": "976,328 1106,328 1106,515 976,515",
+      "verbs": {
+        "look": {
+          "default": "Perched on a milk crate, locked onto a 3 AM rain-delay snowstorm.",
+          "ifFlag:transformerPowered": "The 7.5V transformer cleared the static! Now showing a crisp green orbital weather radar tracking the storm over Toronto."
+        },
+        "use": {
+          "default": "Smacking the side of the CRT...",
+          "action": "smack_static_crt"
+        },
+        "pickup": "My chiropractor explicitly forbade lifting CRT TVs off milk crates.",
+        "talk": "Shhhhhhhh\u2014pure analog snow."
+      }
+    },
+    {
+      "id": "living_reel_to_reel",
+      "name": "reel-to-reel tape recorder",
+      "points": "1072,526 1226,526 1226,624 1072,624",
+      "verbs": {
+        "look": {
+          "default": "Sitting right in the walking path where an ankle can find it in the dark. The reels look under-powered.",
+          "ifFlag:transformerPowered": "Powered cleanly at 7.5V! The aluminum reels are ready to spin at exact playback speed."
+        },
+        "use": {
+          "default": "Pressing Play on the floor tape deck...",
+          "action": "play_living_tape"
+        },
+        "pickup": "Too heavy\u2014and my shins prefer knowing right where it lives.",
+        "talk": "Just quiet magnetic hiss."
+      }
+    },
+    {
+      "id": "living_room_dumbwaiter",
+      "name": "built-in dumbwaiter cupboard",
+      "points": "802,94 1018,94 1018,460 802,460",
+      "isDumbwaiter": true,
+      "verbs": {
+        "look": "A tall pantry cupboard retrofitted right around the dumbwaiter shaft for emergency train-table snack delivery.",
+        "use": {
+          "default": "Checking the dumbwaiter cupboard...",
+          "action": "open_dumbwaiter"
+        },
+        "pickup": "It's literally built into the wall.",
+        "talk": "Send snacks, please."
+      }
+    },
+    {
+      "id": "model_ship",
+      "name": "unfinished model ship & glue",
+      "points": "1082,64 1220,64 1220,164 1082,164",
+      "verbs": {
+        "look": {
+          "default": "73% complete since 1989. Next to it sits a hefty jar of industrial ship-modeling epoxy that could probably seal a submarine hull—or a leaky house.",
+          "ifFlag:hasModelGlue": "73% complete since 1989. Already grabbed the jar of industrial modeling glue off the shelf."
+        },
+        "use": "One tiny touch on the rigging and thirty-seven years of work collapses—better just pick up the modeling glue beside it.",
+        "pickup": {
+          "default": "Grabbed the jar of 1989 Industrial Model Glue! Thick, mildly hazardous, and ideal for sealing stubborn house leaks.",
+          "action": "pickup_model_glue",
+          "ifFlag:hasModelGlue": "Already took the glue jar. Leaving the fragile wooden galleon untouched."
+        },
+        "talk": "She'll set sail any decade now."
+      }
+    },
+    {
+      "id": "cluttered_sofa",
+      "name": "newspaper-covered sofa",
+      "points": "455,305 820,305 820,460 455,460",
+      "verbs": {
+        "look": "A sagging couch buried in yellowed newspapers and unread manuals. If I sit down I may never resurface.",
+        "use": "Sitting on this couch feels like filing a missing-persons report on myself.",
+        "pickup": "I'm not moving a haunted sofa.",
+        "talk": "Don't tempt me."
+      }
+    }
+  ]
+}

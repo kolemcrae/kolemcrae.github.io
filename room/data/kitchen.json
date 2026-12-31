@@ -1,0 +1,196 @@
+{
+  "id": "kitchen",
+  "title": "The Analog Galley (Kitchen)",
+  "background": "assets/kitchen-bg.webp",
+  "viewBox": "0 0 1344 628",
+  "audio": {
+    "rainCutoffHz": 1400,
+    "rainGain": 0.1,
+    "dripBpm": 120
+  },
+  "hotspots": [
+    {
+      "id": "exit_solarium",
+      "name": "doorway to solarium",
+      "points": "1178,108 1318,52 1308,608 1190,545",
+      "verbs": {
+        "look": "An open doorway leading out into the rain-hammered glass solarium.",
+        "use": {
+          "default": "Stepping into the Mildewed Solarium...",
+          "action": "enter_solarium"
+        },
+        "pickup": "Too much door frame for my pockets.",
+        "talk": "Only rain drumming on glass answers back."
+      }
+    },
+    {
+      "id": "exit_basement_stub",
+      "name": "stairwell (living room / basement)",
+      "points": "35,120 245,150 250,590 60,618",
+      "verbs": {
+        "look": "Down leads to 'BASEMENT (DANGER)'\u2014and the stairs look like they were built by an optimist. The upper landing leads right back up to the Living Room.",
+        "use": {
+          "default": "Heading to the stairwell landing...",
+          "action": "open_kitchen_stairs"
+        },
+        "pickup": "Load-bearing stairs. Definitely staying put.",
+        "talk": "Hello down there? Just damp echoes."
+      }
+    },
+    {
+      "id": "floating_pot",
+      "name": "floating pot & ceiling leak",
+      "points": "512,26 666,26 666,258 512,258",
+      "verbs": {
+        "look": {
+          "default": "It's catching the ceiling leak, suspended by sheer surface tension, hardened bacon grease, and a total disregard for Newtonian physics.",
+          "ifFlag:kitchenLeakFixed": "Ceiling crack sealed bone-dry—and the instant the drips stopped, the saucepan finally surrendered to gravity and landed right on top of the toaster oven!"
+        },
+        "use": {
+          "default": "I tried to grab it, but it seems to have reached static aerodynamic equilibrium with the humidity. Maybe if the leak above it stopped...",
+          "ifFlag:kitchenLeakFixed": "Sitting solidly on top of the toaster oven now. Zero levitation, 100% compliance with Isaac Newton."
+        },
+        "useWith:model_glue": {
+          "default": "Smeared thick 1989 ship-modeling epoxy over the ceiling crack! The leak stops dead—and the hovering pot immediately loses its antigravity willpower and CLANG! drops straight onto the toaster oven!",
+          "action": "seal_kitchen_leak"
+        },
+        "useWith:umbrella": {
+          "default": "*PING!* Poked the hovering pot with the umbrella. It rang like a Tibetan singing bowl and floated right back to center.",
+          "ifFlag:kitchenLeakFixed": "Tapped the grounded saucepan on top of the toaster oven. *Clink!* Newton wins again."
+        },
+        "pickup": {
+          "default": "Nope. Touch that while it's catching the leak and the whole house probably loses structural integrity.",
+          "ifFlag:kitchenLeakFixed": "It's getting toasty warm on top of the toaster oven—better leave it right there."
+        },
+        "talk": {
+          "default": "'How's the weather up there?' *(faint tinny echo: Drip... drip...)*",
+          "ifFlag:kitchenLeakFixed": "'Welcome back to Earth, buddy.'"
+        }
+      }
+    },
+    {
+      "id": "toaster_oven",
+      "name": "toaster oven",
+      "points": "584,272 768,272 768,388 584,388",
+      "verbs": {
+        "look": "A heavy-duty toaster oven doing 100% of the household heating. No microwaves allowed on this floor.",
+        "use": "Warm, toasty, and completely magnetron-free. Great for crisping leftovers\u2014or drying out suspiciously soggy clues.",
+        "useWith:soggy_note": {
+          "default": "*DING!* Crisped the soggy note to golden-brown perfection! The faded schematic now reads clearly: 'LIVING ROOM TRANSFORMER: DIAL TO 7.5V. NOTE: DUMBWAITER PULLEY NEEDS HEAVY COUNTERWEIGHT AT SOLARIUM STOP.'",
+          "action": "dry_soggy_note"
+        },
+        "useWith:frozen_fuse": {
+          "default": "*DING!* Toasted the ice block cleanly off the fuse—zero microwaves required! Got a warm, dry Ceramic Fuse!",
+          "action": "defrost_fuse"
+        },
+        "pickup": "Way too hot and bolted to the counter's grease layer.",
+        "talk": "Good toaster oven. Zero magnetrons."
+      }
+    },
+    {
+      "id": "not_a_microwave_sign",
+      "name": "NOT A MICROWAVE sign",
+      "points": "620,368 696,368 696,418 620,418",
+      "verbs": {
+        "look": "Reads 'NOT A MICROWAVE' in bold, slightly passive-aggressive marker. The real microwave was banished to the basement.",
+        "use": "Its ideological position is already crystal clear.",
+        "pickup": "Leave it. People need to know where this kitchen stands.",
+        "talk": "Respect the boundary."
+      }
+    },
+    {
+      "id": "scumm_fridge",
+      "name": "retro fridge",
+      "points": "768,212 968,212 968,538 768,538",
+      "verbs": {
+        "look": "Plastered with retro magnets—including 'SCUMM', 'ASK ME ABOUT LOOM', 'STAN'S FISH MENU', and a sticky note reading 'OUT OF MILK'—plus a chicken-shaped kettle perched on top.",
+        "use": "Opened the door: just baking soda, half a lemon from 2019, and a grim reminder that we really are out of milk.",
+        "pickup": "Even with antigravity experience, I'm not pocketing a 1960s refrigerator.",
+        "talk": "I'm not asking the fridge about vintage fantasy games. We'll be here all night."
+      }
+    },
+    {
+      "id": "dripping_sink",
+      "name": "dripping sink",
+      "points": "328,348 504,348 504,475 328,475",
+      "verbs": {
+        "look": "Dripping at an exact, infuriating 120 BPM. Somewhere a minimalist techno producer is sampling this.",
+        "use": {
+          "default": "I cranked the tap shut as hard as I could. Now it's dripping at 120.5 BPM out of spite.",
+          "action": "crank_kitchen_faucet"
+        },
+        "pickup": "Plumbed straight into the questionable floor.",
+        "talk": "Drip. Drip. Drip. Relentless."
+      }
+    },
+    {
+      "id": "smiling_turnip",
+      "name": "grumpy turnip with knife",
+      "points": "488,284 565,284 565,388 488,388",
+      "verbs": {
+        "look": {
+          "default": "A deeply unimpressed root vegetable with a chef's knife wedged straight into its forehead. Might come in handy if I need to chip loose something frozen.",
+          "ifFlag:hasKnife": "A deeply unimpressed root vegetable, now mercifully knife-free."
+        },
+        "use": {
+          "default": "Better pick up the chef's knife if I need to chip loose something frozen.",
+          "ifFlag:hasKnife": "Already took the knife out—leaving the turnip to recover in peace."
+        },
+        "pickup": {
+          "default": "Carefully slid the Chef's Knife out of the turnip's forehead! It looks marginally less annoyed now.",
+          "action": "pickup_knife",
+          "ifFlag:hasKnife": "Already borrowed the chef's knife. The turnip can keep its dignity."
+        },
+        "talk": "It just scowls back. Honestly, relatable."
+      }
+    },
+    {
+      "id": "tentacle_calendar",
+      "name": "wall calendar",
+      "points": "455,190 515,190 515,295 455,295",
+      "verbs": {
+        "look": "Still flipped to June 1993. Somebody clearly stopped caring about deadlines right after lunch.",
+        "use": "No point flipping it forward\u2014this house runs on permanent 1993 time.",
+        "pickup": "Let it stay nailed to the plaster.",
+        "talk": "Ah, simpler times."
+      }
+    },
+    {
+      "id": "cat_clock",
+      "name": "cat wall clock",
+      "points": "680,115 740,115 740,260 680,260",
+      "verbs": {
+        "look": "Its eyes dart back and forth in perfect sync with the 120 BPM sink drip. The house has built its own metronome.",
+        "use": "I'm not messing with the rhythm section.",
+        "pickup": "Too high and too smug.",
+        "talk": "Tick. Tock. Judgy cat eyes."
+      }
+    },
+    {
+      "id": "bunny_cereal",
+      "name": "retro cereal box",
+      "points": "830,126 912,126 912,216 830,216",
+      "verbs": {
+        "look": "Hyperkinetic lagomorph-brand cereal. Part of a balanced, mildly chaotic breakfast.",
+        "use": "Way too stale\u2014pretty sure the marshmallows have fossilized.",
+        "pickup": "I'd rather not haul expired cereal around the house.",
+        "talk": "The mascot looks ready to solve a mystery via excessive property damage."
+      }
+    },
+    {
+      "id": "kitchen_dumbwaiter",
+      "name": "kitchen dumbwaiter",
+      "points": "1005,175 1168,175 1168,425 1005,425",
+      "isDumbwaiter": true,
+      "verbs": {
+        "look": "A creaky wooden dumbwaiter labeled 'DUMBWAITER', complete with a brass call bell and questionable rope tension. Runs vertically between 2F Living Room, 1F Kitchen, and B1 Basement—plus a completely unhinged overhead rope trolley strung across the Solarium's glass ceiling!",
+        "use": {
+          "default": "Inspecting the dumbwaiter shaft...",
+          "action": "open_dumbwaiter"
+        },
+        "pickup": "I'm not climbing in there. I have too much self-respect to become dumbwaiter filling.",
+        "talk": "Hello, shaft? Just pulley echoes."
+      }
+    }
+  ]
+}

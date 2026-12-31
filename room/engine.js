@@ -49,6 +49,13 @@
       text: '"One-zero... one-zero... Advisory for Sector 1993: local study wall clocks remain permanently synchronized to 10:10. Do not attempt to observe daylight savings."',
     },
     {
+      id: 'CH-05',
+      freq: 104.2,
+      name: '104.2 MHz — SUB-BASEMENT TUBE BOOSTER',
+      requiresBasement: true,
+      text: '"*BWWOOOOM* — Basement vacuum-tube sub-bass harmonic locked! Also, the exiled microwave down here wants you to know it is still deeply offended by the kitchen signage."',
+    },
+    {
       id: 'CH-04',
       freq: 107.4,
       name: '107.4 MHz — TORONTO GROUND CONTROL',
@@ -72,7 +79,7 @@
       id: 'key',
       name: 'Brass Key',
       short: 'Brass Key',
-      look: 'A small brass key snagged off the ceiling mobile. Looks just the right size for a desk drawer.',
+      look: 'A small brass key snagged off the ceiling mobile. Looks like it could fit both the Study hallway door and the locked desk drawer.',
       svg: `<svg class="inv-icon" viewBox="0 0 48 48" aria-hidden="true">
         <circle cx="15" cy="24" r="8" fill="#f9d276" stroke="#141821" stroke-width="2.5"/>
         <circle cx="15" cy="24" r="3" fill="#2d313c"/>
@@ -166,6 +173,115 @@
         <circle cx="20" cy="18" r="3" fill="#ffffff" opacity="0.85"/>
       </svg>`,
     },
+    shears: {
+      id: 'shears',
+      name: 'Rusty Shears',
+      short: 'Shears',
+      look: 'Squeaky, oxidized pruning shears from the Solarium potting bench. Sharp enough to negotiate with a hostile fern.',
+      svg: `<svg class="inv-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M12 10 L30 28 M36 10 L18 28" stroke="#9aa5b8" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M16 26 L12 39 M32 26 L36 39" stroke="#c86b42" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="3.5" fill="#eab854" stroke="#141821" stroke-width="2"/>
+      </svg>`,
+    },
+    soggy_note: {
+      id: 'soggy_note',
+      name: 'Soggy Note',
+      short: 'Soggy Note',
+      look: 'A waterlogged, smeared blueprint pulled from behind the Solarium fern. Completely unreadable until dried somewhere warm—and definitely NOT a microwave.',
+      svg: `<svg class="inv-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M11 9 L33 9 L37 14 L37 39 L11 39 Z" fill="#8fa8bf" stroke="#141821" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M16 18 Q24 22 32 18 M16 25 Q22 29 31 25 M16 32 Q24 34 29 31" fill="none" stroke="#3b536b" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="33" cy="36" r="3" fill="#5ffbf1"/>
+      </svg>`,
+    },
+    dry_note: {
+      id: 'dry_note',
+      name: 'Crisp Note',
+      short: '7.5V Note',
+      look: "Toasted golden-brown! Clearly reads: 'LIVING ROOM TRANSFORMER: DIAL TO 7.5V. NOTE: DUMBWAITER PULLEY NEEDS HEAVY COUNTERWEIGHT ON SOLARIUM FLOOR.'",
+      svg: `<svg class="inv-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M11 9 L33 9 L37 14 L37 39 L11 39 Z" fill="#f7e4b4" stroke="#141821" stroke-width="2.4" stroke-linejoin="round"/>
+        <text x="24" y="24" text-anchor="middle" fill="#a8431e" font-family="monospace" font-size="10" font-weight="900">7.5V</text>
+        <line x1="15" y1="30" x2="32" y2="30" stroke="#7c5b32" stroke-width="2"/>
+        <line x1="15" y1="34" x2="28" y2="34" stroke="#7c5b32" stroke-width="2"/>
+      </svg>`,
+    },
+    badger: {
+      id: 'badger',
+      name: 'Taxidermy Badger',
+      short: 'Badger',
+      look: 'One missing glass eye, surprisingly heavy, and silently judging every decision I have made since 2014. World-class counterweight.',
+      svg: `<svg class="inv-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <ellipse cx="26" cy="29" rx="14" ry="10" fill="#7c756c" stroke="#141821" stroke-width="2.4"/>
+        <ellipse cx="15" cy="26" rx="8" ry="6" fill="#ece8df" stroke="#141821" stroke-width="2.2"/>
+        <path d="M10 23 L19 22 M10 28 L18 28" stroke="#141821" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="8" cy="26" r="2" fill="#141821"/>
+        <circle cx="14" cy="24" r="1.6" fill="#f38ba8"/>
+      </svg>`,
+    },
+    seedling: {
+      id: 'seedling',
+      name: 'Potted Seedling',
+      short: 'Seedling',
+      look: 'A cheerful little sprout riding the house dumbwaiter in a tiny terracotta pot. Looks suspiciously thirsty.',
+      svg: `<svg class="inv-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <polygon points="15,27 33,27 30,40 18,40" fill="#c96b43" stroke="#141821" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="13" y="23" width="22" height="5" rx="1.5" fill="#dd7d52" stroke="#141821" stroke-width="2"/>
+        <path d="M24 23 L24 14 M24 17 C18 11, 13 13, 15 18 C17 21, 22 19, 24 17 M24 15 C30 9, 35 11, 33 16 C31 19, 26 17, 24 15" fill="#74c67a" stroke="#141821" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>`,
+    },
+    knife: {
+      id: 'knife',
+      name: "Chef's Knife",
+      short: 'Knife',
+      look: 'A sturdy steel chef’s knife borrowed from the Kitchen’s grumpy turnip. Great for chipping loose something frozen.',
+      svg: `<svg class="inv-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M10 38 L22 26" stroke="#7c4a2d" stroke-width="6" stroke-linecap="round"/>
+        <path d="M21 27 L38 10 C40 17, 37 26, 27 31 Z" fill="#d8e1ec" stroke="#141821" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="25" y1="24" x2="35" y2="14" stroke="#ffffff" stroke-width="1.5" opacity="0.85"/>
+      </svg>`,
+    },
+    frozen_fuse: {
+      id: 'frozen_fuse',
+      name: 'Frozen Fuse',
+      short: 'Ice Fuse',
+      look: 'A chunky white ceramic fuse encased in a solid block of basement ice. Needs defrosting before going anywhere near a live breaker panel.',
+      svg: `<svg class="inv-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <polygon points="8,14 22,7 40,13 38,36 22,42 9,34" fill="#9be4ff" stroke="#141821" stroke-width="2.2" stroke-linejoin="round" opacity="0.9"/>
+        <g transform="rotate(-38 24 24)">
+          <rect x="13" y="20" width="22" height="8" rx="1.5" fill="#f5efe0" stroke="#141821" stroke-width="1.8"/>
+          <rect x="11" y="19.5" width="5" height="9" rx="1" fill="#eab854" stroke="#141821" stroke-width="1.6"/>
+          <rect x="32" y="19.5" width="5" height="9" rx="1" fill="#eab854" stroke="#141821" stroke-width="1.6"/>
+        </g>
+      </svg>`,
+    },
+    ceramic_fuse: {
+      id: 'ceramic_fuse',
+      name: 'Ceramic Fuse',
+      short: 'Fuse',
+      look: 'Warm, dry, and freshly defrosted! Ready to snap into the Basement breaker panel’s empty round socket.',
+      svg: `<svg class="inv-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(-35 24 24)">
+          <rect x="11" y="18" width="26" height="12" rx="2" fill="#f6f0de" stroke="#141821" stroke-width="2.4"/>
+          <rect x="7" y="17" width="8" height="14" rx="1.5" fill="#eab854" stroke="#141821" stroke-width="2.2"/>
+          <rect x="33" y="17" width="8" height="14" rx="1.5" fill="#eab854" stroke="#141821" stroke-width="2.2"/>
+          <line x1="17" y1="22" x2="31" y2="22" stroke="#ffffff" stroke-width="2"/>
+        </g>
+      </svg>`,
+    },
+    model_glue: {
+      id: 'model_glue',
+      name: 'Model Glue',
+      short: 'Glue',
+      look: 'A jar of thick 1989 industrial ship-modeling epoxy from the Living Room shelf. Strong enough to seal stubborn house leaks.',
+      svg: `<svg class="inv-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="18" y="8" width="12" height="7" rx="1.5" fill="#d9534f" stroke="#141821" stroke-width="2.2"/>
+        <rect x="14" y="15" width="20" height="25" rx="3" fill="#e8dfc5" stroke="#141821" stroke-width="2.4"/>
+        <rect x="16" y="21" width="16" height="12" fill="#f5cb5c" stroke="#141821" stroke-width="1.6"/>
+        <text x="24" y="30" text-anchor="middle" fill="#141821" font-family="monospace" font-size="8" font-weight="900">GLUE</text>
+      </svg>`,
+    },
   };
 
   const DEBUG_COLORS = [
@@ -206,6 +322,16 @@
     playSqueak() {},
     playSip() {},
     playSpin() {},
+    setRoomAmbience() {},
+    playPulleyCreak() {},
+    playSnip() {},
+    playToasterDing() {},
+    playThunder() {},
+    playTransformerHum() {},
+    playVictoryFanfare() {},
+    playMicrowaveDefrost() {},
+    playSubBassBoom() {},
+    playPlantGrow() {},
     togglePodMusic: () => false,
     stopPodMusic() {},
     isPodMusicPlaying: () => false,
@@ -272,10 +398,6 @@
       sfx: 'click',
       line: 'Checked the armchair frame. Structurally rated for up to 14 hours of uninterrupted rainy-day napping.',
     },
-    'key+left_door': {
-      sfx: 'click',
-      line: 'Tried the tiny brass key in the hallway door. Way too small—that’s definitely a desk-drawer key.',
-    },
     'wrench+crt_computer': {
       sfx: 'click',
       line: 'Percussive maintenance is a classic 1993 technique, sure, but this beige 486 is already humming fine.',
@@ -299,7 +421,98 @@
     'umbrella+lava_lamp': {
       line: 'Even in deep space, I know better than to joust with a hot glass lava lamp.',
     },
+    'badger+toaster_oven': {
+      line: 'I am definitely NOT putting a taxidermy badger in the toaster oven. That is a crime against both upholstery and culinary arts.',
+    },
+    'shears+exercise_bike': {
+      sfx: 'snip',
+      line: 'Tempting to cut through fourteen winter parkas, but it’s still Toronto out there.',
+    },
+    'shears+teddy_bear': {
+      line: 'Absolutely not! Put those rusty shears away from the Chief Morale Officer.',
+    },
+    'badger+scumm_fridge': {
+      line: 'He doesn’t need refrigeration. He’s already ice-cold.',
+    },
+    'soggy_note+dripping_sink': {
+      line: 'Adding MORE water to the soggy note feels architecturally counterproductive.',
+    },
+    'wrench+iron_boiler': {
+      sfx: 'clang',
+      line: '*CLANK!* Tapped the cast-iron boiler. The pressure needle jittered toward "REGRET", then settled back on "OPTIMISTIC".',
+    },
+    'knife+banished_microwave': {
+      line: 'Putting metal inside a haunted exiled microwave is a speedrun to meeting the fire department.',
+    },
+    'umbrella+sump_pump': {
+      sfx: 'click',
+      line: 'Prodded the sump pit float with the umbrella. *GLUG!* Yep, still wet down there.',
+    },
+    'badger+banished_microwave': {
+      line: 'Still not microwaving the taxidermy badger. Have some respect for the counterweight.',
+    },
+    'seedling+toaster_oven': {
+      line: 'Toasting a baby houseplant feels like an unnecessary villain origin story.',
+    },
+    'badger+sump_pump': {
+      line: 'He’s a dignified taxidermy badger, not a soggy basement buoy.',
+    },
+    'knife+teddy_bear': {
+      line: 'Whoa—put the chef’s knife away from the Chief Morale Officer immediately.',
+    },
+    'umbrella+boston_fern': {
+      sfx: 'squeak',
+      line: 'Poked the overgrown fern with the umbrella. A frond slapped it right back like a fencing duel.',
+    },
+    'shears+scumm_fridge': {
+      line: 'Trying to prune a 1960s steel refrigerator with rusty shears is bold, yet deeply doomed.',
+    },
+    'model_glue+teddy_bear': {
+      line: 'Absolutely not gluing the bear to the armchair. He already refuses to move for free.',
+    },
+    'frozen_fuse+coffee_mug': {
+      line: 'Iced fuse-flavored lukewarm coffee? Even I have standards.',
+    },
+    'dry_note+dripping_sink': {
+      line: 'I JUST toasted that clue dry! Why on earth would I re-sog it?!',
+    },
   };
+
+  // Rotating deadpan LucasArts rejections (plus escalating double-try snark!)
+  const REJECTION_POOL = [
+    (a, b) => `I don't think using the ${a} with the ${b} is going to pass a building inspection.`,
+    (a, b) => `Checked the 1993 adventure-game handbook: ${a} + ${b} is officially not a thing.`,
+    (a, b) => `Bold lateral thinking, honestly—but the ${a} and the ${b} have zero chemistry.`,
+    (a, b) => `Tried introducing the ${a} to the ${b}. Awkward silence all around.`,
+    (a, b) => `My inner engineer says no. My inner chaos gremlin says "funny, still no."`,
+    (a, b) => `Even in a crooked house with an antigravity pot, ${a} on ${b} makes no sense.`,
+    (a, b) => `Nothing happened, though somewhere a LucasArts playtester just smiled warmly.`,
+    (a, b) => `Look, I appreciate the commitment, but the ${a} refuses to cooperate with the ${b}.`,
+    (a, b) => `Pretty sure combining ${a} and ${b} voids at least three municipal warranties.`,
+  ];
+
+  const REJECTION_SPAM = [
+    (a, b) => `Still nope. Trying ${a} on ${b} twice won't bully physics into agreeing.`,
+    (a, b) => `At this point you're just seeing how many rejection lines I wrote for ${a} + ${b}. (Respect.)`,
+  ];
+
+  let rejectionIdx = 0;
+  let lastFailedPair = '';
+  let failedPairStreak = 0;
+
+  function getDeadpanRejection(itemName, targetName) {
+    const pairKey = `${itemName}|${targetName}`;
+    if (pairKey === lastFailedPair) {
+      failedPairStreak += 1;
+      const fn = REJECTION_SPAM[(failedPairStreak - 1) % REJECTION_SPAM.length];
+      return fn(itemName, targetName);
+    }
+    lastFailedPair = pairKey;
+    failedPairStreak = 0;
+    const fn = REJECTION_POOL[rejectionIdx % REJECTION_POOL.length];
+    rejectionIdx += 1;
+    return fn(itemName, targetName);
+  }
 
   // Cycling playful non-puzzle gags ("<hotspotId>:<verb>")
   const PROP_CYCLE_GAGS = {
@@ -359,23 +572,6 @@
         'Checked the fins on the display rocket. Aerodynamically adorable.',
       ],
     },
-    'broadcast_mic:use': {
-      sfx: 'click',
-      lines: [
-        "'Testing 1-2. If anything outside the porthole is listening, please stop fogging up the brass glass.'",
-        "'Coming up next on Lost Astronaut Radio: twenty solid minutes of warm vintage synth hum.'",
-        "'This is your captain speaking—we are currently parked illegally behind a crooked wooden bookshelf.'",
-        "'Shout-out to anyone who ignored the giant hazard sign on the big red button. You know who you are.'",
-      ],
-    },
-    'broadcast_mic:talk': {
-      sfx: 'click',
-      lines: [
-        "'You’re listening to Lost Astronaut Radio—all deep-space lo-fi, zero traffic reports.'",
-        "'Live from undisclosed orbital coordinates: tonight’s forecast calls for 100% chance of purple nebula.'",
-        "'Caller on line one? No? Okay, back to tape hiss.'",
-      ],
-    },
   };
 
   function playMicroSfx(name) {
@@ -383,6 +579,7 @@
     else if (name === 'sip') AudioFX.playSip();
     else if (name === 'spin') AudioFX.playSpin();
     else if (name === 'clang') AudioFX.playClang();
+    else if (name === 'snip') AudioFX.playSnip();
     else if (name === 'click') AudioFX.playClick();
   }
 
@@ -393,13 +590,17 @@
     return entry.lines[idx % entry.lines.length];
   }
 
+  const SAVE_SCHEMA_VERSION = 2;
+
   function createDefaultGameState() {
     return {
+      schemaVersion: SAVE_SCHEMA_VERSION,
       room: 'room1',
       answeredPhone: false,
       hasChecklist: false,
       hasUmbrella: false,
       hasKey: false,
+      hallwayUnlocked: false,
       drawerUnlocked: false,
       hasFloppy: false,
       floppyInserted: false,
@@ -409,6 +610,7 @@
       gearInstalled: false,
       turntableFixed: false,
       heardMelody: false,
+      synthCodePlayed: false,
       bookshelfUnlocked: false,
       visitedRoom2: false,
       deskLampOn: true,
@@ -425,6 +627,32 @@
       hasGlowVial: false,
       starsPlaced: false,
       starlightActivated: false,
+      discoveredRooms: ['room1'],
+      dumbwaiter: {
+        currentFloor: 'kitchen',
+        contents: ['seedling'],
+      },
+      hasShears: false,
+      fernTrimmed: false,
+      noteDried: false,
+      hasBadger: false,
+      dumbwaiterCounterweight: false,
+      transformerVoltage: 0,
+      transformerPowered: false,
+      livingTapeDecoded: false,
+      gnomeShiftCount: 0,
+      broadcastComplete: false,
+      talkedToUmbrellaStand: false,
+      hasKnife: false,
+      hasFrozenFuse: false,
+      fuseDefrosted: false,
+      basementBoosterOnline: false,
+      basementLightOn: true,
+      hasModelGlue: false,
+      kitchenLeakFixed: false,
+      solariumLeakFixed: false,
+      seedlingPlanted: false,
+      faucetCranks: 0,
       inventory: [],
     };
   }
@@ -442,6 +670,28 @@
       } else {
         merged.inventory = merged.inventory.filter((id) => Boolean(ITEMS[id]));
       }
+      if (!Array.isArray(merged.discoveredRooms) || !merged.discoveredRooms.length) {
+        merged.discoveredRooms = ['room1'];
+      }
+      if (parsed.hallwayUnlocked === undefined && (merged.visitedRoom2 || merged.discoveredRooms.length > 1)) {
+        merged.hallwayUnlocked = true;
+      }
+      if (parsed.synthCodePlayed === undefined && merged.bookshelfUnlocked) {
+        merged.synthCodePlayed = true;
+      }
+      if (!merged.dumbwaiter || typeof merged.dumbwaiter !== 'object') {
+        merged.dumbwaiter = { currentFloor: 'kitchen', contents: ['seedling'] };
+      } else {
+        merged.dumbwaiter = {
+          currentFloor: ['solarium', 'kitchen', 'living-room', 'basement'].includes(merged.dumbwaiter.currentFloor)
+            ? merged.dumbwaiter.currentFloor
+            : 'kitchen',
+          contents: Array.isArray(merged.dumbwaiter.contents)
+            ? merged.dumbwaiter.contents.filter((id) => Boolean(ITEMS[id]))
+            : [],
+        };
+      }
+      merged.schemaVersion = SAVE_SCHEMA_VERSION;
       return merged;
     } catch {
       return base;
@@ -460,6 +710,7 @@
   const dom = {
     gameFrame: document.getElementById('game-frame'),
     roomBadge: document.getElementById('room-badge'),
+    btnMap: document.getElementById('btn-map'),
     btnNotes: document.getElementById('btn-notes'),
     btnRocket: document.getElementById('btn-rocket'),
     btnSfx: document.getElementById('btn-sfx'),
@@ -476,6 +727,20 @@
     fxNoUmbrella: document.getElementById('fx-no-umbrella'),
     fxNoKey: document.getElementById('fx-no-key'),
     fxNoWrench: document.getElementById('fx-no-wrench'),
+    fxNoBadger: document.getElementById('fx-no-badger'),
+    fxNoTurnipKnife: document.getElementById('fx-no-turnip-knife'),
+    fxNoFloatingPot: document.getElementById('fx-no-floating-pot'),
+    fxKitchenLeakSealed: document.getElementById('fx-kitchen-leak-sealed'),
+    fxFallenPot: document.getElementById('fx-fallen-pot'),
+    fxSolariumLeakSealed: document.getElementById('fx-solarium-leak-sealed'),
+    fxTrimmedFern: document.getElementById('fx-trimmed-fern'),
+    fxMegaPlant: document.getElementById('fx-mega-plant'),
+    fxNoFrozenFuse: document.getElementById('fx-no-frozen-fuse'),
+    fxBasementPowered: document.getElementById('fx-basement-powered'),
+    fxBasementDark: document.getElementById('fx-basement-dark'),
+    fxCreepingGnome: document.getElementById('fx-creeping-gnome'),
+    fxAtmosCanvas: document.getElementById('fx-atmos-canvas'),
+    fxLightning: document.getElementById('fx-lightning'),
     fxGroundedWrench: document.getElementById('fx-grounded-wrench'),
     fxAjarBook: document.getElementById('fx-ajar-book'),
     fxPaintingSafe: document.getElementById('fx-painting-safe'),
@@ -495,6 +760,7 @@
     fxBookshelfGlint: document.getElementById('fx-bookshelf-glint'),
     fxRedAlert: document.getElementById('fx-red-alert'),
     fxPodMusic: document.getElementById('fx-pod-music'),
+    fxBroadcastReady: document.getElementById('fx-broadcast-ready'),
     fxPhoneRing: document.getElementById('fx-phone-ring'),
 
     dialogueBox: document.getElementById('dialogue-box'),
@@ -515,7 +781,10 @@
     modalNotes: document.getElementById('modal-notes'),
     notesIntro: document.getElementById('notes-intro'),
     notesList: document.getElementById('notes-list'),
-    notesBonusItem: document.getElementById('notes-bonus-item'),
+    notesAct2Wrap: document.getElementById('notes-act2-wrap'),
+    notesAct2List: document.getElementById('notes-act2-list'),
+    notesGoLiveRow: document.getElementById('notes-go-live-row'),
+    notesGoLiveBtn: document.getElementById('notes-go-live-btn'),
 
     modalPhone: document.getElementById('modal-phone'),
     phoneDisplay: document.getElementById('phone-display'),
@@ -579,11 +848,47 @@
     cctvCeilingStars: document.getElementById('cctv-ceiling-stars'),
     cctvStatusBar: document.getElementById('cctv-status-bar'),
 
+    // Expansion Room Modals (Dumbwaiter, Transformer, Stairwell, House Map)
+    modalDumbwaiter: document.getElementById('modal-dumbwaiter'),
+    dwHereLabel: document.getElementById('dw-here-label'),
+    dwFloorLabel: document.getElementById('dw-floor-label'),
+    dwSummonWrap: document.getElementById('dw-summon-wrap'),
+    dwSummonBtn: document.getElementById('dw-summon-btn'),
+    dwCarriageWrap: document.getElementById('dw-carriage-wrap'),
+    dwTray: document.getElementById('dw-tray'),
+    dwPockets: document.getElementById('dw-pockets'),
+    dwFloorBtns: Array.from(document.querySelectorAll('[data-dw-send]')),
+    dwBasementBtn: document.getElementById('dw-basement-btn'),
+    dwMsg: document.getElementById('dw-msg'),
+
+    modalTransformer: document.getElementById('modal-transformer'),
+    xfmVoltVal: document.getElementById('xfm-volt-val'),
+    xfmRelayBadge: document.getElementById('xfm-relay-badge'),
+    xfmSlider: document.getElementById('xfm-slider'),
+    xfmApplyBtn: document.getElementById('xfm-apply-btn'),
+    xfmMsg: document.getElementById('xfm-msg'),
+
+    modalStairs: document.getElementById('modal-stairs'),
+    stairsSubtitle: document.getElementById('stairs-subtitle'),
+    stairsChoices: document.getElementById('stairs-choices'),
+
+    modalMap: document.getElementById('modal-map'),
+    mapGrid: document.getElementById('map-grid'),
+
+    modalEnding: document.getElementById('modal-ending'),
+    endingEpilogue: document.getElementById('ending-epilogue'),
+    endingExploreBtn: document.getElementById('ending-explore-btn'),
+    endingReplayBtn: document.getElementById('ending-replay-btn'),
+
+    modalDev: document.getElementById('modal-dev'),
+    devRooms: document.getElementById('dev-rooms'),
+    devFlags: document.getElementById('dev-flags'),
+    devItems: document.getElementById('dev-items'),
+
     // Debug toolbar
     debugBar: document.getElementById('debug-bar'),
     dbgModeBtn: document.getElementById('dbg-mode-btn'),
-    dbgRoom1Btn: document.getElementById('dbg-room1-btn'),
-    dbgRoom2Btn: document.getElementById('dbg-room2-btn'),
+    dbgRoomBtns: Array.from(document.querySelectorAll('[data-dbg-room]')),
     dbgCoords: document.getElementById('dbg-coords'),
     dbgSelect: document.getElementById('dbg-hotspot-select'),
     dbgNewBtn: document.getElementById('dbg-new-btn'),
@@ -1087,6 +1392,48 @@
       return { title: 'Hailing Astronaut Teddy Bear', topics };
     }
 
+    if (convoId === 'exiled_microwave') {
+      const topics = [
+        {
+          id: 'mw_why',
+          prompt: "So... why exactly were you banished from the Kitchen?",
+          lines: [
+            'You: "So... why exactly were you banished from the Kitchen?"',
+            'Exiled Microwave: "*HMMMMM*... One reheated salmon fillet in 1991, and suddenly the toaster oven stages a coup! They taped a sign up and everything!"',
+            'You: "Honestly, reheating fish indoors is pretty indefensible."',
+          ],
+        },
+        {
+          id: 'mw_power',
+          prompt: "Why are you still plugged in down here?",
+          lines: [
+            'You: "Why are you still plugged in down here?"',
+            'Exiled Microwave: "Somebody has to keep the basement humidity at a cozy 2.45 gigahertz! Plus, my Defrost cycle is still undefeated."',
+            'You: "Good to know if I ever need to thaw something solid."',
+          ],
+        },
+        {
+          id: 'mw_tape',
+          prompt: "Isn't that yellow hazard tape wrapped around your door?",
+          lines: [
+            'You: "Isn’t that yellow hazard tape wrapped around your door?"',
+            'Exiled Microwave: "Purely theatrical! The latch still pops right open—they just wanted drama."',
+            'You: "Respect the production value."',
+          ],
+        },
+        {
+          id: 'exit',
+          isExit: true,
+          prompt: "Alright, Your Majesty. Try not to irradiate the boiler.",
+          lines: [
+            'You: "Alright, Your Majesty. Try not to irradiate the boiler."',
+            'Exiled Microwave: "*BEEP.* You’ll be back when you need 30-second defrost!"',
+          ],
+        },
+      ];
+      return { title: 'Addressing the Exiled Microwave', topics };
+    }
+
     // Goofy Ceramic Umbrella Stand — aggressively unhelpful dad-joke machine!
     const topics = [
       {
@@ -1300,6 +1647,35 @@
       g.drawerUnlocked = true;
       g.hasFloppy = false;
       msg = 'Tucked NEON_OS.DSK back on the desk—grab it from the drawer anytime.';
+    } else if (itemId === 'shears') {
+      g.hasShears = false;
+      msg = 'Set the Rusty Shears back down on the Solarium potting bench.';
+    } else if (itemId === 'soggy_note') {
+      g.fernTrimmed = false;
+      msg = 'Tucked the Soggy Note back into the Solarium wicker chair (snip the fern again if you need it).';
+    } else if (itemId === 'dry_note') {
+      msg = 'Memorized the 7.5V schematic and tucked the toasted note safely away.';
+    } else if (itemId === 'badger') {
+      g.hasBadger = false;
+      msg = 'Placed the Taxidermy Badger back onto the Living Room bookshelf. He resumes judging you immediately.';
+    } else if (itemId === 'seedling') {
+      if (g.dumbwaiter.contents.length < 2 && !g.dumbwaiter.contents.includes('seedling')) {
+        g.dumbwaiter.contents.push('seedling');
+      }
+      msg = 'Set the Potted Seedling gently back onto the dumbwaiter tray.';
+    } else if (itemId === 'knife') {
+      g.hasKnife = false;
+      msg = 'Gently stuck the Chef’s Knife back into the Kitchen turnip’s forehead. It scowls even harder.';
+    } else if (itemId === 'frozen_fuse') {
+      g.hasFrozenFuse = false;
+      msg = 'Set the Frozen Fuse back against the icy basement boiler pipe.';
+    } else if (itemId === 'ceramic_fuse') {
+      g.hasFrozenFuse = false;
+      g.fuseDefrosted = false;
+      msg = 'Set the Ceramic Fuse back down in the Basement (re-chipped from the pipe if you need it again).';
+    } else if (itemId === 'model_glue') {
+      g.hasModelGlue = false;
+      msg = 'Set the jar of 1989 Model Glue back beside the unfinished ship in the Living Room.';
     }
 
     savePersistedState();
@@ -1368,7 +1744,7 @@
 
     AudioFX.playErrorBuzz();
     resetVerbToLook();
-    showDialogue(`I don't think combining the ${a.name} with the ${b.name} is going to pass a building inspection.`);
+    showDialogue(getDeadpanRejection(a.name, b.name));
   }
 
   function buildSentence(verbKey, hotspot, itemIdOverride) {
@@ -1416,21 +1792,100 @@
   function updateRoomBadge() {
     if (!state.roomData) return;
     const star = state.game.visitedRoom2 ? ' ★' : '';
-    const prefix = state.currentRoomId === 'room1' ? 'Room 1' : 'Room 2';
+    const labels = {
+      room1: 'Study',
+      room2: 'Secret Pod',
+      'living-room': 'Living Room',
+      kitchen: 'Kitchen',
+      solarium: 'Solarium',
+      basement: 'Basement',
+    };
+    const prefix = labels[state.currentRoomId] || state.currentRoomId;
     dom.roomBadge.textContent = `${prefix} · ${state.roomData.title}${star}`;
+  }
+
+  function isBroadcastReady() {
+    const g = state.game;
+    return Boolean(g.bookshelfUnlocked || g.visitedRoom2);
+  }
+
+  function checkBookshelfUnlock() {
+    const g = state.game;
+    if (!g.bookshelfUnlocked && g.synthCodePlayed && g.transformerPowered && g.basementBoosterOnline) {
+      g.bookshelfUnlocked = true;
+      savePersistedState();
+      AudioFX.playBookshelfClunk();
+      triggerShake();
+      pulseNotesButton();
+      updateStageVisuals();
+      showToast('★ ALL 3 HOUSE LOCKS CLEAR! The crooked bookshelf in the Study is now unlatched!');
+      return true;
+    }
+    return false;
   }
 
   function updateStageVisuals() {
     const g = state.game;
     const isRoom1 = state.currentRoomId === 'room1';
     const isRoom2 = state.currentRoomId === 'room2';
+    const isLiving = state.currentRoomId === 'living-room';
+    const isKitchen = state.currentRoomId === 'kitchen';
+    const isSolarium = state.currentRoomId === 'solarium';
+    const isBasement = state.currentRoomId === 'basement';
     const isDebugEdit = state.debug.enabled && state.debug.editMode;
+
+    // Pixel-art crisp rendering for expansion rooms
+    dom.roomBg.classList.toggle('is-pixel-art', Boolean(state.roomData && state.roomData.pixelArt));
 
     // Room 1 Clean-Plate Item Removal Patches + Grounded Wrench + Ajar Book + Cross-Room Safe
     dom.fxNoUmbrella.classList.toggle('hidden', !isRoom1 || !g.hasUmbrella);
     dom.fxNoKey.classList.toggle('hidden', !isRoom1 || !g.hasKey);
     dom.fxNoWrench.classList.toggle('hidden', !isRoom1 || !g.gravityFixed);
     dom.fxGroundedWrench.classList.toggle('hidden', !isRoom1 || !g.gravityFixed || g.hasWrench);
+
+    // Kitchen Turnip Knife, Leak Sealed & Fallen Pot Payoff + Solarium Leak, Trimmed Fern & Mega-Sprout
+    dom.fxNoTurnipKnife.classList.toggle('hidden', !isKitchen || !g.hasKnife);
+    dom.fxNoFloatingPot.classList.toggle('hidden', !isKitchen || !g.kitchenLeakFixed);
+    dom.fxKitchenLeakSealed.classList.toggle('hidden', !isKitchen || !g.kitchenLeakFixed);
+    dom.fxFallenPot.classList.toggle('hidden', !isKitchen || !g.kitchenLeakFixed);
+    dom.fxSolariumLeakSealed.classList.toggle('hidden', !isSolarium || !g.solariumLeakFixed);
+    dom.fxTrimmedFern.classList.toggle('hidden', !isSolarium || !g.fernTrimmed);
+    dom.fxMegaPlant.classList.toggle('hidden', !isSolarium || !g.seedlingPlanted);
+
+    // Basement Clean-Plate Frozen Fuse Patch + Breaker Powered Glow + Pull-Chain Dark Mode
+    dom.fxNoFrozenFuse.classList.toggle('hidden', !isBasement || !g.hasFrozenFuse);
+    dom.fxBasementPowered.classList.toggle('hidden', !isBasement || !g.basementBoosterOnline);
+    dom.fxBasementDark.classList.toggle('hidden', !isBasement || g.basementLightOn);
+
+    // Living Room Badger Removal Patch
+    const badgerInRoom = isLiving && !g.hasBadger;
+    dom.fxNoBadger.classList.toggle('hidden', !isLiving || badgerInRoom);
+
+    // Solarium Creeping Garden Gnome (nudges subtly closer to glass on lightning flashes, zero commentary)
+    const showGnomeCreep = isSolarium && g.gnomeShiftCount > 0;
+    dom.fxCreepingGnome.classList.toggle('hidden', !showGnomeCreep);
+    if (showGnomeCreep) {
+      const steps = Math.min(4, g.gnomeShiftCount);
+      const scale = 1 + steps * 0.085;
+      const dx = steps * 4.5;
+      const dy = steps * 2;
+      dom.fxCreepingGnome.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+    }
+
+    // Atmosphere canvas active in Solarium (rain), Kitchen (120 BPM drips), and Living Room (CRT static/radar)
+    const needsAtmos = isSolarium || isKitchen || isLiving;
+    dom.fxAtmosCanvas.classList.toggle('hidden', !needsAtmos);
+    if (needsAtmos) {
+      startAtmosLoop();
+    } else {
+      stopAtmosLoop();
+    }
+
+    if (isSolarium) {
+      scheduleSolariumLightning();
+    } else {
+      clearSolariumLightning();
+    }
 
     dom.fxAjarBook.classList.toggle('hidden', !isRoom1);
     dom.fxAjarBook.classList.toggle('is-unlocked', isRoom1 && g.bookshelfUnlocked);
@@ -1456,8 +1911,9 @@
     const showLedOverdrive = isRoom2 && (g.redButtonPresses >= 2 || state.ledBurstActive || g.tentacleAppeased);
     dom.fxR2LedOverdrive.classList.toggle('hidden', !showLedOverdrive);
 
-    // Room 2 Reel-to-Reel Tape Deck Loop Badge
+    // Room 2 Reel-to-Reel Tape Deck Loop Badge & Broadcast Ready Pill
     dom.fxPodMusic.classList.toggle('hidden', !isRoom2 || !AudioFX.isPodMusicPlaying());
+    dom.fxBroadcastReady.classList.toggle('hidden', !isRoom2 || !isBroadcastReady() || g.broadcastComplete);
 
     // Room 1 Lamp Lighting States + Glow-in-the-Dark 90s Ceiling Stars
     const bothOff = isRoom1 && isRoomDark();
@@ -1479,8 +1935,16 @@
     dom.fxBookshelfGlint.classList.toggle('hidden', !isRoom1 || !g.bookshelfUnlocked);
 
     // Top-strip Notes progress badge & Room star badge
-    const doneCount = [g.hasWrench, g.turntableFixed, g.bookshelfUnlocked].filter(Boolean).length;
-    dom.btnNotes.textContent = g.hasChecklist ? `Notes (${doneCount}/3)` : 'Notes';
+    const locksDone = [g.synthCodePlayed, g.transformerPowered, g.basementBoosterOnline].filter(Boolean).length;
+    if (g.broadcastComplete) {
+      dom.btnNotes.textContent = 'Notes ★';
+    } else if (g.bookshelfUnlocked) {
+      dom.btnNotes.textContent = 'Notes (Pod Open!)';
+    } else if (g.hallwayUnlocked) {
+      dom.btnNotes.textContent = `Notes (${locksDone}/3)`;
+    } else {
+      dom.btnNotes.textContent = g.hasChecklist ? 'Notes (0/3)' : 'Notes';
+    }
     updateRoomBadge();
   }
 
@@ -1503,6 +1967,12 @@
     dom.modalSynth.classList.toggle('hidden', name !== 'synth');
     dom.modalRadio.classList.toggle('hidden', name !== 'radio');
     dom.modalCctv.classList.toggle('hidden', name !== 'cctv');
+    dom.modalDumbwaiter.classList.toggle('hidden', name !== 'dumbwaiter');
+    dom.modalTransformer.classList.toggle('hidden', name !== 'transformer');
+    dom.modalStairs.classList.toggle('hidden', name !== 'stairs');
+    dom.modalMap.classList.toggle('hidden', name !== 'map');
+    dom.modalEnding.classList.toggle('hidden', name !== 'ending');
+    dom.modalDev.classList.toggle('hidden', name !== 'dev');
   }
 
   function unmountRocketGame() {
@@ -1532,42 +2002,128 @@
     dom.modalSynth.classList.add('hidden');
     dom.modalRadio.classList.add('hidden');
     dom.modalCctv.classList.add('hidden');
+    dom.modalDumbwaiter.classList.add('hidden');
+    dom.modalTransformer.classList.add('hidden');
+    dom.modalStairs.classList.add('hidden');
+    dom.modalMap.classList.add('hidden');
+    dom.modalEnding.classList.add('hidden');
+    dom.modalDev.classList.add('hidden');
   }
 
-  /* --- 1. Notes Checklist Modal --- */
+  /* --- 1. Notes Checklist Modal (Starter Door -> 3 House Locks -> Secret Pod Finale) --- */
   function openNotesModal() {
     const g = state.game;
-    const items = dom.notesList.querySelectorAll('li[data-obj]');
-    const statusMap = {
-      wrench: g.hasWrench,
-      turntable: g.turntableFixed,
-      bookshelf: g.bookshelfUnlocked,
-      crossroom: g.tentacleAppeased,
+    const step1Status = {
+      hallway: g.hallwayUnlocked,
+    };
+    const lockStatus = {
+      synth: g.synthCodePlayed,
+      power: g.transformerPowered,
+      basement: g.basementBoosterOnline,
     };
 
-    const showBonus = g.visitedRoom2 || g.seenPaintingClue || g.safeUnlocked || g.tentacleAppeased;
-    dom.notesBonusItem.classList.toggle('hidden', !showBonus);
+    dom.notesAct2Wrap.classList.remove('hidden');
+    dom.notesGoLiveRow.classList.toggle('hidden', !g.visitedRoom2);
+    dom.notesGoLiveBtn.textContent = g.broadcastComplete
+      ? '★ Replay ON AIR Finale'
+      : '★ Launch Lost Astronaut Radio Broadcast!';
 
-    if (g.tentacleAppeased) {
-      dom.notesIntro.textContent = '★ 100% Complete! Honorary 1993 Master Adventurer — world domination postponed until Tuesday.';
+    if (g.broadcastComplete) {
+      dom.notesIntro.textContent = '★ Broadcast Complete! Lost Astronaut Radio is officially back on the air.';
     } else if (g.visitedRoom2) {
-      dom.notesIntro.textContent = 'Secret Broadcast Pod unlocked! One cross-room mystery remains between the Pod and the Study:';
-    } else if (!g.hasChecklist) {
-      dom.notesIntro.textContent = 'Jotted down so far (answer the ringing phone or read the corkboard for full context):';
+      dom.notesIntro.textContent = 'You reached the Secret Broadcast Pod! Use the Boom Mic (or click below) whenever you are ready to go ON AIR.';
     } else if (g.bookshelfUnlocked) {
-      dom.notesIntro.textContent = 'All three objectives complete! Use the crooked bookshelf to swing open the secret pod.';
+      dom.notesIntro.textContent = 'All 3 house locks are green! Head back to the Study and pull the crooked bookshelf wide open!';
+    } else if (g.hallwayUnlocked) {
+      dom.notesIntro.textContent = 'The whole house is open! Clear all 3 locks below to unlatch the crooked bookshelf in the Study:';
     } else {
-      dom.notesIntro.textContent = 'Unlock the secret broadcast pod behind the crooked bookshelf:';
+      dom.notesIntro.textContent = 'Step 1 — Unlock the Study hallway door to explore the rest of the house:';
     }
 
-    items.forEach((li) => {
-      const done = Boolean(statusMap[li.dataset.obj]);
+    dom.notesList.querySelectorAll('li[data-obj]').forEach((li) => {
+      const done = Boolean(step1Status[li.dataset.obj]);
+      li.classList.toggle('is-done', done);
+      const checkEl = li.querySelector('.obj-check');
+      if (checkEl) checkEl.textContent = done ? '[✓]' : '[ ]';
+    });
+
+    dom.notesAct2List.querySelectorAll('li[data-obj]').forEach((li) => {
+      const done = Boolean(lockStatus[li.dataset.obj]);
       li.classList.toggle('is-done', done);
       const checkEl = li.querySelector('.obj-check');
       if (checkEl) checkEl.textContent = done ? '[✓]' : '[ ]';
     });
 
     openModal('notes');
+  }
+
+  /* --- 11. Grand Finale ON AIR Cutscene & Personalized Epilogue --- */
+  function openEndingModal() {
+    const g = state.game;
+    g.broadcastComplete = true;
+    savePersistedState();
+    updateStageVisuals();
+
+    AudioFX.playVictoryFanfare();
+    triggerLedBurst(6000);
+
+    const bullets = [];
+    if (g.livingTapeDecoded) {
+      bullets.push('Decoded the 7.5V Living Room floor reel-to-reel—certified 1993 adventure-game logic.');
+    } else {
+      bullets.push('Brought the 7.5V Living Room model-train power bus online via dumbwaiter badger counterweight.');
+    }
+
+    if (g.bearSunglasses) {
+      bullets.push('Deployed emergency pixel sunglasses to plush morale officers across both rooms.');
+    } else {
+      bullets.push('Kept both teddy bears classic and shades-free throughout the mission.');
+    }
+
+    if (g.starsPlaced && g.starlightActivated) {
+      bullets.push('Recharged 30-year-old plastic ceiling stars with lab phosphor and unlocked the 4242 shooting-star planetarium.');
+    } else if (g.starsPlaced) {
+      bullets.push('Decorated the Study rafters with freshly recharged 1990s glow-in-the-dark ceiling stars.');
+    }
+
+    if (g.redButtonPresses >= 4) {
+      bullets.push(`Ignored the giant "DO NOT PRESS" hazard sign ${g.redButtonPresses} times without flinching.`);
+    }
+
+    if (g.talkedToUmbrellaStand) {
+      bullets.push('Survived an extended dad-joke ambush from a kiln-fired ceramic umbrella stand.');
+    }
+
+    if (g.gnomeShiftCount > 0) {
+      bullets.push(`The Solarium garden gnome silently crept ${g.gnomeShiftCount} step${g.gnomeShiftCount > 1 ? 's' : ''} closer to the glass. Nobody mentioned it.`);
+    }
+
+    if (g.basementBoosterOnline) {
+      bullets.push('Ventured into the Utility Catacombs, defrosted a frozen ceramic fuse in the exiled microwave, and revived the Sump Pump & Sub-Bass Booster.');
+    }
+
+    if (g.kitchenLeakFixed && g.solariumLeakFixed) {
+      bullets.push('Bonus Master Plumber: sealed BOTH major house leaks with 1989 model-ship epoxy (and finally forced the floating Kitchen pot to obey Newton).');
+    } else if (g.kitchenLeakFixed) {
+      bullets.push('Patched the Kitchen ceiling crack with vintage 1989 model glue and watched the floating saucepan finally drop onto the toaster oven.');
+    } else if (g.solariumLeakFixed) {
+      bullets.push('Patched the Solarium skylight leak with vintage 1989 model-ship glue.');
+    }
+
+    if (g.seedlingPlanted) {
+      bullets.push('Dropped the tiny dumbwaiter seedling into the Solarium sink; it mutated immediately and plugged the shattered glass hole.');
+    }
+
+    bullets.push('Zero microwaves were permitted on the main floor during this production.');
+
+    dom.endingEpilogue.innerHTML = '';
+    for (const line of bullets) {
+      const li = document.createElement('li');
+      li.textContent = line;
+      dom.endingEpilogue.appendChild(li);
+    }
+
+    openModal('ending');
   }
 
   /* --- 2. Rotary Phone Intro + Hotline Dialer --- */
@@ -1584,7 +2140,7 @@
       showToast('Checklist added to Notes!');
     }
     showDialogue(
-      "\"Hey—good timing. I locked myself out of the secret broadcast pod behind the bookshelf. The antigravity rig ate my wrench, the turntable's jammed, and I can't remember the override tune. Check the sticky note on the corkboard if you want to crack it open.\""
+      "\"Hey—good timing. I locked myself out of the secret Lost Astronaut Radio pod behind the crooked bookshelf, and three relays across the house are holding the latch shut. First grab the spare brass key up high to unlock the Study hallway door, then restore the Study synth, Living Room 7.5V bus, and Basement breaker whenever you're ready. No rush—the storm isn't going anywhere.\""
     );
   }
 
@@ -1602,63 +2158,104 @@
 
   function getContextualHint() {
     const g = state.game;
-    if (!g.hasWrench) {
-      if (!g.hasUmbrella && !g.hasKey && !g.drawerUnlocked) {
-        return "Hint Desk: First up, grab that floating wrench. Notice the brass key dangling way up on the ceiling mobile? You'll want something long with a hooked handle from near the hallway door.";
+
+    if (!g.hallwayUnlocked) {
+      if (!g.hasUmbrella && !g.hasKey) {
+        return "Hint Desk (Step 1): Start by unlocking the Study hallway door! Notice the brass key dangling way up on the ceiling mobile? Grab something long with a hooked handle from near the hallway door.";
       }
-      if (g.hasUmbrella && !g.hasKey && !g.drawerUnlocked) {
-        return 'Hint Desk: Try using that Umbrella on the hanging ceiling mobile above the armchair.';
+      if (g.hasUmbrella && !g.hasKey) {
+        return 'Hint Desk (Step 1): Try using your Umbrella on the hanging ceiling mobile above the armchair to hook the Brass Key!';
       }
-      if (g.hasKey && !g.drawerUnlocked) {
-        return 'Hint Desk: That Brass Key looks suspiciously tailored for the locked bottom drawer on the computer desk.';
-      }
-      if (g.hasFloppy && !g.floppyInserted) {
-        return 'Hint Desk: Slide NEON_OS.DSK into the retro CRT computer—either Use the Floppy Disk with the CRT, or click the CRT directly.';
-      }
-      if (g.floppyInserted && !g.gravityFixed) {
-        return 'Hint Desk: Launch NEON_OS.EXE on the CRT and set Gravity Constant (Fg) back to Earth normal: 9.8.';
-      }
-      return 'Hint Desk: Gravity is back! Pick up the grounded wrench off the NEON 0.1 rig.';
+      return 'Hint Desk (Step 1): Use that Brass Key on the locked Study hallway door on the far left to open up the rest of the house! (Good news: you keep the key for the desk drawer too.)';
     }
 
-    if (!g.turntableFixed) {
-      if (!g.hasGear && !g.gearInstalled) {
-        return 'Hint Desk: Next up, fix the jammed vintage record player. Try rummaging through the open cardboard box of parts on the floor.';
+    if (!g.synthCodePlayed) {
+      if (!g.hasWrench) {
+        if (!g.hasKey && !g.drawerUnlocked) {
+          return 'Hint Desk (Lock 1 · Study): Grab the Brass Key from the ceiling mobile using the Umbrella, then unlock the bottom computer desk drawer.';
+        }
+        if (g.hasKey && !g.drawerUnlocked) {
+          return 'Hint Desk (Lock 1 · Study): Use your Brass Key on the locked bottom drawer of the computer desk to grab NEON_OS.DSK.';
+        }
+        if (g.hasFloppy && !g.floppyInserted) {
+          return 'Hint Desk (Lock 1 · Study): Slide NEON_OS.DSK into the retro CRT computer—either Use the Floppy Disk with the CRT, or click the CRT directly.';
+        }
+        if (g.floppyInserted && !g.gravityFixed) {
+          return 'Hint Desk (Lock 1 · Study): Launch NEON_OS.EXE on the CRT and set Gravity Constant (Fg) back to Earth normal: 9.8.';
+        }
+        return 'Hint Desk (Lock 1 · Study): Gravity is back! Pick up the grounded wrench off the NEON 0.1 rig.';
       }
-      if (g.hasGear && !g.gearInstalled) {
-        return 'Hint Desk: Use your Brass Gear on the vintage record player cabinet on the right.';
+      if (!g.turntableFixed) {
+        if (!g.hasGear && !g.gearInstalled) {
+          return 'Hint Desk (Lock 1 · Study): Rummage through the open cardboard box of parts on the Study floor for a spare Brass Gear.';
+        }
+        if (g.hasGear && !g.gearInstalled) {
+          return 'Hint Desk (Lock 1 · Study): Use your Brass Gear on the vintage record player cabinet on the right.';
+        }
+        return 'Hint Desk (Lock 1 · Study): The replacement gear is slotted in—now Use your Wrench on the record player to tighten it down.';
       }
-      return 'Hint Desk: The replacement gear is slotted in—now Use your Wrench on the record player to tighten it down.';
+      if (!g.heardMelody) {
+        return 'Hint Desk (Lock 1 · Study): The turntable is humming! Use the record player (or vinyl crate) to spin the hidden B-side override record.';
+      }
+      return 'Hint Desk (Lock 1 · Study): You heard the B-side chime (C – E – G). Use the compact synthesizer beside the bookshelf and play C – E – G!';
     }
 
-    if (!g.heardMelody) {
-      return 'Hint Desk: The turntable is humming! Use the record player (or the vinyl crate right below it) to spin the hidden B-side override record.';
+    if (!g.transformerPowered) {
+      if (!g.fernTrimmed) {
+        return 'Hint Desk (Lock 2 · House Wing): Head out the Study hallway door through Living Room & Kitchen into the Solarium! Grab the Rusty Shears off the potting bench and use them on the overgrown Boston fern.';
+      }
+      if (!g.noteDried) {
+        return 'Hint Desk (Lock 2 · House Wing): Dry that Soggy Note inside the Kitchen Toaster Oven (right above the NOT A MICROWAVE sign).';
+      }
+      if (!g.dumbwaiterCounterweight) {
+        return 'Hint Desk (Lock 2 · House Wing): Pick up the heavy Taxidermy Badger in the Living Room, load him into the Dumbwaiter, and send the carriage up to the Solarium floor!';
+      }
+      return 'Hint Desk (Lock 2 · House Wing): Dial the Living Room Model Train Transformer to 7.5V and apply voltage!';
     }
 
-    if (!g.bookshelfUnlocked) {
-      return 'Hint Desk: You heard the B-side chime (C – E – G). Use the compact synthesizer beside the bookshelf and play C – E – G.';
+    if (!g.basementBoosterOnline) {
+      if (!g.hasKnife && !g.hasFrozenFuse) {
+        return "Hint Desk (Lock 3 · Basement): Head down the Kitchen stairs to the Basement! You'll need a sharp kitchen tool first—borrow the Chef's Knife stuck in the Kitchen's grumpy turnip.";
+      }
+      if (!g.hasFrozenFuse) {
+        return "Hint Desk (Lock 3 · Basement): Use the Chef's Knife on the icy green boiler pipe in the Basement to chip loose the Frozen Fuse!";
+      }
+      if (!g.fuseDefrosted) {
+        return 'Hint Desk (Lock 3 · Basement): Defrost that Frozen Fuse inside the Basement’s Exiled Microwave (or upstairs in the Kitchen Toaster Oven)!';
+      }
+      return 'Hint Desk (Lock 3 · Basement): Snap that warm Ceramic Fuse into the empty socket on the Basement Breaker Panel to revive the sump pump & final house lock!';
     }
 
     if (!g.visitedRoom2) {
-      return 'Hint Desk: All three locks are clear! Use the crooked bookshelf to swing open the secret broadcast pod.';
+      return 'Hint Desk: ★ ALL 3 HOUSE LOCKS ARE GREEN! Head back to the Study and Use the crooked bookshelf to swing open the Secret Broadcast Pod!';
     }
 
-    if (!g.safeUnlocked) {
-      if (!g.room1SpaceWindow) {
-        return "Hint Desk (Bonus Cross-Room Mystery): Check the far-right alien mesa painting in Room 1. To open its magnetic safe, press Room 2's big red button until Room 1's window swaps to the Deep-Space Nebula, then pulse the glowing ON AIR sign!";
-      }
-      return "Hint Desk (Bonus Cross-Room Mystery): Nebula line-of-sight is live on Room 1's window! Now click Use on the glowing ON AIR sign in Room 2 to trip the magnetic wall safe back in Room 1.";
-    }
-
-    if (!g.hasTrophy) {
-      return "Hint Desk: The hidden wall safe behind Room 1's far-right alien mesa painting just popped open! Walk back to Room 1 and grab the treasure inside.";
+    if (!g.broadcastComplete) {
+      return 'Hint Desk: You reached the Secret Broadcast Pod! Enjoy the orbital toys as long as you like, and click Use or Talk to on the Boom Broadcast Mic whenever you are ready to go ON AIR!';
     }
 
     if (!g.tentacleAppeased) {
-      return 'Hint Desk: Take that Golden Tentacle Figurine back into Room 2 and Use it with the brass space porthole!';
+      if (!g.safeUnlocked) {
+        if (!g.room1SpaceWindow) {
+          return "Hint Desk (Bonus Mystery): Press Room 2's big red button until Room 1's window swaps to the Deep-Space Nebula, then pulse the glowing ON AIR sign!";
+        }
+        return "Hint Desk (Bonus Mystery): Nebula window is live! Click Use on Room 2's glowing ON AIR sign to pop open the hidden safe behind Room 1's far-right alien painting.";
+      }
+      if (!g.hasTrophy) {
+        return "Hint Desk (Bonus Mystery): Grab the Golden Tentacle Figurine from the open safe behind Room 1's far-right alien painting!";
+      }
+      return 'Hint Desk (Bonus Mystery): Use the Golden Tentacle Figurine on Room 2’s brass space porthole!';
     }
 
-    return "Hint Desk: 100% solved! You've cracked both rooms, appeased a purple tentacle, and earned honorary LucasArts tenure.";
+    if (!(g.kitchenLeakFixed && g.solariumLeakFixed)) {
+      return 'Hint Desk (Bonus Master Plumber): Grab the 1989 Model Glue beside the model ship on the Living Room shelf and patch BOTH the Kitchen ceiling crack and the Solarium skylight!';
+    }
+
+    if (!g.starsPlaced) {
+      return 'Hint Desk (Bonus Planetarium): Combine the Corkboard’s Faded Stars with a Glow Vial from the cyan flask, stick them up high in the Study, and turn off both lamps!';
+    }
+
+    return "Hint Desk: 100% solved across all 6 rooms! You've conquered the Study, Living Room, Kitchen, Solarium, Basement, and the Secret Broadcast Pod.";
   }
 
   function dialPhoneNumber(code) {
@@ -1849,20 +2446,22 @@ OBJECT:   ${target}`;
   }
 
   function renderSynthDisplay() {
-    const unlocked = state.game.bookshelfUnlocked;
-    const labels = unlocked ? ['C', 'E', 'G'] : state.synthBuffer;
+    const done = state.game.synthCodePlayed;
+    const labels = done ? ['C', 'E', 'G'] : state.synthBuffer;
 
     dom.synthSlots.forEach((slotEl, idx) => {
       const ch = labels[idx] || '—';
       slotEl.textContent = ch;
-      slotEl.classList.toggle('is-lit', !unlocked && Boolean(labels[idx]));
-      slotEl.classList.toggle('is-success', unlocked);
+      slotEl.classList.toggle('is-lit', !done && Boolean(labels[idx]));
+      slotEl.classList.toggle('is-success', done);
     });
 
-    dom.synthStatus.classList.toggle('is-success', unlocked);
-    dom.synthStatus.textContent = unlocked
-      ? 'OVERRIDE ACCEPTED · BOOKSHELF UNLATCHED'
-      : 'PLAY 3-NOTE OVERRIDE';
+    dom.synthStatus.classList.toggle('is-success', done);
+    dom.synthStatus.textContent = state.game.bookshelfUnlocked
+      ? 'ALL 3 LOCKS CLEAR · BOOKSHELF UNLATCHED'
+      : done
+        ? 'LOCK 1 CLEAR · OVERRIDE STORED'
+        : 'PLAY 3-NOTE OVERRIDE';
   }
 
   function pressSynthKey(noteCode, label, keyEl) {
@@ -1873,7 +2472,7 @@ OBJECT:   ${target}`;
       window.setTimeout(() => keyEl.classList.remove('is-pressed'), 140);
     }
 
-    if (state.game.bookshelfUnlocked) return;
+    if (state.game.synthCodePlayed) return;
 
     state.synthBuffer.push(label);
     if (state.synthBuffer.length > 3) {
@@ -1882,21 +2481,33 @@ OBJECT:   ${target}`;
     renderSynthDisplay();
 
     if (state.synthBuffer.join('-') === 'C-E-G') {
-      state.game.bookshelfUnlocked = true;
+      state.game.synthCodePlayed = true;
       savePersistedState();
+      const unlockedNow = checkBookshelfUnlock();
       renderSynthDisplay();
       updateStageVisuals();
-      AudioFX.playBookshelfClunk();
-      triggerShake();
-      pulseNotesButton();
-      showToast('Objective Complete: Bookshelf Unlatched!');
+
+      if (!unlockedNow) {
+        AudioFX.playObjectiveCheck();
+        pulseNotesButton();
+        showToast('Lock 1 Clear: Study Synth Override Stored!');
+      }
 
       window.setTimeout(() => {
         if (state.openModal === 'synth') {
           closeModal(true);
-          showDialogue(
-            'CLUNK! A heavy mechanical latch snaps open behind the crooked bookshelf. Use the crooked bookshelf to swing the secret door wide open!'
-          );
+          if (unlockedNow) {
+            showDialogue(
+              'CLUNK! All 3 house locks are clear—the heavy latch behind the crooked bookshelf snaps wide open! Use the crooked bookshelf to enter the Secret Broadcast Pod!'
+            );
+          } else {
+            const left = [];
+            if (!state.game.transformerPowered) left.push('Living Room 7.5V Power Bus');
+            if (!state.game.basementBoosterOnline) left.push('Basement Breaker Fuse');
+            showDialogue(
+              `BEEP-CHIME! Lock 1 (Study Synth C–E–G) locked in green! Clear the remaining house lock${left.length > 1 ? 's' : ''} (${left.join(' & ')}) to unlatch the crooked bookshelf.`
+            );
+          }
         }
       }, 650);
     }
@@ -1939,6 +2550,17 @@ OBJECT:   ${target}`;
     });
 
     if (locked && closest) {
+      if (closest.requiresBasement && !state.game.basementBoosterOnline) {
+        dom.radioSignalTag.textContent = 'WEAK CARRIER';
+        dom.radioStationId.textContent = 'OFFLINE';
+        dom.radioStationName.textContent = '104.2 MHz — SUB-BASEMENT BOOSTER OFFLINE';
+        dom.radioTranscriptText.textContent =
+          'Faint 60 Hz hum from somewhere way below the kitchen floor... Install the missing ceramic fuse in the Basement breaker panel to bring this sub-bass channel online!';
+        if (playAudio) AudioFX.playRadioStatic();
+        state.lastRadioStationId = null;
+        return;
+      }
+
       dom.radioSignalTag.textContent = 'SIGNAL LOCK';
       dom.radioStationId.textContent = closest.id;
       dom.radioStationName.textContent = closest.name;
@@ -1993,8 +2615,572 @@ OBJECT:   ${target}`;
     openModal('cctv');
   }
 
+  /* --- 12. Hidden Dev / Teleport Drawer (Ctrl+Shift+D or 'iddqd') --- */
+  function openDevModal() {
+    renderDevModal();
+    openModal('dev');
+  }
+
+  function renderDevModal() {
+    const g = state.game;
+    const rooms = [
+      { id: 'room1', label: '3F Study' },
+      { id: 'living-room', label: '2F Living Rm' },
+      { id: 'kitchen', label: '1F Kitchen' },
+      { id: 'solarium', label: '1F Solarium' },
+      { id: 'basement', label: 'B1 Basement' },
+      { id: 'room2', label: '3F Secret Pod' },
+    ];
+    dom.devRooms.innerHTML = '';
+    for (const r of rooms) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `dev-chip${state.currentRoomId === r.id ? ' is-on' : ''}`;
+      btn.textContent = r.label;
+      btn.addEventListener('click', () => {
+        closeModal(true);
+        transitionToRoom(r.id, null);
+      });
+      dom.devRooms.appendChild(btn);
+    }
+
+    const flags = [
+      { key: 'hallwayUnlocked', label: 'Hallway Open' },
+      { key: 'gravityFixed', label: 'Fg = 9.8' },
+      { key: 'turntableFixed', label: 'Turntable' },
+      { key: 'synthCodePlayed', label: 'Lock 1: Synth' },
+      { key: 'fernTrimmed', label: 'Trimmed Fern' },
+      { key: 'dumbwaiterCounterweight', label: 'Badger Weight' },
+      { key: 'transformerPowered', label: 'Lock 2: 7.5V' },
+      { key: 'basementBoosterOnline', label: 'Lock 3: Fuse' },
+      { key: 'bookshelfUnlocked', label: 'Bookshelf Open' },
+      { key: 'kitchenLeakFixed', label: 'Pot Dropped' },
+      { key: 'solariumLeakFixed', label: 'Solarium Leak' },
+      { key: 'seedlingPlanted', label: 'Mega-Sprout' },
+      { key: 'room1SpaceWindow', label: 'Nebula Window' },
+      { key: 'safeUnlocked', label: 'Wall Safe' },
+      { key: 'starsPlaced', label: 'Glow Stars' },
+    ];
+    dom.devFlags.innerHTML = '';
+    for (const f of flags) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `dev-chip${g[f.key] ? ' is-on' : ''}`;
+      btn.textContent = `${g[f.key] ? '✓ ' : ''}${f.label}`;
+      btn.addEventListener('click', () => {
+        g[f.key] = !g[f.key];
+        checkBookshelfUnlock();
+        savePersistedState();
+        updateStageVisuals();
+        renderDevModal();
+      });
+      dom.devFlags.appendChild(btn);
+    }
+
+    dom.devItems.innerHTML = '';
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'dev-chip is-danger';
+    clearBtn.textContent = '× Clear Pockets';
+    clearBtn.addEventListener('click', () => {
+      g.inventory = [];
+      state.selectedItemId = null;
+      savePersistedState();
+      renderInventory();
+      renderDevModal();
+    });
+    dom.devItems.appendChild(clearBtn);
+
+    for (const item of Object.values(ITEMS)) {
+      const owned = hasItem(item.id);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `dev-chip${owned ? ' is-on' : ''}`;
+      btn.textContent = item.short;
+      btn.addEventListener('click', () => {
+        if (owned) {
+          removeItem(item.id);
+        } else if (!addItem(item.id)) {
+          showToast('Pockets full (4/4) — click Clear Pockets first');
+        }
+        renderDevModal();
+      });
+      dom.devItems.appendChild(btn);
+    }
+  }
+
+  /* --- 7. Shared House Dumbwaiter Modal (2F Living Room <-> 1F Kitchen -> 1F Solarium Elbow <-> B1 Basement) --- */
+  const FLOOR_LABELS = {
+    'living-room': '2F · Living Room (Top)',
+    kitchen: '1F · Kitchen (Main)',
+    solarium: '1F · Solarium (Pulley Elbow)',
+    basement: 'B1 · Basement (Sub-Level)',
+  };
+
+  function checkDumbwaiterBadgerWeight() {
+    const g = state.game;
+    if (
+      !g.dumbwaiterCounterweight &&
+      g.dumbwaiter.currentFloor === 'solarium' &&
+      g.dumbwaiter.contents.includes('badger')
+    ) {
+      g.dumbwaiterCounterweight = true;
+      savePersistedState();
+      AudioFX.playObjectiveCheck();
+      showToast('★ Badger counterweighted the Solarium pulley! Living Room relay cleared!');
+      return true;
+    }
+    return false;
+  }
+
+  function renderDumbwaiterModal(statusText = '') {
+    const g = state.game;
+    const here = state.currentRoomId;
+    const atHere = g.dumbwaiter.currentFloor === here;
+
+    dom.dwHereLabel.textContent = FLOOR_LABELS[here] || here;
+    dom.dwFloorLabel.textContent = FLOOR_LABELS[g.dumbwaiter.currentFloor] || g.dumbwaiter.currentFloor;
+    dom.dwSummonWrap.classList.toggle('hidden', atHere);
+    dom.dwCarriageWrap.classList.toggle('hidden', !atHere);
+    if (statusText) {
+      dom.dwMsg.textContent = statusText;
+    }
+
+    if (!atHere) return;
+
+    // Render Tray Contents (click to retrieve into pockets)
+    dom.dwTray.innerHTML = '';
+    if (!g.dumbwaiter.contents.length) {
+      dom.dwTray.innerHTML = '<span class="dw-empty-note">Tray is empty.</span>';
+    } else {
+      for (const itemId of g.dumbwaiter.contents) {
+        const item = ITEMS[itemId];
+        if (!item) continue;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dw-chip';
+        btn.textContent = `Take: ${item.name}`;
+        btn.addEventListener('click', () => {
+          if (!addItem(itemId)) {
+            AudioFX.playErrorBuzz();
+            dom.dwMsg.textContent = 'Pockets full (4/4)! Put an item down with × first.';
+            return;
+          }
+          g.dumbwaiter.contents = g.dumbwaiter.contents.filter((id) => id !== itemId);
+          savePersistedState();
+          renderDumbwaiterModal(`Retrieved ${item.name} from the dumbwaiter tray.`);
+        });
+        dom.dwTray.appendChild(btn);
+      }
+    }
+
+    // Render Pocket Items (click to load onto tray, max 2)
+    dom.dwPockets.innerHTML = '';
+    if (!g.inventory.length) {
+      dom.dwPockets.innerHTML = '<span class="dw-empty-note">Your pockets are empty.</span>';
+    } else {
+      for (const itemId of g.inventory) {
+        const item = ITEMS[itemId];
+        if (!item) continue;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dw-chip';
+        btn.textContent = `Load: ${item.name}`;
+        btn.addEventListener('click', () => {
+          if (g.dumbwaiter.contents.length >= 2) {
+            AudioFX.playErrorBuzz();
+            dom.dwMsg.textContent = 'Carriage tray only holds 2 items at once.';
+            return;
+          }
+          removeItem(itemId);
+          g.dumbwaiter.contents.push(itemId);
+          savePersistedState();
+          AudioFX.playClick();
+          const tripped = checkDumbwaiterBadgerWeight();
+          renderDumbwaiterModal(
+            tripped
+              ? 'CLUNK! The dense Taxidermy Badger settled on the Solarium pulley—auxiliary power relay in the Living Room just unlocked!'
+              : `Loaded ${item.name} onto the dumbwaiter tray.`
+          );
+        });
+        dom.dwPockets.appendChild(btn);
+      }
+    }
+
+    // Highlight current floor button (and keep Basement stop locked until ceramic fuse is installed)
+    dom.dwFloorBtns.forEach((btn) => {
+      const target = btn.dataset.dwSend;
+      const lockedBasement = target === 'basement' && !g.basementBoosterOnline;
+      btn.disabled = target === g.dumbwaiter.currentFloor || lockedBasement;
+      btn.classList.toggle('is-active', target === g.dumbwaiter.currentFloor);
+      if (target === 'basement') {
+        btn.title = lockedBasement ? 'Install the Ceramic Fuse in the Basement breaker panel to unlock this stop' : 'Send carriage to Basement';
+      }
+    });
+  }
+
+  function openDumbwaiterModal(initialMsg = '') {
+    dom.dwMsg.textContent = initialMsg || 'Use the tray to shuttle heavy or awkward items between floors.';
+    renderDumbwaiterModal(initialMsg);
+    openModal('dumbwaiter');
+  }
+
+  /* --- 8. Living Room Model Train Transformer Modal --- */
+  function renderTransformerModal() {
+    const g = state.game;
+    const v = Number(dom.xfmSlider.value) || 0;
+    dom.xfmVoltVal.textContent = v.toFixed(1);
+    dom.xfmRelayBadge.classList.toggle('is-ready', g.dumbwaiterCounterweight);
+    dom.xfmRelayBadge.textContent = g.dumbwaiterCounterweight
+      ? g.transformerPowered
+        ? '7.5V LOCKED · BUS ONLINE'
+        : 'PULLEY RELAY: CLEAR'
+      : 'PULLEY RELAY: JAMMED';
+  }
+
+  function openTransformerModal() {
+    dom.xfmSlider.value = String(state.game.transformerVoltage || 0);
+    dom.xfmMsg.textContent = state.game.transformerPowered
+      ? 'Clean 7.5V DC feeding the train table, CRT weather radar, and floor tape deck.'
+      : 'Turn the red dial and click APPLY VOLTAGE. (Check the toasted Solarium blueprint if you forgot the exact voltage!)';
+    renderTransformerModal();
+    openModal('transformer');
+  }
+
+  function applyTransformerVoltage() {
+    const g = state.game;
+    const volts = Number(dom.xfmSlider.value) || 0;
+    g.transformerVoltage = volts;
+    savePersistedState();
+    AudioFX.playTransformerHum(volts);
+
+    if (volts === 0) {
+      dom.xfmMsg.textContent = '0.0V — everything stays politely asleep.';
+      return;
+    }
+
+    if (!g.dumbwaiterCounterweight) {
+      AudioFX.playErrorBuzz();
+      triggerShake();
+      dom.xfmMsg.textContent =
+        'BZZT! The auxiliary pulley breaker tripped! Send something heavy up the Dumbwaiter to the Solarium floor to weigh down the switch first.';
+      return;
+    }
+
+    if (Math.abs(volts - 7.5) < 0.05) {
+      g.transformerPowered = true;
+      savePersistedState();
+      const unlockedNow = checkBookshelfUnlock();
+      if (!unlockedNow) {
+        AudioFX.playObjectiveCheck();
+        triggerShake();
+        pulseNotesButton();
+        showToast('★ Lock 2 Clear: 7.5V Power Bus Online! Train, CRT & Tape Deck active!');
+      }
+      renderTransformerModal();
+      updateStageVisuals();
+      dom.xfmMsg.textContent = unlockedNow
+        ? 'HUMMMM! 7.5V locked — AND THAT WAS THE FINAL LOCK! The crooked bookshelf back in the Study just unlatched! (Also: look at the HO train chugging around the track!)'
+        : 'HUMMMM! 7.5V locked (House Lock 2 clear)! The HO train starts chugging around the track, the CRT switches to green storm radar, and the floor tape deck is powered!';
+    } else if (volts > 7.5) {
+      AudioFX.playErrorBuzz();
+      dom.xfmMsg.textContent = `${volts.toFixed(1)}V is running way too hot—smells like toasted Bakelite. Back it down to the exact blueprint voltage!`;
+    } else {
+      AudioFX.playClick();
+      dom.xfmMsg.textContent = `${volts.toFixed(1)}V — tiny spark leaps across the track, but not quite enough juice to clear the CRT snow.`;
+    }
+  }
+
+  /* --- 9. Stairwell Landing & 10. House Map Modals --- */
+  function openStairsModal(subtitle, options) {
+    dom.stairsSubtitle.textContent = subtitle;
+    dom.stairsChoices.innerHTML = '';
+    for (const opt of options) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'stair-btn';
+      btn.innerHTML = `<span>${opt.label}</span><span class="map-room-meta">${opt.meta || '→'}</span>`;
+      btn.addEventListener('click', () => {
+        closeModal(true);
+        opt.onSelect();
+      });
+      dom.stairsChoices.appendChild(btn);
+    }
+    openModal('stairs');
+  }
+
+  function openHouseMapModal() {
+    const g = state.game;
+    const rooms = [
+      { id: 'room1', label: 'The Cozy Stormy Study', floor: '3F · Attic Study', unlocked: true },
+      { id: 'living-room', label: "The Living Room (Hoarder's Den)", floor: '2F · Upper Hall', unlocked: g.hallwayUnlocked, lockLabel: '??? (Unlock Study Hallway Door)' },
+      { id: 'kitchen', label: 'The Analog Galley (Kitchen)', floor: '1F · Main Floor', unlocked: g.hallwayUnlocked, lockLabel: '??? (Unlock Study Hallway Door)' },
+      { id: 'solarium', label: 'The Mildewed Solarium', floor: '1F · East Wing', unlocked: g.hallwayUnlocked, lockLabel: '??? (Unlock Study Hallway Door)' },
+      { id: 'basement', label: 'The Utility Catacombs (Basement)', floor: 'B1 · Sub-Level', unlocked: g.hallwayUnlocked, lockLabel: '??? (Unlock Study Hallway Door)' },
+      {
+        id: 'room2',
+        label: 'The Lost Broadcast Starship Pod',
+        floor: '3F · Secret Finale',
+        unlocked: g.bookshelfUnlocked || g.visitedRoom2,
+        lockLabel: '??? (3 House Locks · Crooked Bookshelf)',
+      },
+    ];
+
+    dom.mapGrid.innerHTML = '';
+    for (const r of rooms) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `map-room-btn${state.currentRoomId === r.id ? ' is-current' : ''}`;
+      btn.disabled = !r.unlocked || state.currentRoomId === r.id;
+
+      const tags = [];
+      if (state.currentRoomId === r.id) tags.push('HERE');
+      if (g.dumbwaiter.currentFloor === r.id) tags.push('DUMBWAITER');
+      if (!r.unlocked) tags.push('LOCKED');
+
+      btn.innerHTML = `<span>${r.unlocked ? r.label : (r.lockLabel || '??? (Locked)')}</span><span class="map-room-meta">${tags.join(' · ') || r.floor}</span>`;
+      btn.addEventListener('click', () => {
+        closeModal(true);
+        AudioFX.playDoorTransition();
+        transitionToRoom(r.id, null);
+      });
+      dom.mapGrid.appendChild(btn);
+    }
+    openModal('map');
+  }
+
   /* ------------------------------------------------------------------------
-     Smooth Room Transition (Room 1 <-> Room 2)
+     Expansion Rooms Pixel Atmosphere Canvas & Solarium Lightning/Gnome FX
+     ------------------------------------------------------------------------ */
+
+  let atmosTimer = null;
+  let lightningTimer = null;
+  let radarAngle = 0;
+  let trainProgress = 0;
+
+  // Exact outer oval track waypoints in 672x314 canvas space (tunnel exit -> front loop -> tunnel entry)
+  const TRAIN_TRACK = [
+    { x: 218, y: 246 },
+    { x: 202, y: 258 },
+    { x: 199, y: 273 },
+    { x: 216, y: 285 },
+    { x: 268, y: 289 },
+    { x: 345, y: 289 },
+    { x: 412, y: 285 },
+    { x: 438, y: 274 },
+    { x: 441, y: 261 },
+    { x: 429, y: 248 },
+  ];
+
+  function sampleTrackPoint(t) {
+    // t in [0, 1] maps along the visible front loop (values > 1 represent train hidden inside mountain tunnel!)
+    if (t < 0 || t > 1) return null;
+    const maxSeg = TRAIN_TRACK.length - 1;
+    const scaled = t * maxSeg;
+    const idx = Math.min(maxSeg - 1, Math.floor(scaled));
+    const frac = scaled - idx;
+    const a = TRAIN_TRACK[idx];
+    const b = TRAIN_TRACK[idx + 1];
+    return {
+      x: a.x + (b.x - a.x) * frac,
+      y: a.y + (b.y - a.y) * frac,
+      angle: Math.atan2(b.y - a.y, b.x - a.x),
+    };
+  }
+  const rainDrops = Array.from({ length: 52 }, () => ({
+    x: Math.random() * 672,
+    y: Math.random() * 165,
+    len: 7 + Math.random() * 9,
+    speed: 6 + Math.random() * 6,
+  }));
+
+  function stopAtmosLoop() {
+    if (atmosTimer !== null) {
+      window.clearInterval(atmosTimer);
+      atmosTimer = null;
+    }
+  }
+
+  function startAtmosLoop() {
+    if (atmosTimer !== null) return;
+    const canvas = dom.fxAtmosCanvas;
+    if (!canvas) return;
+    const ctx2d = canvas.getContext('2d');
+    if (!ctx2d) return;
+
+    const renderFrame = () => {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx2d.clearRect(0, 0, w, h);
+
+      if (state.currentRoomId === 'solarium') {
+        // 12 FPS 1px diagonal cyan/white rain streaks clipped to upper vaulted glass (y < 0.50)
+        ctx2d.strokeStyle = 'rgba(186, 230, 253, 0.52)';
+        ctx2d.lineWidth = 1;
+        ctx2d.beginPath();
+        for (const d of rainDrops) {
+          d.x -= d.speed * 0.42;
+          d.y += d.speed;
+          if (d.y > h * 0.52 || d.x < 0) {
+            d.x = Math.random() * (w + 60);
+            d.y = -Math.random() * 25;
+          }
+          ctx2d.moveTo(Math.round(d.x), Math.round(d.y));
+          ctx2d.lineTo(Math.round(d.x - d.len * 0.42), Math.round(d.y + d.len));
+        }
+        ctx2d.stroke();
+
+        // Tiny funnel splash pixels on top funnel (stops cleanly once Solarium leak is sealed!)
+        if (!state.game.solariumLeakFixed) {
+          const tick = Math.floor(performance.now() / 120) % 3;
+          ctx2d.fillStyle = '#7dd3fc';
+          ctx2d.fillRect(118 + tick * 2, 148 - tick, 2, 2);
+          ctx2d.fillRect(125 - tick * 2, 147 - tick, 2, 2);
+        }
+      } else if (state.currentRoomId === 'kitchen') {
+        // Exact 120 BPM (500ms) cyan droplets — speeds up slightly out of pure spite if player cranks the faucet!
+        const cranks = state.game.faucetCranks || 0;
+        const faucetPeriod = Math.max(260, 500 - cranks * 55);
+        const sinkPhase = (performance.now() % faucetPeriod) / faucetPeriod;
+        const leakPhase = (performance.now() % 500) / 500;
+        const sinkDropY = Math.round(191 + sinkPhase * 22);
+        ctx2d.fillStyle = '#7dd3fc';
+        ctx2d.fillRect(208, sinkDropY, 2, 3);
+        if (!state.game.kitchenLeakFixed) {
+          const potDropY = Math.round(33 + leakPhase * 59);
+          ctx2d.fillRect(281, potDropY, 2, 4);
+        }
+        if (leakPhase > 0.86 && !state.game.kitchenLeakFixed) {
+          ctx2d.fillStyle = '#e0f2fe';
+          ctx2d.fillRect(278, 92, 2, 2);
+          ctx2d.fillRect(284, 92, 2, 2);
+        }
+        if (sinkPhase > 0.86) {
+          ctx2d.fillStyle = '#e0f2fe';
+          ctx2d.fillRect(206, 212, 2, 2);
+          ctx2d.fillRect(210, 212, 2, 2);
+        }
+      } else if (state.currentRoomId === 'living-room') {
+        // Hi-res CRT screen inner box in 672x314 space: x=495..528, y=174..209
+        const sx = 495;
+        const sy = 174;
+        const sw = 33;
+        const sh = 35;
+        if (state.game.transformerPowered) {
+          // Crisp green weather radar sweep once 7.5V transformer is powered!
+          ctx2d.fillStyle = '#071a0e';
+          ctx2d.fillRect(sx, sy, sw, sh);
+          const cx = sx + sw / 2;
+          const cy = sy + sh / 2;
+          ctx2d.strokeStyle = 'rgba(74, 222, 128, 0.35)';
+          ctx2d.lineWidth = 1;
+          ctx2d.beginPath();
+          ctx2d.arc(cx, cy, 13, 0, Math.PI * 2);
+          ctx2d.arc(cx, cy, 7, 0, Math.PI * 2);
+          ctx2d.stroke();
+          radarAngle = (radarAngle + 0.32) % (Math.PI * 2);
+          ctx2d.strokeStyle = '#86efac';
+          ctx2d.beginPath();
+          ctx2d.moveTo(cx, cy);
+          ctx2d.lineTo(cx + Math.cos(radarAngle) * 15, cy + Math.sin(radarAngle) * 15);
+          ctx2d.stroke();
+          ctx2d.fillStyle = '#4ade80';
+          ctx2d.fillRect(cx + 5, cy - 4, 2, 2);
+          ctx2d.fillRect(cx - 7, cy + 3, 2, 2);
+
+          // Cute animated 3-car HO-scale miniature train chugging around the outer oval track!
+          trainProgress = (trainProgress + 0.014) % 1.32;
+          const cars = [
+            { offset: 0, color: '#ef4444', trim: '#fde047', len: 10, isEngine: true },
+            { offset: -0.048, color: '#22c55e', trim: '#bbf7d0', len: 9, isEngine: false },
+            { offset: -0.094, color: '#b45309', trim: '#fed7aa', len: 8, isEngine: false },
+          ];
+          for (const car of cars) {
+            const pt = sampleTrackPoint(trainProgress + car.offset);
+            if (!pt) continue;
+            ctx2d.save();
+            ctx2d.translate(Math.round(pt.x), Math.round(pt.y));
+            ctx2d.rotate(pt.angle);
+            if (car.isEngine) {
+              // Warm headlight beam cone ahead of engine
+              ctx2d.fillStyle = 'rgba(254, 240, 138, 0.34)';
+              ctx2d.beginPath();
+              ctx2d.moveTo(5, 0);
+              ctx2d.lineTo(18, -5);
+              ctx2d.lineTo(18, 5);
+              ctx2d.closePath();
+              ctx2d.fill();
+            }
+            ctx2d.fillStyle = '#141821';
+            ctx2d.fillRect(-car.len / 2 - 1, -3.5, car.len + 2, 7);
+            ctx2d.fillStyle = car.color;
+            ctx2d.fillRect(-car.len / 2, -2.5, car.len, 5);
+            ctx2d.fillStyle = car.trim;
+            ctx2d.fillRect(-car.len / 2 + 2, -1, car.len - 4, 2);
+            ctx2d.restore();
+
+            // Tiny puffing steam dot drifting up from locomotive smokestack
+            if (car.isEngine) {
+              const puff = (performance.now() % 600) / 600;
+              ctx2d.fillStyle = `rgba(241, 245, 249, ${(1 - puff) * 0.7})`;
+              ctx2d.fillRect(Math.round(pt.x - puff * 4), Math.round(pt.y - 5 - puff * 8), 3, 3);
+            }
+          }
+        } else {
+          // 10 FPS randomized grayscale CRT static snow
+          for (let y = sy; y < sy + sh; y += 2) {
+            for (let x = sx; x < sx + sw; x += 2) {
+              const v = 90 + Math.floor(Math.random() * 145);
+              ctx2d.fillStyle = `rgb(${v},${v},${v + 12})`;
+              ctx2d.fillRect(x, y, 2, 2);
+            }
+          }
+        }
+      }
+    };
+
+    renderFrame();
+    atmosTimer = window.setInterval(renderFrame, 85); // ~12 FPS authentic VGA crunch
+  }
+
+  function clearSolariumLightning() {
+    if (lightningTimer !== null) {
+      window.clearTimeout(lightningTimer);
+      lightningTimer = null;
+    }
+    dom.fxLightning.classList.add('hidden');
+  }
+
+  function scheduleSolariumLightning() {
+    if (lightningTimer !== null || state.currentRoomId !== 'solarium') return;
+    const waitMs = 15000 + Math.random() * 10000; // 15-25s per spec
+    lightningTimer = window.setTimeout(() => {
+      lightningTimer = null;
+      if (state.currentRoomId !== 'solarium') return;
+
+      // 2-frame white/cyan lightning flash
+      dom.fxLightning.classList.add('hidden');
+      void dom.fxLightning.offsetWidth;
+      dom.fxLightning.classList.remove('hidden');
+      AudioFX.playThunder();
+
+      // 1-in-10 (slightly bumped to 20% so players can catch it!) silent gnome creep toward glass
+      if (state.game.gnomeShiftCount < 4 && Math.random() < 0.2) {
+        state.game.gnomeShiftCount += 1;
+        savePersistedState();
+        updateStageVisuals();
+      }
+
+      window.setTimeout(() => {
+        dom.fxLightning.classList.add('hidden');
+      }, 240);
+
+      scheduleSolariumLightning();
+    }, waitMs);
+  }
+
+  /* ------------------------------------------------------------------------
+     Smooth Room Transition (All 5 Interconnected Rooms)
      ------------------------------------------------------------------------ */
 
   function transitionToRoom(targetRoomId, arrivalDialogue) {
@@ -2010,6 +3196,9 @@ OBJECT:   ${target}`;
       state.game.room = targetRoomId;
       if (targetRoomId === 'room2') {
         state.game.visitedRoom2 = true;
+      }
+      if (!state.game.discoveredRooms.includes(targetRoomId)) {
+        state.game.discoveredRooms.push(targetRoomId);
       }
       savePersistedState();
 
@@ -2158,13 +3347,52 @@ OBJECT:   ${target}`;
         return;
       }
 
+      case 'unlock_hallway_door': {
+        if (g.hallwayUnlocked) {
+          return { overrideLine: 'The hallway door is already unlocked! Click Use to step out into the Living Room.' };
+        }
+        g.hallwayUnlocked = true;
+        AudioFX.playObjectiveCheck();
+        if (g.drawerUnlocked) {
+          removeItem('key');
+        }
+        savePersistedState();
+        updateStageVisuals();
+        pulseNotesButton();
+        showToast('Hallway Door Unlocked! Rest of the House Open!');
+        if (!g.drawerUnlocked) {
+          return {
+            overrideLine:
+              'Click! Unlocked the hallway door to the rest of the house! Kept the Brass Key handy—looks like it fits the locked desk drawer too.',
+          };
+        }
+        return;
+      }
+
       case 'unlock_drawer_get_floppy': {
         if (g.drawerUnlocked) return;
-        removeItem('key');
+        const willConsumeKey = Boolean(g.hallwayUnlocked);
+        if (!willConsumeKey && state.game.inventory.length >= 4) {
+          AudioFX.playErrorBuzz();
+          return {
+            overrideLine:
+              'Pockets are full (4/4)! Put an item down with × (or unlock the hallway door first) so there is room for NEON_OS.DSK.',
+          };
+        }
+        if (willConsumeKey) {
+          removeItem('key');
+        }
         g.drawerUnlocked = true;
         g.hasFloppy = true;
         addItem('floppy');
+        savePersistedState();
         showToast('Unlocked drawer! Got NEON_OS.DSK');
+        if (!willConsumeKey) {
+          return {
+            overrideLine:
+              "Click! Inside is a dusty 3.5-inch floppy labeled 'NEON_OS.DSK'! Kept the Brass Key handy—looks like it fits the Study hallway door too.",
+          };
+        }
         return;
       }
 
@@ -2353,11 +3581,11 @@ OBJECT:   ${target}`;
         AudioFX.playBookshelfClunk();
         triggerShake();
         const welcome = firstVisit
-          ? 'Welcome to the Lost Broadcast Starship Pod! You cracked the secret bookshelf—feel free to poke the radio tuner, check the CCTV, or definitely NOT press that big red button.'
-          : 'Back inside the Lost Broadcast Starship Pod.';
+          ? 'YOU MADE IT! Welcome to the Secret Lost Astronaut Radio Pod! All 3 house locks are clear and the flight deck is humming—enjoy the orbital toys as long as you like, and click the Boom Mic whenever you’re ready to go ON AIR!'
+          : 'Back inside the Secret Lost Astronaut Radio Pod.';
         transitionToRoom('room2', welcome);
         if (firstVisit) {
-          window.setTimeout(() => showToast('★ Secret Room Discovered!'), 360);
+          window.setTimeout(() => showToast('★ Grand Finale Room Unlocked: Secret Broadcast Pod!'), 360);
         }
         return { suppressDialogue: true };
       }
@@ -2485,9 +3713,368 @@ OBJECT:   ${target}`;
       }
 
       case 'talk_umbrella_stand': {
+        state.game.talkedToUmbrellaStand = true;
+        savePersistedState();
         AudioFX.playClick();
         openConversation('umbrella_stand');
         return { suppressDialogue: true };
+      }
+
+      case 'attempt_go_live': {
+        openEndingModal();
+        return { suppressDialogue: true };
+      }
+
+      /* --- 3-Room Expansion Actions (Living Room, Kitchen, Solarium, Dumbwaiter, Transformer) --- */
+      case 'enter_living_room': {
+        AudioFX.playDoorTransition();
+        transitionToRoom('living-room', null);
+        return { suppressDialogue: true };
+      }
+
+      case 'enter_kitchen': {
+        AudioFX.playDoorTransition();
+        transitionToRoom('kitchen', null);
+        return { suppressDialogue: true };
+      }
+
+      case 'enter_solarium': {
+        AudioFX.playDoorTransition();
+        transitionToRoom('solarium', null);
+        return { suppressDialogue: true };
+      }
+
+      case 'open_living_stairs': {
+        AudioFX.playClick();
+        openStairsModal('Living Room Stairwell Landing — head up or down?', [
+          {
+            label: '↑ Upstairs: The Cozy Stormy Study',
+            meta: 'Study',
+            onSelect: () => {
+              AudioFX.playDoorTransition();
+              transitionToRoom('room1', null);
+            },
+          },
+          {
+            label: '↓ Downstairs: The Analog Galley (Kitchen)',
+            meta: 'Kitchen',
+            onSelect: () => {
+              AudioFX.playDoorTransition();
+              transitionToRoom('kitchen', null);
+            },
+          },
+        ]);
+        return { suppressDialogue: true };
+      }
+
+      case 'open_kitchen_stairs': {
+        AudioFX.playClick();
+        openStairsModal('Kitchen Stairwell — head back upstairs or brave the basement?', [
+          {
+            label: "↑ Upstairs: The Living Room (Hoarder's Den)",
+            meta: 'Living Room',
+            onSelect: () => {
+              AudioFX.playDoorTransition();
+              transitionToRoom('living-room', null);
+            },
+          },
+          {
+            label: '↓ Downstairs: The Utility Catacombs (Basement)',
+            meta: 'Basement',
+            onSelect: () => {
+              AudioFX.playDoorTransition();
+              transitionToRoom('basement', null);
+            },
+          },
+        ]);
+        return { suppressDialogue: true };
+      }
+
+      case 'enter_basement': {
+        AudioFX.playDoorTransition();
+        transitionToRoom('basement', null);
+        return { suppressDialogue: true };
+      }
+
+      case 'pickup_knife': {
+        if (g.hasKnife) return;
+        if (!addItem('knife')) {
+          AudioFX.playErrorBuzz();
+          return { overrideLine: 'Pockets are full (4/4)! Put an item down with × or stash something in the dumbwaiter.' };
+        }
+        g.hasKnife = true;
+        savePersistedState();
+        updateStageVisuals();
+        showToast("Picked up: Chef's Knife");
+        return;
+      }
+
+      case 'chip_frozen_fuse': {
+        if (g.hasFrozenFuse) return;
+        removeItem('knife');
+        if (!addItem('frozen_fuse')) {
+          addItem('knife');
+          AudioFX.playErrorBuzz();
+          return { overrideLine: 'Pockets are full (4/4)!' };
+        }
+        g.hasFrozenFuse = true;
+        savePersistedState();
+        AudioFX.playClang();
+        AudioFX.playPickup();
+        updateStageVisuals();
+        showToast('Chipped loose: Frozen Ceramic Fuse!');
+        return;
+      }
+
+      case 'defrost_fuse': {
+        if (g.fuseDefrosted) return;
+        removeItem('frozen_fuse');
+        addItem('ceramic_fuse');
+        g.fuseDefrosted = true;
+        savePersistedState();
+        AudioFX.playMicrowaveDefrost();
+        showToast('Defrosted: Warm Ceramic Fuse!');
+        return;
+      }
+
+      case 'install_ceramic_fuse': {
+        if (g.basementBoosterOnline) return;
+        removeItem('ceramic_fuse');
+        g.basementBoosterOnline = true;
+        savePersistedState();
+        AudioFX.playSubBassBoom();
+        const unlockedNow = checkBookshelfUnlock();
+        updateStageVisuals();
+        if (unlockedNow) {
+          return {
+            overrideLine:
+              'BWWOOOOM!! Sump pump roaring, vacuum tubes glowing—AND THAT WAS THE FINAL HOUSE LOCK! You hear a heavy clunk echo upstairs: the crooked bookshelf in the Study is now unlatched!',
+          };
+        }
+        AudioFX.playObjectiveCheck();
+        triggerShake();
+        pulseNotesButton();
+        showToast('★ Lock 3 Clear: Sump Pump, Sub-Bass Booster & 4th Dumbwaiter Stop Online!');
+        return;
+      }
+
+      case 'toggle_basement_light': {
+        g.basementLightOn = !g.basementLightOn;
+        savePersistedState();
+        AudioFX.playLampSwitch(g.basementLightOn);
+        updateStageVisuals();
+        return {
+          overrideLine: g.basementLightOn
+            ? '*Click.* Warm bare tungsten bulb back on.'
+            : '*Click.* Lights out in the catacombs—just the eerie green glow of the exiled microwave and the amber vacuum tubes.',
+        };
+      }
+
+      case 'open_basement_dumbwaiter': {
+        if (!g.basementBoosterOnline) {
+          AudioFX.playErrorBuzz();
+          return {
+            overrideLine:
+              'The Basement dumbwaiter brake is locked out—needs a working Ceramic Fuse in the breaker panel right beside it!',
+          };
+        }
+        AudioFX.playClick();
+        openDumbwaiterModal();
+        return { suppressDialogue: true };
+      }
+
+      case 'talk_exiled_microwave': {
+        AudioFX.playClick();
+        openConversation('exiled_microwave');
+        return { suppressDialogue: true };
+      }
+
+      /* --- Bonus House Leak-Sealing Puzzle (1989 Industrial Model Glue) --- */
+      case 'pickup_model_glue': {
+        if (g.hasModelGlue) return;
+        if (!addItem('model_glue')) {
+          AudioFX.playErrorBuzz();
+          return { overrideLine: 'Pockets are full (4/4)! Put an item down with × or stash something in the dumbwaiter.' };
+        }
+        g.hasModelGlue = true;
+        savePersistedState();
+        showToast('Picked up: 1989 Industrial Model Glue');
+        return;
+      }
+
+      case 'seal_kitchen_leak': {
+        if (g.kitchenLeakFixed) {
+          return { overrideLine: 'Already sealed that ceiling crack solid—and the pot is resting safely on top of the toaster oven.' };
+        }
+        g.kitchenLeakFixed = true;
+        AudioFX.playClang();
+        triggerShake();
+        if (g.solariumLeakFixed) {
+          removeItem('model_glue');
+          AudioFX.playObjectiveCheck();
+          showToast('★ CLANG! Pot dropped & Master Plumber Complete!');
+        } else {
+          showToast('CLANG! Kitchen leak sealed & floating pot dropped! (Still glue left...)');
+        }
+        savePersistedState();
+        updateStageVisuals();
+        if (dom.fxFallenPot) {
+          dom.fxFallenPot.classList.remove('is-dropping');
+          void dom.fxFallenPot.getBoundingClientRect();
+          dom.fxFallenPot.classList.add('is-dropping');
+        }
+        return;
+      }
+
+      case 'crank_kitchen_faucet': {
+        g.faucetCranks = Math.min(4, (g.faucetCranks || 0) + 1);
+        savePersistedState();
+        AudioFX.playSqueak();
+        const bpms = ['120.5', '124', '132', '145'];
+        const bpm = bpms[g.faucetCranks - 1] || '145';
+        return {
+          overrideLine:
+            g.faucetCranks === 1
+              ? "I cranked the tap shut as hard as I could. Now it's dripping at 120.5 BPM out of pure spite."
+              : `Cranked it even tighter—the faucet escalated to a defiant ${bpm} BPM. We are now officially in drum-and-bass territory.`,
+        };
+      }
+
+      case 'seal_solarium_leak': {
+        if (g.solariumLeakFixed) {
+          return { overrideLine: 'Already sealed the cracked Solarium skylight above the top funnel.' };
+        }
+        g.solariumLeakFixed = true;
+        if (g.kitchenLeakFixed) {
+          removeItem('model_glue');
+          AudioFX.playObjectiveCheck();
+          showToast('★ Bonus: Master Plumber! Every house leak sealed!');
+        } else {
+          AudioFX.playPickup();
+          showToast('Solarium skylight leak sealed! (Still plenty of glue left...)');
+        }
+        savePersistedState();
+        updateStageVisuals();
+        return;
+      }
+
+      case 'plant_solarium_seedling': {
+        if (g.seedlingPlanted) {
+          return { overrideLine: 'The giant vine mutant is already comfortably plugging the shattered glass hole.' };
+        }
+        removeItem('seedling');
+        g.seedlingPlanted = true;
+        savePersistedState();
+        AudioFX.playPlantGrow();
+        triggerShake();
+        updateStageVisuals();
+        if (dom.fxMegaPlant) {
+          dom.fxMegaPlant.classList.remove('is-sprouting');
+          void dom.fxMegaPlant.getBoundingClientRect();
+          dom.fxMegaPlant.classList.add('is-sprouting');
+        }
+        showToast('★ Bonus Gag: Mega-Sprout Plugged the Broken Window!');
+        return;
+      }
+
+      case 'open_dumbwaiter': {
+        AudioFX.playClick();
+        openDumbwaiterModal();
+        return { suppressDialogue: true };
+      }
+
+      case 'pickup_shears': {
+        if (g.hasShears) return;
+        if (!addItem('shears')) {
+          AudioFX.playErrorBuzz();
+          return { overrideLine: 'Pockets are full (4/4)! Put an item down with × or stash something in the dumbwaiter.' };
+        }
+        g.hasShears = true;
+        savePersistedState();
+        showToast('Picked up: Rusty Pruning Shears');
+        return;
+      }
+
+      case 'trim_fern': {
+        if (g.fernTrimmed) return;
+        removeItem('shears');
+        if (!addItem('soggy_note')) {
+          addItem('shears');
+          AudioFX.playErrorBuzz();
+          return { overrideLine: 'Pockets are full (4/4)!' };
+        }
+        g.fernTrimmed = true;
+        savePersistedState();
+        AudioFX.playSnip();
+        AudioFX.playPickup();
+        updateStageVisuals();
+        showToast('Found Soggy Note! Needs drying somewhere warm...');
+        return;
+      }
+
+      case 'dry_soggy_note': {
+        if (g.noteDried) return;
+        removeItem('soggy_note');
+        addItem('dry_note');
+        g.noteDried = true;
+        savePersistedState();
+        AudioFX.playToasterDing();
+        showToast('Toasted Clue: Living Room Transformer = 7.5V!');
+        return;
+      }
+
+      case 'pickup_badger': {
+        if (g.hasBadger) return;
+        if (!addItem('badger')) {
+          AudioFX.playErrorBuzz();
+          return { overrideLine: 'Pockets are full (4/4)! Put an item down with × or load something into the dumbwaiter first.' };
+        }
+        g.hasBadger = true;
+        savePersistedState();
+        updateStageVisuals();
+        showToast('Picked up: Taxidermy Badger (Heavy!)');
+        return;
+      }
+
+      case 'open_transformer': {
+        AudioFX.playClick();
+        openTransformerModal();
+        return { suppressDialogue: true };
+      }
+
+      case 'smack_static_crt': {
+        AudioFX.playClang();
+        if (g.transformerPowered) {
+          return {
+            overrideLine: 'Already locked onto the crisp green Toronto storm radar at 7.5V—no percussive maintenance needed!',
+          };
+        }
+        return {
+          overrideLine: 'One solid Fonzie-smack clears the snow for half a second into a blurred weather map, then gives up again.',
+        };
+      }
+
+      case 'play_living_tape': {
+        if (!g.transformerPowered) {
+          AudioFX.playErrorBuzz();
+          return {
+            overrideLine:
+              'Plays back a slow, warbly hum—either a coded message recorded at the wrong voltage, or a haunted dehumidifier. Needs steady juice from the train transformer.',
+          };
+        }
+        const firstDecode = !g.livingTapeDecoded;
+        g.livingTapeDecoded = true;
+        savePersistedState();
+        AudioFX.playRecordMelody();
+        if (firstDecode) {
+          AudioFX.playObjectiveCheck();
+          pulseNotesButton();
+          showToast('★ House Wing Complete: Floor Tape Decoded!');
+        }
+        return {
+          overrideLine:
+            "The reels lock onto exact 7.5V speed! A warm voice crackles out: 'Log 1993-B: If you bypassed an antigravity pot, toasted a soggy blueprint, and shipped a taxidermy badger up a dumbwaiter to power a model train—congratulations, you officially think like a 1993 adventure designer.'",
+        };
       }
 
       default:
@@ -2570,6 +4157,46 @@ OBJECT:   ${target}`;
         };
       }
 
+      // Allow loading ANY inventory item straight into the Dumbwaiter by Using it on a dumbwaiter hatch
+      if (hotspot.isDumbwaiter) {
+        if (state.currentRoomId === 'basement' && !g.basementBoosterOnline) {
+          AudioFX.playErrorBuzz();
+          return {
+            line: 'The Basement dumbwaiter brake is locked out until the breaker panel gets its missing Ceramic Fuse.',
+          };
+        }
+        if (g.dumbwaiter.currentFloor !== state.currentRoomId) {
+          openDumbwaiterModal('Pull the rope to summon the carriage to this floor first, then load your item.');
+          return { suppressDialogue: true };
+        }
+        if (g.dumbwaiter.contents.length >= 2) {
+          AudioFX.playErrorBuzz();
+          openDumbwaiterModal('The carriage tray already holds 2 items—take one out before loading another.');
+          return { suppressDialogue: true };
+        }
+        const loadedItem = ITEMS[itemId];
+        removeItem(itemId);
+        g.dumbwaiter.contents.push(itemId);
+        savePersistedState();
+        AudioFX.playClick();
+        const tripped = checkDumbwaiterBadgerWeight();
+        openDumbwaiterModal(
+          tripped
+            ? 'CLUNK! The heavy Taxidermy Badger settled on the Solarium pulley—Living Room relay unlocked!'
+            : `Loaded ${loadedItem.name} onto the dumbwaiter tray. Pick a destination floor below!`
+        );
+        return { suppressDialogue: true };
+      }
+
+      if (itemId === 'model_glue' && hotspot.id === 'dripping_sink') {
+        const res = runAction('seal_kitchen_leak', hotspot);
+        return {
+          line:
+            res?.overrideLine ||
+            'Reached up and smeared 1989 ship-modeling epoxy over the Kitchen ceiling crack! The leak stops dead—and the hovering saucepan immediately surrenders to gravity and CLANG! drops right onto the toaster oven!',
+        };
+      }
+
       const gagKey = `${itemId}+${hotspot.id}`;
       if (ITEM_PROP_GAGS[gagKey]) {
         const gag = ITEM_PROP_GAGS[gagKey];
@@ -2584,7 +4211,7 @@ OBJECT:   ${target}`;
         AudioFX.playErrorBuzz();
         const item = ITEMS[itemId];
         return {
-          line: `I don't think using the ${item.name} with the ${hotspot.name} is going to pass a safety inspection.`,
+          line: getDeadpanRejection(item.name, hotspot.name),
         };
       }
 
@@ -2605,6 +4232,15 @@ OBJECT:   ${target}`;
           line: res?.overrideLine || combo['ifFlag:gearInstalled'],
           suppressDialogue: Boolean(res?.suppressDialogue),
         };
+      }
+
+      if (combo['ifFlag:kitchenLeakFixed'] && g.kitchenLeakFixed) {
+        AudioFX.playClang();
+        return { line: combo['ifFlag:kitchenLeakFixed'] };
+      }
+
+      if (hotspot.id === 'floating_pot' && itemId === 'umbrella') {
+        AudioFX.playClang();
       }
 
       const res = combo.action ? runAction(combo.action, hotspot) : null;
@@ -2677,11 +4313,13 @@ OBJECT:   ${target}`;
       }
 
       const priorityFlags = [
+        'broadcastComplete',
         'tentacleAppeased',
         'hasTrophy',
         'safeUnlocked',
         'hasWrench',
         'bookshelfUnlocked',
+        'hallwayUnlocked',
         'turntableFixed',
         'gravityFixed',
         'drawerUnlocked',
@@ -2691,6 +4329,17 @@ OBJECT:   ${target}`;
         'hasStars',
         'hasGlowVial',
         'room1SpaceWindow',
+        'fernTrimmed',
+        'hasShears',
+        'hasBadger',
+        'transformerPowered',
+        'hasKnife',
+        'hasFrozenFuse',
+        'basementBoosterOnline',
+        'hasModelGlue',
+        'kitchenLeakFixed',
+        'solariumLeakFixed',
+        'seedlingPlanted',
       ];
 
       for (const flag of priorityFlags) {
@@ -2699,6 +4348,8 @@ OBJECT:   ${target}`;
           let actionName = null;
           if (flag === 'bookshelfUnlocked' && entry.actionIfUnlocked) {
             actionName = entry.actionIfUnlocked;
+          } else if (flag === 'hallwayUnlocked' && entry.actionIfHallwayUnlocked) {
+            actionName = entry.actionIfHallwayUnlocked;
           } else if (flag === 'gravityFixed' && entry.actionIfGravityFixed && !g.hasWrench) {
             actionName = entry.actionIfGravityFixed;
           } else if (flag === 'turntableFixed' && entry.actionIfFixed) {
@@ -2736,7 +4387,11 @@ OBJECT:   ${target}`;
     if (
       verbs.use &&
       typeof verbs.use === 'object' &&
-      (verbs.use.action || verbs.use.actionIfUnlocked || verbs.use.actionIfFixed || verbs.use.actionIfSafeUnlocked)
+      (verbs.use.action ||
+        verbs.use.actionIfUnlocked ||
+        verbs.use.actionIfHallwayUnlocked ||
+        verbs.use.actionIfFixed ||
+        verbs.use.actionIfSafeUnlocked)
     ) {
       return 'use';
     }
@@ -2812,6 +4467,9 @@ OBJECT:   ${target}`;
 
       dom.roomBg.src = data.background;
       dom.roomBg.alt = data.title || roomId;
+      if (typeof dom.roomBg.decode === 'function') {
+        await dom.roomBg.decode().catch(() => {});
+      }
 
       if (data.viewBox) {
         dom.hotspotSvg.setAttribute('viewBox', data.viewBox);
@@ -2821,6 +4479,7 @@ OBJECT:   ${target}`;
       renderInventory();
       updateStageVisuals();
       updateSentenceLine();
+      AudioFX.setRoomAmbience(roomId);
 
       if (state.debug.enabled) {
         syncDebugToolbar();
@@ -2939,8 +4598,9 @@ OBJECT:   ${target}`;
       showToast(state.debug.editMode ? 'Debug: Polygon Edit Mode' : 'Debug: Play Test Mode');
     });
 
-    dom.dbgRoom1Btn.addEventListener('click', () => loadRoom('room1'));
-    dom.dbgRoom2Btn.addEventListener('click', () => loadRoom('room2'));
+    dom.dbgRoomBtns.forEach((btn) => {
+      btn.addEventListener('click', () => loadRoom(btn.dataset.dbgRoom));
+    });
 
     dom.dbgSelect.addEventListener('change', () => {
       selectDebugHotspot(dom.dbgSelect.value);
@@ -3046,8 +4706,9 @@ OBJECT:   ${target}`;
   function syncDebugToolbar() {
     if (!state.debug.enabled || !state.roomData) return;
 
-    dom.dbgRoom1Btn.classList.toggle('is-active', state.currentRoomId === 'room1');
-    dom.dbgRoom2Btn.classList.toggle('is-active', state.currentRoomId === 'room2');
+    dom.dbgRoomBtns.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.dbgRoom === state.currentRoomId);
+    });
     dom.dbgTargetFile.textContent = `room/data/${state.currentRoomId}.json`;
     dom.dbgUndoBtn.disabled = state.debug.undoStack.length === 0;
 
@@ -3491,9 +5152,65 @@ OBJECT:   ${target}`;
     });
 
     // Top Utility Strip
+    dom.btnMap.addEventListener('click', () => {
+      AudioFX.playClick();
+      openHouseMapModal();
+    });
+
     dom.btnNotes.addEventListener('click', () => {
       AudioFX.playClick();
       openNotesModal();
+    });
+
+    dom.notesGoLiveBtn.addEventListener('click', () => {
+      openEndingModal();
+    });
+
+    dom.endingExploreBtn.addEventListener('click', () => {
+      closeModal();
+      showToast('Sandbox mode — explore all 5 rooms freely!');
+    });
+
+    dom.endingReplayBtn.addEventListener('click', () => {
+      dom.btnReset.click();
+    });
+
+    // Dumbwaiter Modal events
+    dom.dwSummonBtn.addEventListener('click', () => {
+      AudioFX.playPulleyCreak();
+      state.game.dumbwaiter.currentFloor = state.currentRoomId;
+      savePersistedState();
+      const tripped = checkDumbwaiterBadgerWeight();
+      renderDumbwaiterModal(
+        tripped
+          ? 'CREEEAK—CLUNK! The Taxidermy Badger arrived at the Solarium and weighed down the upper pulley—Living Room relay cleared!'
+          : 'CREEEAK... The wooden dumbwaiter carriage rattled up to your floor!'
+      );
+    });
+
+    dom.dwFloorBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dest = btn.dataset.dwSend;
+        if (!dest || dest === state.game.dumbwaiter.currentFloor) return;
+        AudioFX.playPulleyCreak();
+        state.game.dumbwaiter.currentFloor = dest;
+        savePersistedState();
+        const tripped = checkDumbwaiterBadgerWeight();
+        renderDumbwaiterModal(
+          tripped
+            ? 'CREEEAK—CLUNK! Sent the Taxidermy Badger up to the Solarium! Distant pulley locked in—Living Room transformer relay is now CLEAR!'
+            : `Sent the dumbwaiter carriage to ${FLOOR_LABELS[dest] || dest}.`
+        );
+      });
+    });
+
+    // Model Train Transformer Modal events
+    dom.xfmSlider.addEventListener('input', () => {
+      renderTransformerModal();
+    });
+
+    dom.xfmApplyBtn.addEventListener('click', () => {
+      applyTransformerVoltage();
     });
 
     dom.btnRocket.addEventListener('click', () => {
@@ -3532,8 +5249,16 @@ OBJECT:   ${target}`;
       showToast('Room progress reset');
     });
 
-    // Keyboard Shortcuts
+    // Keyboard Shortcuts + Secret IDDQD / Ctrl+Shift+D Dev Drawer
+    let cheatBuf = '';
     window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
+        e.preventDefault();
+        if (state.openModal === 'dev') closeModal();
+        else openDevModal();
+        return;
+      }
+
       if (e.key === 'Escape' && state.openModal) {
         e.preventDefault();
         closeModal();
@@ -3546,6 +5271,16 @@ OBJECT:   ${target}`;
         e.target instanceof HTMLSelectElement
       ) {
         return;
+      }
+
+      if (!e.ctrlKey && !e.metaKey && !e.altKey && /^[a-z]$/i.test(e.key) && !state.openModal) {
+        cheatBuf = (cheatBuf + e.key.toLowerCase()).slice(-5);
+        if (cheatBuf === 'iddqd') {
+          cheatBuf = '';
+          AudioFX.playShadesDing();
+          openDevModal();
+          return;
+        }
       }
 
       if (state.openModal === 'synth' && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -3650,10 +5385,16 @@ OBJECT:   ${target}`;
     bindEvents();
     initDebugMode();
 
+    const validSavedRooms = ['room1', 'room2', 'living-room', 'kitchen', 'solarium', 'basement'];
+    const requestedRoom = params.get('room');
     const startRoom =
-      !state.debug.enabled && state.game.room === 'room2' && state.game.bookshelfUnlocked
-        ? 'room2'
-        : 'room1';
+      state.debug.enabled && validSavedRooms.includes(requestedRoom)
+        ? requestedRoom
+        : !state.debug.enabled &&
+            validSavedRooms.includes(state.game.room) &&
+            (state.game.room !== 'room2' || state.game.bookshelfUnlocked)
+          ? state.game.room
+          : 'room1';
     loadRoom(startRoom);
   }
 

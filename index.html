@@ -397,7 +397,10 @@
         const s = JSON.parse(localStorage.getItem('kole_room_state_v1') || 'null');
         const tag = document.getElementById('room-tile-tag');
         if (s && tag) {
-          if (s.tentacleAppeased) {
+          if (s.broadcastComplete) {
+            tag.textContent = '★ ON AIR';
+            tag.classList.add('nav-tag-found');
+          } else if (s.tentacleAppeased) {
             tag.textContent = '★ 100% MASTER';
             tag.classList.add('nav-tag-found');
           } else if (s.visitedRoom2) {

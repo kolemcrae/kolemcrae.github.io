@@ -18,6 +18,7 @@
         <span id="room-badge" class="room-badge">Room 1 · The Cozy Stormy Study</span>
       </div>
       <div class="top-strip-right">
+        <button id="btn-map" class="util-btn" type="button" title="View House Map & quick travel">Map</button>
         <button id="btn-notes" class="util-btn" type="button" title="View objective checklist">Notes</button>
         <button id="btn-rocket" class="util-btn" type="button" title="Launch ROCKET.EXE on the CRT">Rocket Game</button>
         <button id="btn-sfx" class="util-btn" type="button" aria-pressed="true" title="Toggle Web Audio sound effects">SFX: On</button>
@@ -156,6 +157,118 @@
               <rect x="20" y="4" width="3" height="2" fill="#e2e8f0" />
             </g>
 
+            <!-- Living Room Clean-Plate Badger Removal Patch (1344x628 coords) -->
+            <image id="fx-no-badger" class="hidden" href="assets/patch-no-badger.png" x="1134" y="304" width="122" height="88" />
+
+            <!-- Kitchen Clean-Plate Turnip Knife, Leak Sealed Patch & Floating Pot Drop Payoff -->
+            <image id="fx-no-turnip-knife" class="hidden" href="assets/patch-no-turnip-knife.png" x="512" y="280" width="62" height="86" />
+            <image id="fx-no-floating-pot" class="hidden" href="assets/patch-no-floating-pot.png" x="506" y="112" width="170" height="154" />
+            <g id="fx-kitchen-leak-sealed" class="hidden">
+              <!-- Epoxy plug on ceiling crack + matched shadowed plaster cover over static ceiling droplet -->
+              <ellipse cx="562" cy="36" rx="30" ry="12" fill="#d9cbb0" stroke="#3b2f24" stroke-width="2" />
+              <ellipse cx="562" cy="36" rx="19" ry="6.5" fill="#ece2cc" opacity="0.85" />
+              <ellipse cx="562" cy="76" rx="10" ry="14" fill="#908573" />
+            </g>
+            <!-- Grounded Stainless Saucepan resting cleanly on top of the Kitchen Toaster Oven once ceiling leak is sealed -->
+            <g id="fx-fallen-pot" class="fx-fallen-pot hidden" transform="translate(-4, 15)">
+              <!-- Contact shadow on toaster oven roof -->
+              <ellipse cx="660" cy="272" rx="40" ry="7" fill="#1b1410" opacity="0.45" />
+              <!-- Dark brown saucepan handle pointing right -->
+              <path d="M694,234 L748,220 C754,218 757,225 750,228 L696,243 Z" fill="#3a2a24" stroke="#181412" stroke-width="2.4" stroke-linejoin="round" />
+              <ellipse cx="746" cy="223" rx="2.5" ry="1.5" fill="#7c6c62" />
+              <!-- Metallic saucepan cylinder body -->
+              <path d="M622,226 L628,266 C630,275 688,275 692,266 L698,226 Z" fill="#7d848b" stroke="#181412" stroke-width="2.6" stroke-linejoin="round" />
+              <!-- Vertical metallic specular highlight & shadow bands -->
+              <path d="M633,230 L637,267 C643,270 651,270 655,269 L652,231 Z" fill="#aeb5bc" opacity="0.72" />
+              <path d="M640,231 L643,268 L648,269 L646,231 Z" fill="#d9dfe4" opacity="0.65" />
+              <path d="M674,230 L671,269 C679,268 686,266 689,264 L694,228 Z" fill="#52575e" opacity="0.65" />
+              <!-- Riveted handle bracket -->
+              <rect x="690" y="232" width="11" height="12" rx="2" fill="#9da5ad" stroke="#181412" stroke-width="2" />
+              <!-- Pot interior & crisp oval metal rim -->
+              <ellipse cx="660" cy="226" rx="38" ry="10.5" fill="#464d54" stroke="#181412" stroke-width="2.6" />
+              <ellipse cx="660" cy="226" rx="33" ry="7.5" fill="#58616a" stroke="#cfd6dc" stroke-width="1.8" />
+            </g>
+
+            <!-- Solarium Skylight Leak Sealed Epoxy Patch + Trimmed Fern Clean-Plate Overlay -->
+            <g id="fx-solarium-leak-sealed" class="hidden">
+              <ellipse cx="232" cy="70" rx="22" ry="9" fill="#d9cbb0" stroke="#3b2f24" stroke-width="2" />
+            </g>
+            <image id="fx-trimmed-fern" class="hidden" href="assets/patch-trimmed-fern.png" x="728" y="216" width="378" height="404" />
+
+            <!-- Solarium Bonus Gag: Mega-Sprout climbing out of Utility Sink to plug Shattered Window Hole (123, 320) -->
+            <g id="fx-mega-plant" class="fx-mega-plant hidden">
+              <!-- Soft contact shadow inside sink & against glass pane -->
+              <ellipse cx="212" cy="467" rx="25" ry="6.5" fill="#182730" opacity="0.34" />
+              <ellipse cx="122" cy="326" rx="46" ry="44" fill="#162116" opacity="0.28" />
+
+              <!-- Tiny terracotta pot nestled inside the sink basin -->
+              <polygon points="196,447 228,447 223,467 201,467" fill="#a85535" stroke="#231c15" stroke-width="2.2" stroke-linejoin="round" />
+              <rect x="192" y="441" width="40" height="7.5" rx="1.8" fill="#bd6642" stroke="#231c15" stroke-width="2.2" />
+
+              <!-- Thick looping cartoon vine stalk shooting up & left from sink into shattered pane -->
+              <path d="M212,442 C214,412 184,418 168,392 C152,366 154,344 128,324" fill="none" stroke="#22241a" stroke-width="12.5" stroke-linecap="round" />
+              <path d="M212,442 C214,412 184,418 168,392 C152,366 154,344 128,324" fill="none" stroke="#476e34" stroke-width="8" stroke-linecap="round" />
+              <path d="M211,440 C213,414 185,418 170,392 C154,366 155,346 130,326" fill="none" stroke="#769d4f" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Curly side tendril hugging the sink rim & upper pane -->
+              <path d="M174,398 C154,398 148,412 158,418 C166,423 171,414 164,410" fill="none" stroke="#2d4422" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M148,354 C168,334 178,312 164,296" fill="none" stroke="#2d4422" stroke-width="3" stroke-linecap="round" />
+
+              <!-- Mid-stalk leaves bursting out over the sink backsplash -->
+              <path d="M196,422 C222,402 246,408 242,424 C236,436 212,434 196,422 Z" fill="#567f3c" stroke="#22241a" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M199,422 L233,417" stroke="#85ab5b" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M170,392 C142,388 124,404 134,416 C144,424 164,410 170,392 Z" fill="#466c31" stroke="#22241a" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M166,396 L140,408" stroke="#769d4f" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M156,368 C178,350 198,356 194,372 C188,382 168,378 156,368 Z" fill="#618c44" stroke="#22241a" stroke-width="2.2" stroke-linejoin="round" />
+
+              <!-- Giant leafy canopy completely plugging the shattered glass hole at (123, 320) -->
+              <g>
+                <!-- Back dark foliage filling the whole dark gap -->
+                <path d="M123,318 C92,276 74,288 86,320 C68,342 84,374 114,358 C126,384 162,374 154,344 C178,334 174,292 146,296 C148,266 116,262 114,292 Z" fill="#355729" stroke="#22241a" stroke-width="2.5" stroke-linejoin="round" />
+                <!-- Overlapping mossy cartoon leaves fanning out across the cracks -->
+                <path d="M122,318 C98,284 74,290 78,312 C82,326 106,328 122,318 Z" fill="#5e8742" stroke="#22241a" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M122,318 C114,272 138,264 146,286 C150,298 136,314 122,318 Z" fill="#689449" stroke="#22241a" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M124,322 C156,294 176,310 166,330 C158,342 138,334 124,322 Z" fill="#547c3a" stroke="#22241a" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M122,324 C92,332 76,356 96,368 C110,374 122,350 122,324 Z" fill="#4c7335" stroke="#22241a" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M125,324 C138,354 160,368 164,348 C166,336 144,324 125,324 Z" fill="#669148" stroke="#22241a" stroke-width="2.2" stroke-linejoin="round" />
+                <!-- Leaf veins -->
+                <path d="M116,314 L87,304 M126,310 L135,280 M132,322 L158,318 M116,332 L98,356" stroke="#8eb365" stroke-width="1.5" stroke-linecap="round" />
+                <!-- Goofy proud oversized cartoon blossom dead-center in the broken pane! -->
+                <g transform="translate(123, 320)">
+                  <ellipse cx="0" cy="-15" rx="7.5" ry="11.5" fill="#e8d49c" stroke="#22241a" stroke-width="2" />
+                  <ellipse cx="14" cy="-5.5" rx="11.5" ry="7.5" transform="rotate(-18 14 -5.5)" fill="#e8d49c" stroke="#22241a" stroke-width="2" />
+                  <ellipse cx="9.5" cy="12" rx="11.5" ry="7.5" transform="rotate(42 9.5 12)" fill="#e2cb8e" stroke="#22241a" stroke-width="2" />
+                  <ellipse cx="-9.5" cy="12" rx="11.5" ry="7.5" transform="rotate(-42 -9.5 12)" fill="#e2cb8e" stroke="#22241a" stroke-width="2" />
+                  <ellipse cx="-14" cy="-5.5" rx="11.5" ry="7.5" transform="rotate(18 -14 -5.5)" fill="#e8d49c" stroke="#22241a" stroke-width="2" />
+                  <circle cx="0" cy="0" r="9.5" fill="#c96e28" stroke="#22241a" stroke-width="2.1" />
+                  <circle cx="-3" cy="-3" r="2" fill="#f3d478" />
+                  <circle cx="3" cy="-2" r="1.6" fill="#f3d478" />
+                  <circle cx="0" cy="3" r="1.8" fill="#f3d478" />
+                </g>
+              </g>
+            </g>
+
+            <!-- Basement Clean-Plate Frozen Fuse Patch + Breaker Fuse Installed + Vacuum Tube Filaments -->
+            <image id="fx-no-frozen-fuse" class="hidden" href="assets/patch-no-frozen-fuse.png" x="534" y="312" width="62" height="64" />
+            <g id="fx-basement-powered" class="hidden">
+              <!-- Ceramic fuse visibly seated inside empty round breaker socket (965, 279) -->
+              <circle cx="965" cy="279" r="10" fill="#f5efe0" stroke="#181b22" stroke-width="2" />
+              <circle cx="965" cy="279" r="5" fill="#eab854" stroke="#181b22" stroke-width="1.5" />
+              <!-- 3 green breaker status LEDs -->
+              <circle cx="928" cy="212" r="3.5" fill="#4ade80" />
+              <circle cx="948" cy="212" r="3.5" fill="#4ade80" />
+              <circle cx="968" cy="212" r="3.5" fill="#4ade80" />
+              <!-- Crisp stationary glowing filaments tightly inside the 2 vacuum tubes + green faceplate LED -->
+              <rect x="944" y="395" width="9" height="19" rx="4" fill="#fde047" opacity="0.55" class="sub-bass-glow" />
+              <rect x="963" y="395" width="9" height="19" rx="4" fill="#fde047" opacity="0.55" class="sub-bass-glow" />
+              <circle cx="925" cy="434" r="3.2" fill="#4ade80" />
+            </g>
+
+            <!-- Solarium Creeping Garden Gnome Overlay (far-left pane, nudges closer on lightning flashes!) -->
+            <g id="fx-creeping-gnome" class="fx-creeping-gnome hidden">
+              <image href="assets/solarium-gnome.png" x="12" y="358" width="74" height="122" />
+            </g>
+
             <!-- Room 2 ON AIR Carrier Pulse Overlay -->
             <g id="fx-r2-on-air-pulse" class="hidden">
               <rect x="498" y="332" width="88" height="42" rx="4" fill="#ff3b5c" opacity="0.32" stroke="#ff758f" stroke-width="3" />
@@ -220,9 +333,15 @@
           </div>
           <div id="fx-bookshelf-glint" class="fx-bookshelf-glint hidden"></div>
 
-          <!-- Room 2 Red Alert Flash & Pod Music Indicator -->
+          <!-- Room 2 Red Alert Flash, Pod Music & Broadcast Ready Banner -->
           <div id="fx-red-alert" class="fx-red-alert hidden"></div>
           <div id="fx-pod-music" class="fx-pod-music hidden">♪ TAPE DECK: TRANSMISSIONS LOOP</div>
+          <div id="fx-broadcast-ready" class="fx-broadcast-ready hidden">★ WELCOME TO THE SECRET POD · USE BROADCAST MIC TO GO ON AIR!</div>
+
+          <!-- Expansion Rooms Pixel Atmosphere Canvas (Solarium rain, Kitchen 120 BPM drips, Living Room CRT static/radar) -->
+          <canvas id="fx-atmos-canvas" class="fx-atmos-canvas hidden" width="672" height="314"></canvas>
+          <div id="fx-lightning" class="fx-lightning hidden"></div>
+          <div id="fx-basement-dark" class="fx-basement-dark hidden"></div>
         </div>
 
         <!-- SVG Hotspot Hit-Testing + ?debug=1 Polygon Editor Layer -->
@@ -284,42 +403,52 @@
           <!-- 1. Notes Checklist Modal -->
           <section id="modal-notes" class="game-modal modal-notes hidden" aria-labelledby="modal-notes-title">
             <header class="modal-header">
-              <h2 id="modal-notes-title">Sticky Note · Escape Plan</h2>
+              <h2 id="modal-notes-title">Sticky Note · Station Log</h2>
               <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
             </header>
             <div class="modal-body">
-              <p id="notes-intro" class="notes-intro">Unlock the secret broadcast pod behind the crooked bookshelf:</p>
+              <p id="notes-intro" class="notes-intro">Step 1 — Unlock the Study hallway door to explore the rest of the house:</p>
               <ul id="notes-list" class="notes-list">
-                <li data-obj="wrench">
+                <li data-obj="hallway">
                   <span class="obj-check">[ ]</span>
                   <div class="obj-copy">
-                    <strong>Drop the floating wrench</strong>
-                    <span>NEON rig is stuck at <code>Fg = 0</code></span>
-                  </div>
-                </li>
-                <li data-obj="turntable">
-                  <span class="obj-check">[ ]</span>
-                  <div class="obj-copy">
-                    <strong>Fix the jammed record player</strong>
-                    <span>Override melody is pressed on the B-side</span>
-                  </div>
-                </li>
-                <li data-obj="bookshelf">
-                  <span class="obj-check">[ ]</span>
-                  <div class="obj-copy">
-                    <strong>Unlatch the crooked bookshelf</strong>
-                    <span>Play the 3-note code on the compact synth</span>
-                  </div>
-                </li>
-                <li id="notes-bonus-item" class="hidden" data-obj="crossroom">
-                  <span class="obj-check">[ ]</span>
-                  <div class="obj-copy">
-                    <strong>★ Bonus: Crack the orbital wall safe</strong>
-                    <span>Use Room 2's Nebula + ON AIR carrier to open Room 1's far-right painting, then show the prize to the porthole tentacle</span>
+                    <strong>Unlock the Study hallway door</strong>
+                    <span>Grab the spare brass key hanging high up in the Study</span>
                   </div>
                 </li>
               </ul>
-              <p id="notes-footer" class="notes-footer">Stuck? Dial <strong>5555</strong> on the rotary phone for the Hint Desk.</p>
+
+              <div id="notes-act2-wrap" class="notes-act2-wrap">
+                <p class="notes-subhead">Step 2 — Clear 3 House Locks to Unlatch the Crooked Bookshelf:</p>
+                <ul id="notes-act2-list" class="notes-list">
+                  <li data-obj="synth">
+                    <span class="obj-check">[ ]</span>
+                    <div class="obj-copy">
+                      <strong>Lock 1: Study Synth Override (C–E–G)</strong>
+                      <span>Fix antigravity (<code>Fg = 9.8</code>), repair the turntable, and play the B-side code on the synth</span>
+                    </div>
+                  </li>
+                  <li data-obj="power">
+                    <span class="obj-check">[ ]</span>
+                    <div class="obj-copy">
+                      <strong>Lock 2: Living Room 7.5V Power Bus</strong>
+                      <span>Explore Solarium, Kitchen &amp; Living Room — dry the fern clue, counterweight the dumbwaiter, dial <code>7.5V</code></span>
+                    </div>
+                  </li>
+                  <li data-obj="basement">
+                    <span class="obj-check">[ ]</span>
+                    <div class="obj-copy">
+                      <strong>Lock 3: Basement Breaker Fuse</strong>
+                      <span>Borrow a sharp kitchen tool, chip &amp; defrost the frozen fuse, and revive the Basement sump pump &amp; breaker</span>
+                    </div>
+                  </li>
+                </ul>
+                <div id="notes-go-live-row" class="notes-go-live-row hidden">
+                  <button id="notes-go-live-btn" class="crt-action-btn is-bright" type="button">★ Launch Lost Astronaut Radio Broadcast!</button>
+                </div>
+              </div>
+
+              <p id="notes-footer" class="notes-footer">No rush — take your time exploring. Dial <strong>5555</strong> on the Study phone anytime for the Hint Desk.</p>
             </div>
           </section>
 
@@ -486,6 +615,7 @@
                 <button type="button" class="radio-preset-btn" data-freq="89.7">89.7 · Lo-Fi</button>
                 <button type="button" class="radio-preset-btn" data-freq="93.0">93.0 · Pirate</button>
                 <button type="button" class="radio-preset-btn" data-freq="101.0">101.0 · Clock</button>
+                <button type="button" class="radio-preset-btn" data-freq="104.2" id="radio-preset-basement">104.2 · Sub</button>
                 <button type="button" class="radio-preset-btn" data-freq="107.4">107.4 · Ground</button>
               </div>
 
@@ -558,6 +688,140 @@
               <div id="cctv-status-bar" class="cctv-status-bar"></div>
             </div>
           </section>
+
+          <!-- 7. Shared House Dumbwaiter Modal (2F Living Room <-> 1F Kitchen -> 1F Solarium Elbow <-> B1 Basement) -->
+          <section id="modal-dumbwaiter" class="game-modal modal-dumbwaiter hidden" aria-labelledby="modal-dumbwaiter-title">
+            <header class="modal-header">
+              <h2 id="modal-dumbwaiter-title">House Dumbwaiter Shaft</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body dw-body">
+              <div class="dw-status-row">
+                <span>THIS STOP: <strong id="dw-here-label">1F · Kitchen</strong></span>
+                <span>CARRIAGE AT: <strong id="dw-floor-label">1F · Kitchen</strong></span>
+              </div>
+
+              <div id="dw-summon-wrap" class="dw-summon-wrap hidden">
+                <p>The wooden carriage is currently at another stop. Tug the pulley rope to haul it here.</p>
+                <button id="dw-summon-btn" class="crt-action-btn is-bright" type="button">Pull Rope · Summon Carriage</button>
+              </div>
+
+              <div id="dw-carriage-wrap" class="dw-carriage-wrap">
+                <div class="dw-section-label">CARRIAGE TRAY (MAX 2 ITEMS · CLICK ITEM TO TAKE)</div>
+                <div id="dw-tray" class="dw-tray"></div>
+
+                <div class="dw-section-label">LOAD FROM POCKETS (CLICK TO PLACE IN TRAY)</div>
+                <div id="dw-pockets" class="dw-pockets"></div>
+
+                <div class="dw-section-label">SEND CARRIAGE (2F ↕ 1F ↕ B1 · PLUS OVERHEAD CEILING-ROPE TROLLEY TO SOLARIUM)</div>
+                <div class="dw-floor-btns">
+                  <button type="button" class="dbg-btn" data-dw-send="living-room">↑ 2F · Living Rm</button>
+                  <button type="button" class="dbg-btn" data-dw-send="kitchen">● 1F · Kitchen</button>
+                  <button type="button" class="dbg-btn" data-dw-send="solarium">→ 1F · Solarium</button>
+                  <button type="button" class="dbg-btn" data-dw-send="basement" id="dw-basement-btn">↓ B1 · Basement</button>
+                </div>
+              </div>
+              <p id="dw-msg" class="dw-msg"></p>
+            </div>
+          </section>
+
+          <!-- 8. Living Room Model Train Transformer Modal -->
+          <section id="modal-transformer" class="game-modal modal-transformer hidden" aria-labelledby="modal-transformer-title">
+            <header class="modal-header">
+              <h2 id="modal-transformer-title">HO-Scale Model Train Transformer</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body xfm-body">
+              <div class="xfm-meter-row">
+                <div class="xfm-volt-readout">
+                  <span id="xfm-volt-val">0.0</span><small>V DC</small>
+                </div>
+                <div id="xfm-relay-badge" class="xfm-relay-badge">PULLEY RELAY: JAMMED</div>
+              </div>
+              <input id="xfm-slider" class="radio-slider" type="range" min="0" max="12" step="0.5" value="0" aria-label="Transformer voltage dial" />
+              <div class="radio-scale">
+                <span>0V</span><span>3V</span><span>6V</span><span>7.5V</span><span>9V</span><span>12V</span>
+              </div>
+              <div class="xfm-actions">
+                <button id="xfm-apply-btn" class="crt-action-btn is-bright" type="button">APPLY VOLTAGE</button>
+              </div>
+              <p id="xfm-msg" class="dw-msg"></p>
+            </div>
+          </section>
+
+          <!-- 9. Stairwell Landing Selector Modal -->
+          <section id="modal-stairs" class="game-modal modal-stairs hidden" aria-labelledby="modal-stairs-title">
+            <header class="modal-header">
+              <h2 id="modal-stairs-title">House Stairwell Landing</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body stairs-body">
+              <p id="stairs-subtitle" class="notes-intro">Where to next?</p>
+              <div id="stairs-choices" class="stairs-choices"></div>
+            </div>
+          </section>
+
+          <!-- 10. House Floorplan Quick-Travel Modal -->
+          <section id="modal-map" class="game-modal modal-map hidden" aria-labelledby="modal-map-title">
+            <header class="modal-header">
+              <h2 id="modal-map-title">House Map · Quick Travel</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body map-body">
+              <p class="notes-intro">Jump between explored rooms (or walk through doorways naturally):</p>
+              <div id="map-grid" class="map-grid"></div>
+            </div>
+          </section>
+
+          <!-- 11. Grand Finale Cutscene & Personalized Credits Card -->
+          <section id="modal-ending" class="game-modal modal-ending hidden" aria-labelledby="modal-ending-title">
+            <header class="modal-header ending-header">
+              <h2 id="modal-ending-title">● ON AIR · LOST ASTRONAUT RADIO</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body ending-body">
+              <div class="ending-banner">
+                <div class="ending-on-air-pill">● TRANSMISSION LOCKED · 89.7 MHz</div>
+                <div class="ending-eq" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <p class="ending-lead">
+                Against all odds, municipal zoning laws, and basic Newtonian physics, you cracked the crooked bookshelf, wrangled a 7.5V model-train power bus, mailed a taxidermy badger up a dumbwaiter, and got <strong>Lost Astronaut Radio</strong> back on the air.
+              </p>
+              <p class="ending-sub">
+                Warm analog synth loops drift effortlessly across the storm—and out into deep purple orbit.
+              </p>
+              <div class="ending-log-box">
+                <div class="dw-section-label">PERSONALIZED BROADCAST EPILOGUE</div>
+                <ul id="ending-epilogue" class="ending-epilogue"></ul>
+              </div>
+              <div class="ending-actions">
+                <button id="ending-explore-btn" class="dbg-btn is-active" type="button">Keep Exploring Sandbox</button>
+                <a class="dbg-btn is-primary" href="/">Return to kolemcrae.com ★</a>
+                <button id="ending-replay-btn" class="dbg-btn" type="button">Play Again</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 12. Hidden Dev / Teleport Drawer (Ctrl+Shift+D or type 'iddqd') -->
+          <section id="modal-dev" class="game-modal modal-dev hidden" aria-labelledby="modal-dev-title">
+            <header class="modal-header">
+              <h2 id="modal-dev-title">IDDQD · Dev Teleport &amp; State Drawer</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body dev-body">
+              <div class="dw-section-label">WARP TO ROOM (IGNORES LOCKS)</div>
+              <div id="dev-rooms" class="dev-chip-grid"></div>
+
+              <div class="dw-section-label">TOGGLE HOUSE FLAGS</div>
+              <div id="dev-flags" class="dev-chip-grid"></div>
+
+              <div class="dw-section-label">SPAWN ITEM INTO POCKETS (MAX 4 · CLICK CLEAR TO EMPTY)</div>
+              <div id="dev-items" class="dev-chip-grid"></div>
+              <p class="notes-footer">Secret drawer toggled with <strong>Ctrl+Shift+D</strong> or typing <code>iddqd</code>.</p>
+            </div>
+          </section>
         </div>
       </div>
 
@@ -593,8 +857,12 @@
         <div class="debug-group">
           <span class="debug-pill">DEBUG</span>
           <button id="dbg-mode-btn" class="dbg-btn is-accent" type="button" title="Switch between dragging vertices and play-testing hotspots">Mode: Edit Polygons</button>
-          <button id="dbg-room1-btn" class="dbg-btn is-active" type="button">Room 1</button>
-          <button id="dbg-room2-btn" class="dbg-btn" type="button">Room 2</button>
+          <button id="dbg-room1-btn" class="dbg-btn is-active" type="button" data-dbg-room="room1">Room 1</button>
+          <button id="dbg-room2-btn" class="dbg-btn" type="button" data-dbg-room="room2">Room 2</button>
+          <button id="dbg-living-btn" class="dbg-btn" type="button" data-dbg-room="living-room">Living Rm</button>
+          <button id="dbg-kitchen-btn" class="dbg-btn" type="button" data-dbg-room="kitchen">Kitchen</button>
+          <button id="dbg-solarium-btn" class="dbg-btn" type="button" data-dbg-room="solarium">Solarium</button>
+          <button id="dbg-basement-btn" class="dbg-btn" type="button" data-dbg-room="basement">Basement</button>
           <span id="dbg-coords" class="dbg-coords">x: 0, y: 0</span>
         </div>
 

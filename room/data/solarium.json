@@ -1,0 +1,163 @@
+{
+  "id": "solarium",
+  "title": "The Mildewed Solarium",
+  "background": "assets/solarium-bg.webp",
+  "viewBox": "0 0 1344 628",
+  "audio": {
+    "rainCutoffHz": 4200,
+    "rainGain": 0.15,
+    "randomDripBlips": true
+  },
+  "hotspots": [
+    {
+      "id": "exit_kitchen",
+      "name": "doorway to kitchen",
+      "points": "350,210 510,210 510,492 350,492",
+      "verbs": {
+        "look": "Peeks right back onto the checkered floor of the Analog Galley Kitchen.",
+        "use": {
+          "default": "Stepping back into the Kitchen...",
+          "action": "enter_kitchen"
+        },
+        "pickup": "Can't pocket a doorway.",
+        "talk": "Smells like toaster-oven warmth back there."
+      }
+    },
+    {
+      "id": "boston_fern",
+      "name": "overgrown Boston fern",
+      "points": "746,232 1088,232 1088,605 746,605",
+      "verbs": {
+        "look": {
+          "default": "It escaped its pot last autumn and is currently holding the wicker chair hostage. Wait\u2014there's something paper stuffed deep inside the fronds.",
+          "ifFlag:fernTrimmed": "Freshly trimmed back into a civilized houseplant! The wicker chair is finally free."
+        },
+        "use": {
+          "default": "I'm not wrestling a sentient houseplant bare-handed. Need pruning shears and a signed waiver.",
+          "ifFlag:fernTrimmed": "Already pruned back cleanly\u2014no need to provoke it again."
+        },
+        "useWith:shears": {
+          "default": "*SNIP! SNIP!* Trimmed back the hostile fern fronds and pulled a waterlogged Soggy Note out of the wicker chair! Too smeared to read until I dry it somewhere warm.",
+          "action": "trim_fern"
+        },
+        "pickup": "It's basically a roommate with squatter's rights now.",
+        "talk": "No reply, though a frond definitely just twitched two inches closer to my shoe."
+      }
+    },
+    {
+      "id": "funnel_leak_trap",
+      "name": "funnel-and-hose leak trap",
+      "points": "194,72 292,72 292,430 194,430",
+      "verbs": {
+        "look": {
+          "default": "Four cascading funnels zip-tied together to route a skylight leak through a garden hose into the sink. Honestly, the most functional engineering in this house.",
+          "ifFlag:solariumLeakFixed": "Sealed the skylight crack right above the top funnel with 1989 model epoxy! Completely dry—the four-funnel Rube Goldberg tower can finally retire."
+        },
+        "use": "Touch one funnel half an inch and this entire sunroom becomes an aquarium.",
+        "useWith:model_glue": {
+          "default": "Slathered 1989 industrial model glue across the cracked skylight seam above the top funnel! The indoor waterfall stops immediately.",
+          "action": "seal_solarium_leak"
+        },
+        "useWith:seedling": {
+          "default": "Set the tiny dumbwaiter seedling right under the hose in the utility sink... WHOA! Instant 1993 cartoon growth spurt! It shot straight out of the basin and plugged the entire shattered window hole with giant leaves!",
+          "action": "plant_solarium_seedling"
+        },
+        "pickup": "Load-bearing improvised plumbing.",
+        "talk": "*Plink. Plonk. Glug.*"
+      }
+    },
+    {
+      "id": "clogged_sink",
+      "name": "clogged utility sink",
+      "points": "112,380 315,380 315,595 112,595",
+      "verbs": {
+        "look": {
+          "default": "Filled with potting soil, rainwater, and a thriving ecosystem that hasn't paid rent.",
+          "ifFlag:seedlingPlanted": "Now home to an absurdly massive vine mutant that sprouted from the dumbwaiter seedling and completely plugged the shattered glass hole. Cheaper than a glazier!"
+        },
+        "use": {
+          "default": "Drains at approximately one tectonic shift per hour.",
+          "ifFlag:seedlingPlanted": "I am NOT giving this mega-sprout any more water. One more drop and it's taking over the zip code."
+        },
+        "useWith:seedling": {
+          "default": "Dropped the tiny dumbwaiter seedling into the murky rainwater sink... WHOA! Instant 1993 cartoon growth spurt! It shot straight out of the basin and plugged the entire shattered window hole with giant leaves!",
+          "action": "plant_solarium_seedling"
+        },
+        "pickup": "Hard pass.",
+        "talk": {
+          "default": "Something bubbled back. Moving on.",
+          "ifFlag:seedlingPlanted": "The giant flower bobbed politely in the breeze. Honestly, best roommate in the house."
+        }
+      }
+    },
+    {
+      "id": "shattered_window",
+      "name": "shattered glass pane",
+      "points": "76,264 170,264 170,382 76,382",
+      "verbs": {
+        "look": {
+          "default": "A jagged, drafty hole punched right through the solarium glass. Wind and rain whistle straight through—needs either a glazier or an irresponsibly fast-growing plant.",
+          "ifFlag:seedlingPlanted": "Completely plugged solid by a giant mutated sprout climbing out of the utility sink! Draft: eliminated. Building-code compliance: zero."
+        },
+        "use": {
+          "default": "Not sticking my hand through jagged glass in a thunderstorm.",
+          "ifFlag:seedlingPlanted": "Gave the giant blossom plugging the glass hole a respectful pat. Surprisingly airtight!"
+        },
+        "useWith:seedling": "Too tiny to plug that hole on its own—maybe drop it in the murky rainwater sink right below and see if it perks up?",
+        "useWith:model_glue": "Even 1989 ship-modeling epoxy can't bridge a foot-wide gap in thin air. Needs something bigger—or way leafier.",
+        "pickup": "Broken glass in my pockets sounds like a bad inventory choice.",
+        "talk": {
+          "default": "Just howling storm wind whistling through the hole.",
+          "ifFlag:seedlingPlanted": "Good plant. Keep that creepy gnome outside."
+        }
+      }
+    },
+    {
+      "id": "garden_gnome",
+      "name": "ominous garden gnome",
+      "points": "8,354 88,354 88,486 8,486",
+      "verbs": {
+        "look": "Staring through the rain-streaked glass with dead ceramic eyes. Wasn't he slightly further left a minute ago?",
+        "use": "There is thick glass between us and I intend to keep it that way.",
+        "pickup": "He's outside in the thunderstorm, and honestly I don't want him indoors.",
+        "talk": "He refuses to blink. Mostly because he's plaster. Probably."
+      }
+    },
+    {
+      "id": "potting_bench",
+      "name": "rusty potting bench",
+      "points": "510,308 820,308 820,536 510,536",
+      "verbs": {
+        "look": {
+          "default": "Cluttered with clay pots, rusty pruning shears, a metal watering can, and a sack of 'Too-Much-Gro' bone meal.",
+          "ifFlag:hasShears": "Clay pots, watering can, and that questionable sack of 'Too-Much-Gro' bone meal. Already grabbed the pruning shears."
+        },
+        "pickup": {
+          "default": "Grabbed the Rusty Pruning Shears off the potting bench! Squeaky, oxidized, and just sharp enough to negotiate with an aggressive fern.",
+          "action": "pickup_shears",
+          "ifFlag:hasShears": "Already pocketed the pruning shears. Leaving the ominous bone meal alone."
+        },
+        "use": {
+          "default": "Those rusty pruning shears look super useful\u2014try picking them up.",
+          "ifFlag:hasShears": "Already grabbed the shears off the bench."
+        },
+        "talk": "Smells like wet terracotta and medieval apothecary."
+      }
+    },
+    {
+      "id": "solarium_dumbwaiter",
+      "name": "solarium dumbwaiter hatch",
+      "points": "1076,170 1280,170 1280,538 1076,538",
+      "isDumbwaiter": true,
+      "verbs": {
+        "look": "Wait—how is a dumbwaiter on the FAR wall of the Solarium when the Kitchen shaft was back by the doorway? Look up: somebody strung that sketchy hemp rope right across the glass ceiling rafters to rig a horizontal trolley! This end anchors the main counterweight wheel.",
+        "use": {
+          "default": "Opening the solarium dumbwaiter...",
+          "action": "open_dumbwaiter"
+        },
+        "pickup": "Built straight into the brick.",
+        "talk": "Just wet pulley echoes."
+      }
+    }
+  ]
+}

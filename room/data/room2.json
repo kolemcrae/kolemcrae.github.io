@@ -41,10 +41,19 @@
       "name": "boom broadcast microphone",
       "points": "440,262 560,262 560,375 440,375",
       "verbs": {
-        "look": "A classic studio boom mic wired straight into the starship console.",
-        "talk": "'You're listening to Lost Astronaut Radio\u2014all deep-space lo-fi, no traffic reports.'",
-        "use": "'Testing 1-2. If any purple tentacles are listening, please stop pressing your face against the porthole.'",
-        "pickup": "Keep it on the boom arm\u2014it sounds way punchier there."
+        "look": {
+          "default": "A classic studio boom mic wired straight into the Lost Astronaut Radio flight deck—warmed up and ready to go ON AIR whenever you are!",
+          "ifFlag:broadcastComplete": "Glowing warmly on its boom arm—Lost Astronaut Radio is officially back on the air."
+        },
+        "talk": {
+          "default": "Going live on Lost Astronaut Radio...",
+          "action": "attempt_go_live"
+        },
+        "use": {
+          "default": "Going live on Lost Astronaut Radio...",
+          "action": "attempt_go_live"
+        },
+        "pickup": "Keep it on the boom arm—it sounds way punchier there."
       }
     },
     {

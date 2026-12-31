@@ -1,0 +1,168 @@
+{
+  "id": "basement",
+  "title": "The Utility Catacombs (Basement)",
+  "background": "assets/basement-bg.webp",
+  "viewBox": "0 0 1344 628",
+  "audio": {
+    "rainCutoffHz": 320,
+    "rainGain": 0.04,
+    "basementHum": true
+  },
+  "hotspots": [
+    {
+      "id": "exit_kitchen_up",
+      "name": "stairs up to kitchen",
+      "points": "16,50 315,50 305,606 12,606",
+      "verbs": {
+        "look": "Creaky wooden stairs climbing back up into the warm light of the Analog Galley Kitchen.",
+        "use": {
+          "default": "Heading back up to the Kitchen...",
+          "action": "enter_kitchen"
+        },
+        "pickup": "Pretty sure taking the stairs with me traps me down here permanently.",
+        "talk": "Smells like toaster-oven warmth upstairs."
+      }
+    },
+    {
+      "id": "iron_boiler",
+      "name": "cast-iron boiler",
+      "points": "345,70 552,70 552,556 345,556",
+      "verbs": {
+        "look": "A wheezing Victorian-era cast-iron boiler with a brass pressure gauge hovering right near 'OPTIMISTIC'.",
+        "use": "Better not crank any boiler valves—the whole house runs on fragile equilibrium.",
+        "pickup": "Weighs roughly the same as a small hatchback.",
+        "talk": "*Clank. Hiss.* Very reassuring."
+      }
+    },
+    {
+      "id": "frosty_pipe",
+      "name": "frozen ceramic fuse",
+      "points": "488,200 618,200 618,415 488,415",
+      "verbs": {
+        "look": {
+          "default": "A leaking copper pipe encased in thick basement frost—and there's a chunky white ceramic fuse frozen solid right inside the ice block!",
+          "ifFlag:hasFrozenFuse": "Just chipped icicles clinging to the copper pipe now. Already pried the ceramic fuse loose."
+        },
+        "pickup": {
+          "default": "Frozen solid inside a brick of ice! I'll need something sharp—like a sturdy kitchen knife—to chip it free.",
+          "ifFlag:hasFrozenFuse": "Already chipped the fuse out of the ice."
+        },
+        "use": {
+          "default": "Can't pull it loose bare-handed—way too frozen. Something sharp from upstairs should chip it right out.",
+          "ifFlag:hasFrozenFuse": "Nothing left frozen in there."
+        },
+        "useWith:knife": {
+          "default": "*CHINK! CRACK!* Chipped the Frozen Ceramic Fuse cleanly out of the ice block! Still encased in frost—need something warm (or wildly irradiated) to defrost it.",
+          "action": "chip_frozen_fuse"
+        },
+        "talk": "Ice to meet you. (The umbrella stand is rubbing off on me.)"
+      }
+    },
+    {
+      "id": "banished_microwave",
+      "name": "exiled microwave",
+      "points": "612,262 848,262 848,408 612,408",
+      "verbs": {
+        "look": "Wrapped dramatically in yellow-and-black hazard tape with a sign reading 'EXILED MICROWAVE'. It's running off its own sketchy contraband extension cord snaking down the stairs—so it's the one thing down here that still has power.",
+        "use": "Set the dial to 10 seconds—it hums menacingly in B-flat off that upstairs extension cord. Great for defrosting anything frozen solid.",
+        "useWith:frozen_fuse": {
+          "default": "*MMMMM—POP—DING!* Set the exiled microwave to 'DEFROST (30 SEC)'! The ice block melted cleanly away, leaving a warm, dry Ceramic Fuse!",
+          "action": "defrost_fuse"
+        },
+        "pickup": "Heavy, mildly glowing, and explicitly barred from returning to the main floor.",
+        "talk": {
+          "default": "Clearing my throat to address the exiled appliance...",
+          "action": "talk_exiled_microwave"
+        }
+      }
+    },
+    {
+      "id": "pull_bulb",
+      "name": "hanging pull-chain bulb",
+      "points": "710,32 785,32 785,205 710,205",
+      "verbs": {
+        "look": "A bare tungsten bulb swinging gently from the ceiling rafters on a brass pull-chain.",
+        "use": {
+          "default": "*Click.* Toggled the basement pull-chain bulb.",
+          "action": "toggle_basement_light"
+        },
+        "pickup": "Hot glass and live sockets are a bad combo.",
+        "talk": "Shedding a little light on the utility catacombs."
+      }
+    },
+    {
+      "id": "breaker_panel",
+      "name": "main breaker panel",
+      "points": "886,172 1054,172 1054,328 886,328",
+      "verbs": {
+        "look": {
+          "default": "A rusted grey industrial breaker box labeled 'SUMP PUMP · SUB-BASS AMP · DUMBWAITER'. All 3 red switches are dead because the round ceramic fuse socket right below them is completely empty.",
+          "ifFlag:basementBoosterOnline": "Fresh ceramic fuse locked in and humming! All three breakers are green—running the Sump Pump, the Sub-Bass Amp, and the Basement dumbwaiter stop!"
+        },
+        "use": {
+          "default": "Flipped the three red switches, but nothing catches—the sump pump and sub-bass amp can't run without a ceramic fuse in that empty round socket.",
+          "ifFlag:basementBoosterOnline": "Breakers are already locked online—sump pump and vacuum-tube amp are purring smoothly!"
+        },
+        "useWith:frozen_fuse": "Still encased in a solid brick of ice! Shoving ice into a live breaker panel is how you meet your maker. Defrost it first!",
+        "useWith:ceramic_fuse": {
+          "default": "*KA-CHUNK!* Snapped the warm Ceramic Fuse in and threw the breakers! The Sump Pump kicks on with a triumphant *WHIRR-GLUG!*, the Sub-Bass Amp lights up, the Basement dumbwaiter unlocks, and 104.2 MHz wakes up on the Space Radio!",
+          "action": "install_ceramic_fuse"
+        },
+        "pickup": "Hardwired to the municipal grid. Hard pass.",
+        "talk": "Give me clean analog headroom."
+      }
+    },
+    {
+      "id": "sub_bass_amp",
+      "name": "vacuum-tube sub-bass amp",
+      "points": "896,362 1068,362 1068,540 896,540",
+      "verbs": {
+        "look": {
+          "default": "A gorgeous vintage vacuum-tube broadcast sub-bass amplifier perched on a wooden crate. Currently on dim standby waiting for the breaker panel's ceramic fuse.",
+          "ifFlag:basementBoosterOnline": "Tubes glowing blazing warm amber! Feeding lush sub-bass harmonics straight up to Lost Astronaut Radio's broadcast pod and unlocking 104.2 MHz on the Space Radio!"
+        },
+        "use": {
+          "default": "Twisted the gain knob—just a weak crackle until that breaker panel gets its missing ceramic fuse.",
+          "ifFlag:basementBoosterOnline": "*BWWOOOOM!* Felt that warm analog sub-bass right in my sternum. Lost Astronaut Radio is going to sound glorious."
+        },
+        "pickup": "Solid iron output transformers—easily sixty pounds.",
+        "talk": "Warm tube saturation speaks for itself."
+      }
+    },
+    {
+      "id": "basement_dumbwaiter",
+      "name": "basement dumbwaiter terminus",
+      "points": "1112,130 1304,130 1304,485 1112,485",
+      "isDumbwaiter": true,
+      "verbs": {
+        "look": {
+          "default": "The rock-bottom B1 terminus of the house dumbwaiter shaft. The lower brake is locked out until the breaker panel gets its ceramic fuse.",
+          "ifFlag:basementBoosterOnline": "Powered and unlocked! Now connects all four stops—2F Living Room, 1F Kitchen, 1F Solarium Pulley Elbow, and B1 Basement."
+        },
+        "use": {
+          "default": "Checking the basement dumbwaiter...",
+          "action": "open_basement_dumbwaiter"
+        },
+        "pickup": "Built straight into the brick foundation.",
+        "talk": "Four floors of questionable vertical logistics."
+      }
+    },
+    {
+      "id": "sump_pump",
+      "name": "basement sump pump pit",
+      "points": "1008,528 1280,528 1280,626 1008,626",
+      "verbs": {
+        "look": {
+          "default": "A damp concrete sump pit slowly filling with rainwater—the pump is completely dead because its circuit blew a fuse in the breaker panel above the tube amp!",
+          "ifFlag:basementBoosterOnline": "Purring along steadily! The sump pump is powered back up and keeping the basement floor bone dry."
+        },
+        "use": {
+          "default": "Tapped the float switch—nothing. The basement breaker panel needs its missing Ceramic Fuse before this pump will run.",
+          "ifFlag:basementBoosterOnline": "*WHIRR-GLUG!* Working like a champ now that the breaker panel has its fuse."
+        },
+        "pickup": "Never pull a sump pump out of a thunderstorm.",
+        "talk": "Hang in there, little pump."
+      }
+    }
+  ]
+}

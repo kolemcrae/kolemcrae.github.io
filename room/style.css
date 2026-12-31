@@ -218,6 +218,11 @@ body.is-debug .game-cabinet {
   pointer-events: none;
 }
 
+.room-bg.is-pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
 /* --------------------------------------------------------------------------
    Stage Visual FX Overlays (Lights Out, Gravity Fixed, Bookshelf, Room 2 Toys)
    -------------------------------------------------------------------------- */
@@ -380,6 +385,124 @@ body.is-debug .game-cabinet {
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 3px;
+}
+
+/* Room 2 Broadcast Ready Banner */
+.fx-broadcast-ready {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: rgba(17, 17, 27, 0.92);
+  border: 1px solid var(--accent-yellow);
+  color: var(--accent-yellow);
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 0.9cqw, 0.78rem);
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 4px;
+  box-shadow: 0 0 18px rgba(249, 226, 175, 0.35);
+  white-space: nowrap;
+}
+
+/* Expansion Rooms Pixel Atmosphere Canvas & Solarium Lightning Flash */
+.fx-atmos-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+  z-index: 3;
+}
+
+.fx-lightning {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(circle at 42% 24%, rgba(225, 250, 255, 0.88) 0%, rgba(125, 211, 252, 0.45) 55%, rgba(255, 255, 255, 0.25) 100%);
+  animation: solarium-flash 0.22s steps(2, end) 1;
+}
+
+@keyframes solarium-flash {
+  0% { opacity: 0.92; }
+  50% { opacity: 0.22; }
+  100% { opacity: 0; }
+}
+
+.fx-creeping-gnome {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.fx-mega-plant {
+  transform-box: fill-box;
+  transform-origin: 82% 94%;
+}
+
+.fx-mega-plant.is-sprouting {
+  animation: mega-sprout-pop 0.72s cubic-bezier(0.22, 1.38, 0.36, 1) 1;
+}
+
+@keyframes mega-sprout-pop {
+  0% {
+    transform: scale(0.08);
+    opacity: 0.4;
+  }
+  65% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.fx-fallen-pot {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.fx-fallen-pot.is-dropping {
+  animation: pot-clang-drop 0.56s cubic-bezier(0.32, 0.01, 0.68, 1) 1;
+}
+
+@keyframes pot-clang-drop {
+  0% {
+    transform: translate(-84px, -74px) rotate(-14deg);
+  }
+  62% {
+    transform: translate(0, 4px) rotate(3deg);
+  }
+  78% {
+    transform: translate(0, -10px) rotate(-2deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+.fx-basement-dark {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 54% 52%, rgba(95, 255, 160, 0.2) 0%, rgba(10, 14, 24, 0.25) 14%, transparent 24%),
+    radial-gradient(circle at 72% 64%, rgba(251, 146, 60, 0.24) 0%, rgba(10, 14, 24, 0.2) 12%, transparent 22%),
+    radial-gradient(circle at 12% 35%, rgba(255, 224, 150, 0.14) 0%, rgba(7, 10, 19, 0.78) 28%);
+}
+
+.sub-bass-glow {
+  animation: filament-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes filament-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.78; }
 }
 
 /* Smooth Room Transition Curtain */
@@ -1060,6 +1183,138 @@ body.is-debug .game-cabinet {
   color: var(--text-sub);
 }
 
+.notes-act2-wrap {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #3d4259;
+}
+
+.notes-subhead {
+  margin: 0 0 9px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent-yellow);
+  letter-spacing: 0.03em;
+}
+
+.notes-go-live-row {
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* Grand Finale ON AIR Cutscene & Credits Card */
+.modal-ending {
+  width: min(94%, 600px);
+  border-color: var(--accent-yellow);
+}
+
+.ending-header {
+  background: linear-gradient(90deg, #3a1622 0%, #242038 100%);
+}
+
+.ending-header h2 {
+  color: #ffb4c6;
+}
+
+.ending-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ending-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #0d1018;
+  border: 1px solid rgba(243, 139, 168, 0.5);
+  border-radius: 5px;
+  padding: 10px 14px;
+}
+
+.ending-on-air-pill {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--accent-red);
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 10px rgba(243, 139, 168, 0.5);
+}
+
+.ending-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 22px;
+}
+
+.ending-eq span {
+  width: 4px;
+  background: linear-gradient(180deg, var(--accent-yellow), var(--accent-sapphire));
+  border-radius: 2px;
+  animation: eq-bounce 0.85s ease-in-out infinite;
+}
+
+.ending-eq span:nth-child(1) { height: 45%; animation-delay: 0.0s; }
+.ending-eq span:nth-child(2) { height: 90%; animation-delay: 0.12s; }
+.ending-eq span:nth-child(3) { height: 60%; animation-delay: 0.24s; }
+.ending-eq span:nth-child(4) { height: 100%; animation-delay: 0.36s; }
+.ending-eq span:nth-child(5) { height: 70%; animation-delay: 0.48s; }
+.ending-eq span:nth-child(6) { height: 85%; animation-delay: 0.6s; }
+.ending-eq span:nth-child(7) { height: 50%; animation-delay: 0.72s; }
+.ending-eq span:nth-child(8) { height: 75%; animation-delay: 0.2s; }
+
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.ending-lead {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.48;
+  color: #fff3cf;
+}
+
+.ending-sub {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--accent-sapphire);
+  font-style: italic;
+}
+
+.ending-log-box {
+  background: #10121c;
+  border: 1px solid #303548;
+  border-radius: 5px;
+  padding: 10px 12px;
+}
+
+.ending-epilogue {
+  margin: 7px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.ending-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ending-actions a {
+  text-decoration: none;
+}
+
 /* Rotary Phone Hotline Modal */
 .modal-phone {
   width: min(92%, 530px);
@@ -1598,8 +1853,8 @@ body.is-debug .game-cabinet {
 
 .radio-presets {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
 }
 
 .radio-preset-btn {
@@ -1746,6 +2001,214 @@ body.is-debug .game-cabinet {
   border-radius: 4px;
   padding: 7px 10px;
   text-align: center;
+}
+
+/* Shared Vertical Dumbwaiter Modal */
+.modal-dumbwaiter {
+  width: min(94%, 520px);
+}
+
+.dw-body,
+.xfm-body,
+.stairs-body,
+.map-body {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.dw-status-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #10121c;
+  border: 1px solid #303548;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-sub);
+}
+
+.dw-status-row strong {
+  color: var(--accent-yellow);
+}
+
+.dw-summon-wrap {
+  background: #141724;
+  border: 1px dashed #454b66;
+  border-radius: 5px;
+  padding: 14px;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.dw-summon-wrap p {
+  margin: 0 0 10px;
+  color: var(--text-sub);
+}
+
+.dw-section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-sapphire);
+  margin-top: 2px;
+}
+
+.dw-tray,
+.dw-pockets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px;
+  background: #10121c;
+  border: 1px solid #303548;
+  border-radius: 4px;
+  align-items: center;
+}
+
+.dw-chip {
+  appearance: none;
+  background: #24293b;
+  color: #f6f0de;
+  border: 1px solid #525a78;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dw-chip:hover {
+  border-color: var(--accent-yellow);
+  background: #303750;
+}
+
+.dw-empty-note {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-sub);
+  opacity: 0.7;
+}
+
+.dw-floor-btns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.dw-msg {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 0.84rem;
+  color: var(--accent-yellow);
+}
+
+/* Living Room Transformer Modal */
+.modal-transformer {
+  width: min(92%, 460px);
+}
+
+.xfm-meter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #0d1018;
+  border: 2px solid #32374a;
+  border-radius: 5px;
+  padding: 10px 14px;
+}
+
+.xfm-volt-readout {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--accent-yellow);
+}
+
+.xfm-volt-readout small {
+  font-size: 0.78rem;
+  color: var(--text-sub);
+  margin-left: 5px;
+}
+
+.xfm-relay-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--accent-red);
+  color: var(--accent-red);
+  background: rgba(243, 139, 168, 0.1);
+}
+
+.xfm-relay-badge.is-ready {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  background: rgba(166, 227, 161, 0.12);
+}
+
+.xfm-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Stairwell & House Map Modals */
+.modal-stairs,
+.modal-map {
+  width: min(92%, 480px);
+}
+
+.stairs-choices,
+.map-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stair-btn,
+.map-room-btn {
+  appearance: none;
+  background: #232738;
+  color: #f6f0de;
+  border: 1px solid #454c68;
+  border-radius: 5px;
+  padding: 10px 12px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stair-btn:hover,
+.map-room-btn:hover:not(:disabled) {
+  border-color: var(--accent-blue);
+  background: #2d334a;
+}
+
+.map-room-btn.is-current {
+  border-color: var(--accent-yellow);
+  background: rgba(249, 226, 175, 0.12);
+}
+
+.map-room-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.map-room-meta {
+  font-size: 0.7rem;
+  color: var(--accent-sapphire);
 }
 
 /* --------------------------------------------------------------------------
@@ -2090,6 +2553,52 @@ body.is-debug .game-cabinet {
   color: var(--text-sub);
   font-size: 0.7rem;
   opacity: 0.85;
+}
+
+/* Secret Dev / Teleport Drawer */
+.modal-dev {
+  width: min(640px, 95%);
+}
+
+.dev-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.dev-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dev-chip {
+  background: rgba(24, 24, 37, 0.9);
+  border: 1px solid rgba(137, 180, 250, 0.3);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.dev-chip:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.dev-chip.is-on {
+  background: rgba(166, 227, 161, 0.18);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+.dev-chip.is-danger {
+  border-color: rgba(243, 139, 168, 0.45);
+  color: var(--accent-red);
 }
 
 /* --------------------------------------------------------------------------

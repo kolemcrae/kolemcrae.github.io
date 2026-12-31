@@ -1,5 +1,5 @@
 /* ==========================================================================
-   kolemcrae.com — Lightweight Procedural Web Audio Synth & SFX (Muted-Safe)
+   kolemcrae.com — Procedural Web Audio Synth, SFX & iMUSE Rain Bus
    Zero external audio assets; unlocks lazily on first user gesture
    ========================================================================== */
 
@@ -17,8 +17,28 @@
     C5: 523.25,
   };
 
+  // Room-specific iMUSE Rain Bus profiles (continuous pink noise -> lowpass filter)
+  const ROOM_AUDIO_PROFILES = {
+    room1: { rainCutoffHz: 1050, rainGain: 0.055, dripBpm: 0, randomDrips: false, crtHum: false },
+    room2: { rainCutoffHz: 260, rainGain: 0.022, dripBpm: 0, randomDrips: false, crtHum: false },
+    kitchen: { rainCutoffHz: 1400, rainGain: 0.075, dripBpm: 120, randomDrips: false, crtHum: false },
+    'living-room': { rainCutoffHz: 550, rainGain: 0.05, dripBpm: 0, randomDrips: false, crtHum: true },
+    solarium: { rainCutoffHz: 4200, rainGain: 0.11, dripBpm: 0, randomDrips: true, crtHum: false },
+    basement: { rainCutoffHz: 320, rainGain: 0.038, dripBpm: 0, randomDrips: false, crtHum: true },
+  };
+
   let ctx = null;
   let enabled = false;
+  let currentRoomId = 'room1';
+
+  // Persistent iMUSE Rain Bus nodes
+  let rainSource = null;
+  let rainFilter = null;
+  let rainGainNode = null;
+  let humOsc = null;
+  let humGain = null;
+  let dripTimer = null;
+  let randomDripTimer = null;
 
   // Room 2 Reel-to-Reel Lo-Fi Synth Loop
   let podMusicTimer = null;
@@ -35,18 +55,150 @@
     if (ctx.state === 'suspended') {
       ctx.resume().catch(() => {});
     }
+    initRainBus();
     return ctx;
+  }
+
+  function createPinkNoiseBuffer(audio) {
+    const length = audio.sampleRate * 3;
+    const buffer = audio.createBuffer(1, length, audio.sampleRate);
+    const out = buffer.getChannelData(0);
+    // Paul Kellet pink-noise approximation
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    for (let i = 0; i < length; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.99886 * b0 + white * 0.0555179;
+      b1 = 0.99332 * b1 + white * 0.0750759;
+      b2 = 0.96900 * b2 + white * 0.1538520;
+      b3 = 0.86650 * b3 + white * 0.3104856;
+      b4 = 0.55000 * b4 + white * 0.5329522;
+      b5 = -0.7616 * b5 - white * 0.0168980;
+      out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+      b6 = white * 0.115926;
+    }
+    return buffer;
+  }
+
+  function initRainBus() {
+    if (!ctx || rainSource) return;
+    const profile = ROOM_AUDIO_PROFILES[currentRoomId] || ROOM_AUDIO_PROFILES.room1;
+
+    rainSource = ctx.createBufferSource();
+    rainSource.buffer = createPinkNoiseBuffer(ctx);
+    rainSource.loop = true;
+
+    rainFilter = ctx.createBiquadFilter();
+    rainFilter.type = 'lowpass';
+    rainFilter.frequency.setValueAtTime(profile.rainCutoffHz, ctx.currentTime);
+    rainFilter.Q.value = 0.7;
+
+    rainGainNode = ctx.createGain();
+    rainGainNode.gain.setValueAtTime(enabled ? profile.rainGain : 0.0001, ctx.currentTime);
+
+    rainSource.connect(rainFilter);
+    rainFilter.connect(rainGainNode);
+    rainGainNode.connect(ctx.destination);
+    rainSource.start();
+
+    // Subtle 60 Hz Living Room CRT hum node (ramped up only in living-room)
+    humOsc = ctx.createOscillator();
+    humOsc.type = 'sine';
+    humOsc.frequency.setValueAtTime(60, ctx.currentTime);
+    humGain = ctx.createGain();
+    humGain.gain.setValueAtTime(profile.crtHum && enabled ? 0.012 : 0.0001, ctx.currentTime);
+    humOsc.connect(humGain);
+    humGain.connect(ctx.destination);
+    humOsc.start();
+
+    syncAmbientTimers();
+  }
+
+  function clearAmbientTimers() {
+    if (dripTimer !== null) {
+      window.clearInterval(dripTimer);
+      dripTimer = null;
+    }
+    if (randomDripTimer !== null) {
+      window.clearTimeout(randomDripTimer);
+      randomDripTimer = null;
+    }
+  }
+
+  function playWaterDrip(pitch = 920) {
+    if (!enabled || !ctx || ctx.state !== 'running') return;
+    playTone({ freq: pitch, type: 'sine', duration: 0.065, gain: 0.032, slideTo: pitch * 1.48 });
+  }
+
+  function scheduleSolariumDrip() {
+    if (!enabled || currentRoomId !== 'solarium') return;
+    const delay = 850 + Math.random() * 2100;
+    randomDripTimer = window.setTimeout(() => {
+      if (enabled && currentRoomId === 'solarium') {
+        const pitch = 780 + Math.random() * 680;
+        playWaterDrip(pitch);
+        scheduleSolariumDrip();
+      }
+    }, delay);
+  }
+
+  function syncAmbientTimers() {
+    clearAmbientTimers();
+    if (!enabled) return;
+    const profile = ROOM_AUDIO_PROFILES[currentRoomId] || ROOM_AUDIO_PROFILES.room1;
+
+    if (profile.dripBpm > 0) {
+      const intervalMs = Math.round(60000 / profile.dripBpm); // exact 500ms for 120 BPM
+      dripTimer = window.setInterval(() => {
+        if (enabled && currentRoomId === 'kitchen') {
+          playWaterDrip(1060);
+        }
+      }, intervalMs);
+    } else if (profile.randomDrips) {
+      scheduleSolariumDrip();
+    }
+  }
+
+  function setRoomAmbience(roomId) {
+    currentRoomId = roomId;
+    const profile = ROOM_AUDIO_PROFILES[roomId] || ROOM_AUDIO_PROFILES.room1;
+
+    if (ctx && rainFilter && rainGainNode) {
+      const now = ctx.currentTime;
+      rainFilter.frequency.cancelScheduledValues(now);
+      rainFilter.frequency.setValueAtTime(Math.max(40, rainFilter.frequency.value), now);
+      rainFilter.frequency.exponentialRampToValueAtTime(profile.rainCutoffHz, now + 0.35);
+
+      rainGainNode.gain.cancelScheduledValues(now);
+      rainGainNode.gain.setValueAtTime(Math.max(0.0001, rainGainNode.gain.value), now);
+      rainGainNode.gain.linearRampToValueAtTime(enabled ? profile.rainGain : 0.0001, now + 0.35);
+    }
+
+    if (ctx && humGain) {
+      const now = ctx.currentTime;
+      humGain.gain.cancelScheduledValues(now);
+      humGain.gain.linearRampToValueAtTime(enabled && profile.crtHum ? 0.012 : 0.0001, now + 0.35);
+    }
+
+    syncAmbientTimers();
   }
 
   function setEnabled(nextEnabled) {
     enabled = Boolean(nextEnabled);
     if (enabled) {
       ensureContext();
+      setRoomAmbience(currentRoomId);
       if (podMusicActive && !podMusicTimer) {
         startPodMusicTimer();
       }
     } else {
       stopPodMusicTimer();
+      clearAmbientTimers();
+      if (ctx && rainGainNode) {
+        rainGainNode.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.06);
+      }
+      if (ctx && humGain) {
+        humGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.06);
+      }
     }
   }
 
@@ -209,8 +361,6 @@
     playTone({ freq: 155, type: 'sawtooth', duration: 0.16, gain: 0.08, slideTo: 115 });
   }
 
-  /* --- Phase 3: Room 2 Toys, Red Button & Space Radio --- */
-
   function playDoorTransition() {
     playTone({ freq: 180, type: 'triangle', duration: 0.24, gain: 0.11, slideTo: 110 });
     playNoiseBurst({ duration: 0.16, gain: 0.04, centerFreq: 520, q: 0.9, delay: 0.04 });
@@ -263,6 +413,72 @@
     playNoiseBurst({ duration: 0.18, gain: 0.03, centerFreq: 1100, q: 1.2 });
   }
 
+  /* --- Expansion Room SFX (Dumbwaiter Pulley, Snip, Toaster Ding, Thunder, Transformer) --- */
+
+  function playPulleyCreak() {
+    playTone({ freq: 240, type: 'sawtooth', duration: 0.26, gain: 0.07, slideTo: 390, delay: 0 });
+    playTone({ freq: 320, type: 'sawtooth', duration: 0.24, gain: 0.06, slideTo: 185, delay: 0.24 });
+    playNoiseBurst({ duration: 0.35, gain: 0.04, centerFreq: 720, q: 2.4, delay: 0.05 });
+  }
+
+  function playSnip() {
+    playNoiseBurst({ duration: 0.07, gain: 0.09, centerFreq: 2800, q: 1.8, delay: 0 });
+    playNoiseBurst({ duration: 0.08, gain: 0.09, centerFreq: 3100, q: 1.8, delay: 0.13 });
+  }
+
+  function playToasterDing() {
+    playTone({ freq: 1318.5, type: 'sine', duration: 0.48, gain: 0.13 });
+    playTone({ freq: 2637.0, type: 'triangle', duration: 0.28, gain: 0.05 });
+  }
+
+  function playThunder() {
+    playNoiseBurst({ duration: 0.75, gain: 0.08, centerFreq: 140, q: 0.7, delay: 0.08 });
+    playTone({ freq: 72, type: 'triangle', duration: 0.6, gain: 0.08, slideTo: 34, delay: 0.1 });
+  }
+
+  function playTransformerHum(volts = 7.5) {
+    const f = 90 + volts * 18;
+    playTone({ freq: f, type: 'sawtooth', duration: 0.26, gain: 0.08, slideTo: f * 1.08 });
+  }
+
+  function playVictoryFanfare() {
+    // Warm triumphant 1993 LucasArts broadcast-online arpeggio + lush chord
+    const arp = [
+      { freq: 261.63, delay: 0.0, dur: 0.24 },
+      { freq: 329.63, delay: 0.12, dur: 0.24 },
+      { freq: 392.0, delay: 0.24, dur: 0.24 },
+      { freq: 523.25, delay: 0.36, dur: 0.42 },
+      { freq: 659.25, delay: 0.52, dur: 0.72 },
+      { freq: 523.25, delay: 0.52, dur: 0.72 },
+      { freq: 392.0, delay: 0.52, dur: 0.72 },
+    ];
+    for (const n of arp) {
+      playTone({ freq: n.freq, type: 'triangle', duration: n.dur, gain: 0.11, delay: n.delay });
+    }
+  }
+
+  function playMicrowaveDefrost() {
+    // Menacing B-flat microwave hum + crisp bell ding
+    playTone({ freq: 116.54, type: 'sawtooth', duration: 0.52, gain: 0.09, delay: 0 });
+    playTone({ freq: 233.08, type: 'triangle', duration: 0.5, gain: 0.05, delay: 0 });
+    playTone({ freq: 1396.9, type: 'sine', duration: 0.55, gain: 0.13, delay: 0.54 });
+  }
+
+  function playSubBassBoom() {
+    // Warm vacuum-tube analog sub-bass power-up thump
+    playTone({ freq: 65.41, type: 'sine', duration: 0.72, gain: 0.18, slideTo: 55.0 });
+    playTone({ freq: 130.81, type: 'triangle', duration: 0.55, gain: 0.09, delay: 0.04 });
+    playTone({ freq: 196.0, type: 'triangle', duration: 0.45, gain: 0.07, delay: 0.12 });
+  }
+
+  function playPlantGrow() {
+    // 1993 cartoon beanstalk upward slide + cheerful botanical pop
+    playTone({ freq: 185, type: 'triangle', duration: 0.42, gain: 0.12, slideTo: 680, delay: 0 });
+    playTone({ freq: 392.0, type: 'sine', duration: 0.14, gain: 0.09, delay: 0.32 });
+    playTone({ freq: 523.25, type: 'sine', duration: 0.16, gain: 0.1, delay: 0.42 });
+    playTone({ freq: 783.99, type: 'triangle', duration: 0.28, gain: 0.11, delay: 0.52 });
+  }
+
   function startPodMusicTimer() {
     stopPodMusicTimer();
     const pattern = [196.0, 246.94, 293.66, 392.0, 293.66, 246.94, 220.0, 293.66];
@@ -308,6 +524,7 @@
   window.RoomAudio = {
     setEnabled,
     isEnabled,
+    setRoomAmbience,
     playSynthNote,
     playRecordMelody,
     playClick,
@@ -329,6 +546,15 @@
     playSqueak,
     playSip,
     playSpin,
+    playPulleyCreak,
+    playSnip,
+    playToasterDing,
+    playThunder,
+    playTransformerHum,
+    playVictoryFanfare,
+    playMicrowaveDefrost,
+    playSubBassBoom,
+    playPlantGrow,
     togglePodMusic,
     stopPodMusic,
     isPodMusicPlaying,
