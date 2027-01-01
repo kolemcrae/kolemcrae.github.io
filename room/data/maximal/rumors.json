@@ -11,36 +11,39 @@
   "nodes": [
     {
       "id": "node_study_override",
-      "title": "89.7 MHz OVERRIDE",
+      "title": "89.7 MHz ORBITAL OVERRIDE",
       "room": "study_console",
       "x": 22,
       "y": 28,
       "tilt": -3,
       "unlockFlag": "rumorWallUnlocked",
       "solvedFlag": "broadcastLive",
-      "summary": "Needs 3 pieces: Freq (89.7 MHz), the Study Synth 3-note chord, and the Attic 4-Toggle Pattern."
+      "short": "Tune 89.7, arm synth & toggles",
+      "summary": "The aliens rejected the Voyager Golden Record and want REAL pirate radio! Lock 89.7 MHz, arm the synth chord, and match the Attic toggle pattern on the Broadcast Booth console."
     },
     {
       "id": "node_mirror_361",
-      "title": "STEAMY MIRROR: 3-6-1",
+      "title": "STEAMY 2F BATHROOM",
       "room": "steamy_bathroom",
       "x": 44,
       "y": 25,
       "tilt": 2,
-      "unlockFlag": "visitedBathroom",
+      "unlockFlag": "act1LocksCleared",
       "solvedFlag": "tubValveOpened",
-      "summary": "Tub valve is crusted shut. Mirror steam says 3-6-1. Needs heavy wrench from Garage."
+      "short": "Off 2F Living Room · Seized valve",
+      "summary": "Just unlatched off the 2F Living Room! Steam pressure is hiding a floor hatch—the brass valve is seized solid and needs heavy cast-iron leverage from the Garage."
     },
     {
       "id": "node_garage_wagon",
-      "title": "DEAD WAGON (299,999 KM)",
+      "title": "2F GARAGE BOOSTER RIG",
       "room": "garage",
       "x": 24,
       "y": 58,
       "tilt": 2,
-      "unlockFlag": "visitedGarage",
+      "unlockFlag": "act1LocksCleared",
       "solvedFlag": "wagonBatteryCharged",
-      "summary": "12V charger fuse is blown. Red toolbox has a 3-pin brass padlock."
+      "short": "Off 2F Living Room · Dead 12V charger",
+      "summary": "Just unlatched off the 2F Living Room! Scavenge heavy booster amps from the 1989 wagon—the 12V charger fuse is blown and the red toolbox has a 3-pin brass padlock."
     },
     {
       "id": "node_giant_shed",
@@ -49,9 +52,10 @@
       "x": 45,
       "y": 64,
       "tilt": -4,
-      "unlockFlag": "visitedShed",
+      "unlockFlag": "visitedGarage",
       "solvedFlag": "garageToolboxUnlocked",
-      "summary": "Mouse-scale chaos. Giant silver paperclip + twine spool are absolute goldmines."
+      "short": "Side door off Garage · 7.6cm scale",
+      "summary": "Through the Garage side door! Mouse-scale chaos—the colossal silver paperclip & twine spool are goldmines for rigging fuses, locks, and grappling lines."
     },
     {
       "id": "node_poolroom",
@@ -62,7 +66,8 @@
       "tilt": -2,
       "unlockFlag": "tubValveOpened",
       "solvedFlag": "capsuleRetrieved",
-      "summary": "Brass capsule floating out of reach. Needs a makeshift grappling rig (suction + long cord)."
+      "short": "Below Bathroom hatch · Floating brass",
+      "summary": "Through the Bathroom floor hatch! A pneumatic booster schematic capsule is floating out of reach—rig suction + long cord to reel it in."
     },
     {
       "id": "node_dm_room",
@@ -73,18 +78,20 @@
       "tilt": 3,
       "unlockFlag": "capsuleRetrieved",
       "solvedFlag": "dollhouseSolved",
-      "summary": "Slide projector needs red-tinted slide. Emergency scotch hidden behind DM screen."
+      "short": "Poolroom service stair · Red ink",
+      "summary": "Up the Poolroom service stair! Tint a blank slide red for the projector, inspect the hidden schematic, and work the voodoo dollhouse roof to pop the Attic hatch."
     },
     {
       "id": "node_storm_attic",
-      "title": "PROJECT: COZY STORM",
+      "title": "ROOFTOP STORM ENGINE",
       "room": "storm_engine_attic",
       "x": 62,
       "y": 78,
       "tilt": -1,
       "unlockFlag": "dollhouseSolved",
       "solvedFlag": "stormRestarted",
-      "summary": "Weather is fake! Clean the oxidized 1978 tape heads, transport the Study synth chord upstairs, and check the Attic wall blueprint for the 4-toggle pattern."
+      "short": "DM Attic hatch · Restore carrier",
+      "summary": "The house's DIY storm rig is eating your roof carrier power! Clean the oxidized 1978 tape heads, play your recorded synth chord into the mic, and grab the 4-toggle blueprint."
     }
   ],
   "links": [

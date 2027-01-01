@@ -3229,9 +3229,18 @@ body.is-debug .game-cabinet {
   background: #fe640b;
   color: #ffffff;
   font-weight: 900;
-  font-size: 0.7rem;
-  padding: 1px 6px;
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  padding: 2px 5px;
   border: 1.5px solid #181825;
+}
+
+.rumor-snippet {
+  font-size: 0.58rem;
+  line-height: 1.25;
+  color: #4c4f69;
+  text-align: center;
+  font-weight: 600;
 }
 
 .rumor-stamp {

@@ -210,23 +210,6 @@
       }
     },
     {
-      "id": "bunk_curtain",
-      "name": "heavy bunk curtain",
-      "points": "894,142 970,142 972,402 904,402",
-      "verbs": {
-        "look": {
-          "default": "A thick heavy curtain hanging beside the armchair—wait, there's a hidden timber storm-watch berth tucked right behind it!",
-          "ifFlag:fairyLightsPlaced": "Warm amber fairy-light glow peeks right around the edges of the heavy curtain—your cozy Porthole Bunk is waiting behind it!"
-        },
-        "use": {
-          "default": "Parting the heavy curtain into the Porthole Bunk...",
-          "action": "enter_porthole_bunk"
-        },
-        "pickup": "Attached to the curtain rod—and it's the only thing keeping the draft out of the Study.",
-        "talk": "Smells faintly of sea salt and cedar rafters behind there."
-      }
-    },
-    {
       "id": "neon_rig",
       "name": "NEON 0.1 antigravity rig",
       "points": "732,396 846,396 846,542 732,542",

@@ -75,11 +75,11 @@
   "rooms": {
     "study_console": {
       "id": "study_console",
-      "name": "Study \u2014 Broadcast Override Console",
+      "name": "Broadcast Booth \u2014 89.7 MHz Override Console",
       "act": 1,
       "background": "assets/rooms/study_broadcast_rack.webp",
       "ambientStem": "study_tube_hum",
-      "description": "The heart of 89.7 MHz. Warm vacuum tubes, one octave of slightly dusty synth keys, four unmarked toggles, and a rotary phone that looks like it could survive a direct meteor strike.",
+      "description": "The heart of Lost Astronaut Radio 89.7 MHz. Warm vacuum tubes, one octave of dusty synth keys, four auxiliary carrier toggles, and the big red BROADCAST button to blast real music past the neighbor's baby monitor.",
       "hotspots": [
         {
           "id": "fm_tuner",
@@ -193,11 +193,22 @@
       ],
       "exits": [
         {
-          "id": "back_to_study",
-          "label": "Step Back to Study",
-          "targetRoom": "study",
+          "id": "back_to_booth",
+          "label": "Step Back \u2192 Broadcast Booth",
+          "targetRoom": "room2",
           "rect": {
             "x": 0,
+            "y": 88,
+            "w": 22,
+            "h": 12
+          }
+        },
+        {
+          "id": "back_to_study",
+          "label": "Door \u2192 3F Study",
+          "targetRoom": "study",
+          "rect": {
+            "x": 82,
             "y": 88,
             "w": 18,
             "h": 12
@@ -371,13 +382,25 @@
       },
       "exits": [
         {
-          "id": "back_to_study_curtain",
-          "label": "Part Wool Curtain \u2192 Study",
-          "targetRoom": "study",
+          "id": "back_to_living_hall",
+          "label": "Down Loft Stairs \u2192 2F Living Room",
+          "targetRoom": "living_room",
           "rect": {
             "x": 0,
             "y": 86,
-            "w": 18,
+            "w": 24,
+            "h": 14
+          }
+        },
+        {
+          "id": "bunk_to_booth",
+          "label": "Bulkhead Hatch \u2192 Broadcast Booth",
+          "targetRoom": "room2",
+          "requiresFlag": "bookshelfUnlocked",
+          "rect": {
+            "x": 76,
+            "y": 86,
+            "w": 24,
             "h": 14
           }
         }

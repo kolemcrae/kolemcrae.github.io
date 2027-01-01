@@ -42,18 +42,32 @@
       "points": "440,262 560,262 560,375 440,375",
       "verbs": {
         "look": {
-          "default": "A classic studio boom mic wired straight into the Lost Astronaut Radio flight deck—warmed up and ready to go ON AIR whenever you are!",
-          "ifFlag:broadcastComplete": "Glowing warmly on its boom arm—Lost Astronaut Radio is officially back on the air."
+          "default": "A studio boom mic wired into your 89.7 MHz pirate rig. Test it to see how far your signal reaches—right now it barely clears the neighbor's baby monitor.",
+          "ifFlag:broadcastComplete": "Glowing warmly on its boom arm—Lost Astronaut Radio 89.7 MHz is booming straight past the Kuiper Belt."
         },
         "talk": {
-          "default": "Going live on Lost Astronaut Radio...",
+          "default": "Testing 89.7 MHz output...",
           "action": "attempt_go_live"
         },
         "use": {
-          "default": "Going live on Lost Astronaut Radio...",
+          "default": "Testing 89.7 MHz output...",
           "action": "attempt_go_live"
         },
         "pickup": "Keep it on the boom arm—it sounds way punchier there."
+      }
+    },
+    {
+      "id": "broadcast_override_rack",
+      "name": "89.7 MHz Broadcast Override Console",
+      "points": "382,380 498,380 498,522 382,522",
+      "verbs": {
+        "look": "The main 89.7 MHz Override Console—FM carrier dial, analog synth keys, four auxiliary switches, and the big guarded red BROADCAST button for blasting real music into deep space.",
+        "use": {
+          "default": "Leaning in closer to the 89.7 MHz Broadcast Override Console...",
+          "action": "enter_broadcast_console"
+        },
+        "pickup": "Riveted straight into the starship flight deck.",
+        "talk": "Needs real voltage and the right override settings before any aliens will hear it."
       }
     },
     {

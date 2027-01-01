@@ -520,9 +520,18 @@
     }
     layer.appendChild(svg);
 
-    // 2. Dynamic Polaroid Nodes (Mystery / Active / OFF DUTY)
+    // 2. Dynamic Polaroid Nodes (Mystery / Active LEAD / OFF DUTY)
+    const discovered = new Set(Array.isArray(g.discoveredRooms) ? g.discoveredRooms : []);
+    const inAct2Plus = Boolean(g.act1LocksCleared || (g.currentAct || 1) >= 2 || g.visitedGarage || g.visitedBathroom);
+
     for (const node of cfg.nodes || []) {
-      const unlocked = !node.unlockFlag || Boolean(g[node.unlockFlag]) || node.id === 'node_study_override';
+      const act2Lead = inAct2Plus && (node.id === 'node_garage_wagon' || node.id === 'node_mirror_361');
+      const unlocked =
+        !node.unlockFlag ||
+        Boolean(g[node.unlockFlag]) ||
+        (node.room && discovered.has(node.room)) ||
+        act2Lead ||
+        node.id === 'node_study_override';
       const solved = Boolean(node.solvedFlag && g[node.solvedFlag]);
       const card = document.createElement('button');
       card.type = 'button';
@@ -536,18 +545,20 @@
         card.addEventListener('click', (e) => {
           e.stopPropagation();
           ctx.audio.playPushpinThunk();
-          ctx.showDialogue('An unexplored wing of the house. Keep poking around to pin a Polaroid here!');
+          ctx.showDialogue('An unexplored wing of the house. Follow your active leads to pin a Polaroid here!');
         });
       } else {
+        const snippet = node.short ? `<span class="rumor-snippet">${node.short}</span>` : '';
         card.innerHTML = `
           <span class="rumor-pin ${solved ? 'is-green' : 'is-red'}"></span>
-          ${!solved ? '<span class="rumor-tab">?</span>' : '<span class="rumor-stamp">OFF DUTY</span>'}
+          ${!solved ? '<span class="rumor-tab">LEAD</span>' : '<span class="rumor-stamp">DONE</span>'}
           <span class="rumor-title">${node.title}</span>
+          ${snippet}
         `;
         card.addEventListener('click', (e) => {
           e.stopPropagation();
           ctx.audio.playPushpinThunk();
-          ctx.showDialogue(`${node.title}${solved ? ' [OFF DUTY]' : ''}: ${node.summary}`);
+          ctx.showDialogue(`${node.title}${solved ? ' [DONE]' : ''}: ${node.summary}`);
         });
       }
       layer.appendChild(card);

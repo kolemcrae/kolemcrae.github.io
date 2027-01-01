@@ -2023,17 +2023,17 @@
     1: {
       num: 'ACT I',
       title: 'SIGNAL LOST',
-      sub: 'Get out of the locked Study, wire up the house relays, and find out what is humming behind that crooked bookshelf.',
+      sub: 'An alien signal just pinged your desk—they rejected the Voyager Golden Record and want REAL pirate radio on 89.7 MHz. Escape the locked Study and open the Secret Broadcast Booth behind the crooked bookshelf.',
     },
     2: {
       num: 'ACT II',
-      title: 'OFF THE FLOORPLAN',
-      sub: 'Two off-blueprint wings just unlatched off the 2F Living Room: the Garage and the Steamy Upstairs Bathroom. Watch for glowing ★ NEW ROOM exits and Map pins!',
+      title: 'BOOST THE GAIN',
+      sub: 'Your Broadcast Booth is awake, but your signal still tops out at the neighbor’s baby monitor. Raid the newly unlatched 2F Garage and Steamy Bathroom to boost the power and hunt down the hidden schematics.',
     },
     3: {
       num: 'ACT III',
-      title: 'EYE OF THE STORM',
-      sub: 'Hidden beneath the rafters, the house is finally showing its wiring. Follow the red ink—and keep an eye on the weather.',
+      title: 'ORBITAL OVERDRIVE',
+      sub: 'You’ve got the juice—now find out what’s eating your rooftop carrier power up under the rafters. Climb the Service Stair to the DM War Room and clear the roof for deep-space broadcast.',
     },
   };
 
@@ -2049,6 +2049,7 @@
       savePersistedState();
     }
 
+    state.activeActCard = actNum;
     closeModal(true);
     closeConversation();
     dismissDialogue();
@@ -2065,12 +2066,26 @@
 
   function dismissActTitleCard() {
     if (!dom.actCardOverlay || dom.actCardOverlay.classList.contains('hidden')) return;
+    const closedAct = state.activeActCard;
+    state.activeActCard = null;
     dom.actCardOverlay.classList.add('hidden');
     AudioFX.playClick();
+
+    // Right after dismissing Act I title card, ring the Study rotary phone for the short cold-open hook!
+    if (closedAct === 1 && !state.game.answeredPhone && state.currentRoomId === 'room1') {
+      state.lastRungStage = 0;
+      updateStageVisuals();
+      window.setTimeout(() => {
+        AudioFX.playPhoneRing();
+        showToast('☎ RING! RING! Answer the Study rotary phone!', 4200);
+      }, 220);
+    }
   }
 
   function getHouseRoomsCatalog(g = state.game) {
     const act2Open = Boolean(g.act1LocksCleared || g.visitedGarage || g.visitedBathroom);
+    const boothOpen = Boolean(g.bookshelfUnlocked || g.visitedRoom2);
+    const bunkOpen = Boolean(g.hallwayUnlocked || g.bunkDiscovered || boothOpen);
     const disc = Array.isArray(g.discoveredRooms) ? g.discoveredRooms : ['room1'];
     const starters = new Set(['room1', 'study_console', 'porthole_bunk']);
 
@@ -2083,26 +2098,20 @@
         unlocked: true,
       },
       {
-        id: 'study_console',
-        label: 'Study Broadcast Override Rack',
-        floor: 'Act I · 89.7 Console',
-        howToReach: 'Top bar "Console" or exit pill in 3F Study',
-        unlocked: true,
-      },
-      {
-        id: 'porthole_bunk',
-        label: 'The Porthole Bunk',
-        floor: 'Act I · Storm Berth',
-        howToReach: 'Curtained alcove on right wall of 3F Study (or "Bunk")',
-        unlocked: true,
-      },
-      {
         id: 'living-room',
         label: "The Living Room (Hoarder's Den)",
         floor: 'Act I · 2F Hub',
         howToReach: 'Hallway door on left side of 3F Study',
         unlocked: Boolean(g.hallwayUnlocked),
         lockLabel: '??? (Unlock 3F Study Hallway Door)',
+      },
+      {
+        id: 'porthole_bunk',
+        label: 'The Porthole Bunk (Storm Loft)',
+        floor: 'Act I · 3F Loft Berth',
+        howToReach: 'Up the 2F Living Room stairwell (or right off Secret Broadcast Booth)',
+        unlocked: bunkOpen,
+        lockLabel: '??? (Off the 2F Hallway Stairwell)',
       },
       {
         id: 'kitchen',
@@ -2130,11 +2139,19 @@
       },
       {
         id: 'room2',
-        label: 'The Lost Broadcast Starship Pod',
+        label: 'The Secret Broadcast Booth',
         floor: 'Act I · Behind Bookshelf',
         howToReach: 'Pull the crooked bookshelf in 3F Study',
-        unlocked: Boolean(g.bookshelfUnlocked || g.visitedRoom2),
+        unlocked: boothOpen,
         lockLabel: '??? (3 House Relays · Crooked Bookshelf)',
+      },
+      {
+        id: 'study_console',
+        label: '89.7 MHz Broadcast Override Console',
+        floor: 'Act I–III · Booth Flight Deck',
+        howToReach: 'Left toggle console inside the Secret Broadcast Booth',
+        unlocked: boothOpen,
+        lockLabel: '??? (Inside the Secret Broadcast Booth)',
       },
       {
         id: 'garage',
@@ -2298,6 +2315,8 @@
     if (dom.fxSolariumSunnyWindow) dom.fxSolariumSunnyWindow.classList.toggle('hidden', !isSolarium || !isBlueSky);
     const hasRec = Boolean(g.fieldRecorderOwned || hasItem('field_recorder'));
     if (dom.btnRecorder) dom.btnRecorder.classList.toggle('hidden', !hasRec);
+    if (dom.btnConsole) dom.btnConsole.classList.toggle('hidden', !(g.bookshelfUnlocked || g.visitedRoom2));
+    if (dom.btnBunk) dom.btnBunk.classList.toggle('hidden', !(g.hallwayUnlocked || g.bunkDiscovered || g.visitedRoom2));
     if (dom.synthRecBtn) dom.synthRecBtn.classList.toggle('hidden', !hasRec);
     if (window.MaximalWidgets) {
       window.MaximalWidgets.renderRumorWall(state.currentRoomId === 'rumor_wall');
@@ -2789,11 +2808,11 @@
 
     if (stage === 0) {
       showDialogue(
-        "\"Hey—good timing. I locked myself out of the secret pod behind the bookshelf. First up: grab that spare brass key hanging up high so you can unlock the Study hallway door.\""
+        "\"*KSHHH*—Earth? We listened to your Voyager Golden Record. Chuck Berry slapped, the whale songs dragged—we want REAL pirate radio on 89.7 MHz! Right now you barely clear your neighbor's baby monitor. Grab the spare brass key up high, unlock the Study door, and get your Secret Broadcast Booth open!\""
       );
     } else if (stage === 1) {
       showDialogue(
-        "\"Nice—the rest of the house is open! Three relays are keeping the crooked bookshelf shut: the Study synth override, the Living Room power bus, and the Basement breaker. Tackle 'em in any order, no rush.\""
+        "\"*KSHHH*—Nice, the house is open! Three relays are keeping your Broadcast Booth locked behind the crooked bookshelf: the Study synth override, the 2F Living Room power bus, and the Basement circuit. Clear all three!\""
       );
     } else if (stage === 2) {
       const remaining = !g.synthCodePlayed
@@ -2802,11 +2821,11 @@
           ? 'the Living Room power bus'
           : 'the Basement breaker fuse';
       showDialogue(
-        `"Two relays down, just one left! Clear ${remaining} and that crooked bookshelf is all yours."`
+        `"Two relays green, just one left! Clear ${remaining} and pull that crooked bookshelf open—our alien playlist is counting on you!"`
       );
     } else {
       showDialogue(
-        "\"All three house locks are green! Pull that crooked bookshelf wide open and step into the Secret Broadcast Pod!\""
+        "\"All three house relays are green! Pull the crooked bookshelf wide open, step into the Secret Broadcast Booth, and test the boom mic to see how far your signal gets!\""
       );
     }
   }
@@ -4498,6 +4517,12 @@ OBJECT:   ${target}`;
         return {};
       }
 
+      case 'enter_broadcast_console': {
+        AudioFX.playClick();
+        transitionToRoom('study_console', null);
+        return { suppressDialogue: true };
+      }
+
       case 'attempt_go_live': {
         if (g.stormRestarted || g.broadcastLive) {
           openEndingModal();
@@ -4515,11 +4540,11 @@ OBJECT:   ${target}`;
           MaximalPack.Ticker.markProgress();
           MaximalPack.Ticker.triggerInterrupt(
             'act2_unlocked',
-            'ACT I COMPLETE // 2F GARAGE BREEZEWAY & STEAMY BATHROOM UNLATCHED // CHECK MAP OR 2F LIVING ROOM',
+            'ACT I COMPLETE // RANGE: NEIGHBOR BABY MONITOR ONLY // 2F GARAGE & STEAMY BATHROOM UNLATCHED FOR POWER BOOST!',
             'info'
           );
         }
-        showToast('★ NEW ROOMS UNLOCKED: Garage & Steamy Bathroom (2F Living Room or Map!)');
+        showToast('★ ACT II: Garage & Steamy Bathroom unlocked off 2F Living Room (check Map!)');
         showActTitleCard(2);
         return { suppressDialogue: true };
       }
@@ -4553,6 +4578,14 @@ OBJECT:   ${target}`;
             onSelect: () => {
               AudioFX.playDoorTransition();
               transitionToRoom('room1', null);
+            },
+          },
+          {
+            label: '↑ Upper Loft: The Porthole Bunk',
+            meta: '3F Storm Berth',
+            onSelect: () => {
+              AudioFX.playDoorTransition();
+              transitionToRoom('porthole_bunk', null);
             },
           },
           {
@@ -5657,11 +5690,9 @@ OBJECT:   ${target}`;
           unlocked: Boolean(g.hallwayUnlocked),
           lockHint: 'Unlock the Study hallway door first with the Brass Key from the ceiling mobile!',
         },
-        { label: '→ Broadcast Console', resolvedTarget: 'study_console', unlocked: true },
-        { label: '→ Porthole Bunk', resolvedTarget: 'porthole_bunk', unlocked: true },
       ];
       if (g.bookshelfUnlocked || g.visitedRoom2) {
-        list.push({ label: '★ Secret Broadcast Pod', resolvedTarget: 'room2', unlocked: true });
+        list.push({ label: '★ Secret Broadcast Booth', resolvedTarget: 'room2', unlocked: true });
       }
       return list;
     }
@@ -5669,20 +5700,21 @@ OBJECT:   ${target}`;
       const act2Open = Boolean(g.act1LocksCleared || g.visitedGarage || g.visitedBathroom);
       return [
         { label: '↑ 3F Study', resolvedTarget: 'room1', unlocked: true },
+        { label: '↑ 3F Storm Bunk', resolvedTarget: 'porthole_bunk', unlocked: true },
         { label: '↓ 1F Kitchen', resolvedTarget: 'kitchen', unlocked: true },
         {
           label: '→ Garage (Act II)',
           resolvedTarget: 'garage',
           unlocked: act2Open,
           lockHint:
-            'Bolted shut on the house security relay—faint rain and motor oil seep under the jamb. Crack open the Study’s crooked bookshelf & test the Secret Pod mic to unlock Act II!',
+            'Bolted shut on the house security relay—faint rain and motor oil seep under the jamb. Crack open the Study’s crooked bookshelf & test the Broadcast Booth mic to unlock Act II!',
         },
         {
           label: '↑ 2F Steamy Bath (Act II)',
           resolvedTarget: 'steamy_bathroom',
           unlocked: act2Open,
           lockHint:
-            'Warm steam curls out from under the locked linen-hall door! Finish Act I behind the Study’s crooked bookshelf & test the Secret Pod mic to unlock Act II!',
+            'Warm steam curls out from under the locked linen-hall door! Finish Act I behind the Study’s crooked bookshelf & test the Broadcast Booth mic to unlock Act II!',
         },
       ];
     }
@@ -5700,7 +5732,11 @@ OBJECT:   ${target}`;
       return [{ label: '↑ 1F Kitchen', resolvedTarget: 'kitchen', unlocked: true }];
     }
     if (roomId === 'room2') {
-      return [{ label: '← Back to 3F Study', resolvedTarget: 'room1', unlocked: true }];
+      return [
+        { label: '← Back to 3F Study', resolvedTarget: 'room1', unlocked: true },
+        { label: '→ 89.7 Override Console', resolvedTarget: 'study_console', unlocked: true },
+        { label: '→ Cozy Porthole Bunk', resolvedTarget: 'porthole_bunk', unlocked: true },
+      ];
     }
     return [];
   }
@@ -6891,7 +6927,7 @@ OBJECT:   ${target}`;
           if (dom.endingLead) {
             dom.endingLead.textContent =
               customLead ||
-              'Against all odds, municipal zoning laws, and basic Newtonian physics, you cracked the crooked bookshelf, wrangled a 7.5V model-train power bus, mailed a taxidermy badger up a dumbwaiter, cleaned a 1978 tape deck with 18-year scotch, and got Lost Astronaut Radio 89.7 MHz back on the air.';
+              'SIGNAL LOCKED PAST THE KUIPER BELT! Your pirate broadcast finally blew clean past Mrs. Henderson’s baby monitor, punched out of the stratosphere, and hit deep orbit—where the aliens have officially archived the Voyager Golden Record in favor of Lost Astronaut Radio 89.7 MHz.';
           }
           openEndingModal();
         },
