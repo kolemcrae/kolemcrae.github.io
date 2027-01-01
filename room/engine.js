@@ -3483,7 +3483,7 @@ OBJECT:   ${target}`;
         btn.addEventListener('click', () => {
           if (!addItem(itemId)) {
             AudioFX.playErrorBuzz();
-            dom.dwMsg.textContent = 'Pockets full (4/4)! Put an item down with × first.';
+            dom.dwMsg.textContent = 'Pockets full (8/8)! Put an item down with × first.';
             return;
           }
           g.dumbwaiter.contents = g.dumbwaiter.contents.filter((id) => id !== itemId);
@@ -4058,7 +4058,7 @@ OBJECT:   ${target}`;
         if (g.hasUmbrella) return;
         if (!addItem('umbrella')) {
           AudioFX.playErrorBuzz();
-          return { overrideLine: 'Pockets are full (4/4)! Try using or combining two items in your inventory first.' };
+          return { overrideLine: 'Pockets are full (8/8)! Try using or combining two items in your inventory first.' };
         }
         g.hasUmbrella = true;
         savePersistedState();
@@ -4071,7 +4071,7 @@ OBJECT:   ${target}`;
         if (g.hasKey) return;
         if (!addItem('key')) {
           AudioFX.playErrorBuzz();
-          return { overrideLine: 'Pockets are full (4/4)! Try using or combining two items in your inventory first.' };
+          return { overrideLine: 'Pockets are full (8/8)! Try using or combining two items in your inventory first.' };
         }
         g.hasKey = true;
         savePersistedState();
@@ -4106,11 +4106,11 @@ OBJECT:   ${target}`;
       case 'unlock_drawer_get_floppy': {
         if (g.drawerUnlocked) return;
         const willConsumeKey = Boolean(g.hallwayUnlocked);
-        if (!willConsumeKey && state.game.inventory.length >= 4) {
+        if (!willConsumeKey && state.game.inventory.length >= MAX_INVENTORY) {
           AudioFX.playErrorBuzz();
           return {
             overrideLine:
-              'Pockets are full (4/4)! Put an item down with × (or unlock the hallway door first) so there is room for NEON_OS.DSK.',
+              'Pockets are full (8/8)! Put an item down with × (or unlock the hallway door first) so there is room for NEON_OS.DSK.',
           };
         }
         if (willConsumeKey) {
@@ -4147,7 +4147,7 @@ OBJECT:   ${target}`;
         if (g.hasWrench || !g.gravityFixed) return;
         if (!addItem('wrench')) {
           AudioFX.playErrorBuzz();
-          return { overrideLine: 'Pockets are full (4/4)! Try using or combining two items in your inventory first.' };
+          return { overrideLine: 'Pockets are full (8/8)! Try using or combining two items in your inventory first.' };
         }
         g.hasWrench = true;
         savePersistedState();
@@ -4205,7 +4205,7 @@ OBJECT:   ${target}`;
         if (g.hasStars) return;
         if (!addItem('faded_stars')) {
           AudioFX.playErrorBuzz();
-          return { overrideLine: 'Pockets are full (4/4)! Try using or combining two items in your inventory first.' };
+          return { overrideLine: 'Pockets are full (8/8)! Try using or combining two items in your inventory first.' };
         }
         g.hasStars = true;
         savePersistedState();
@@ -4217,7 +4217,7 @@ OBJECT:   ${target}`;
         if (g.hasGlowVial) return;
         if (!addItem('glow_vial')) {
           AudioFX.playErrorBuzz();
-          return { overrideLine: 'Pockets are full (4/4)! Try using or combining two items in your inventory first.' };
+          return { overrideLine: 'Pockets are full (8/8)! Try using or combining two items in your inventory first.' };
         }
         g.hasGlowVial = true;
         savePersistedState();
@@ -4440,7 +4440,7 @@ OBJECT:   ${target}`;
         if (g.hasTrophy || !g.safeUnlocked) return;
         if (!addItem('trophy')) {
           AudioFX.playErrorBuzz();
-          return { overrideLine: 'Pockets are full (4/4)! Try using or combining items in your inventory first.' };
+          return { overrideLine: 'Pockets are full (8/8)! Try using or combining items in your inventory first.' };
         }
         g.hasTrophy = true;
         savePersistedState();
@@ -4636,7 +4636,7 @@ OBJECT:   ${target}`;
         if (g.hasKnife) return;
         if (!addItem('knife')) {
           AudioFX.playErrorBuzz();
-          return { overrideLine: 'Pockets are full (4/4)! Put an item down with × or stash something in the dumbwaiter.' };
+          return { overrideLine: 'Pockets are full (8/8)! Put an item down with × or stash something in the dumbwaiter.' };
         }
         g.hasKnife = true;
         savePersistedState();
@@ -4651,7 +4651,7 @@ OBJECT:   ${target}`;
         if (!addItem('frozen_fuse')) {
           addItem('knife');
           AudioFX.playErrorBuzz();
-          return { overrideLine: 'Pockets are full (4/4)!' };
+          return { overrideLine: 'Pockets are full (8/8)!' };
         }
         g.hasFrozenFuse = true;
         savePersistedState();
@@ -4731,7 +4731,7 @@ OBJECT:   ${target}`;
         if (g.hasModelGlue) return;
         if (!addItem('model_glue')) {
           AudioFX.playErrorBuzz();
-          return { overrideLine: 'Pockets are full (4/4)! Put an item down with × or stash something in the dumbwaiter.' };
+          return { overrideLine: 'Pockets are full (8/8)! Put an item down with × or stash something in the dumbwaiter.' };
         }
         g.hasModelGlue = true;
         savePersistedState();
@@ -4824,7 +4824,7 @@ OBJECT:   ${target}`;
         if (g.hasShears) return;
         if (!addItem('shears')) {
           AudioFX.playErrorBuzz();
-          return { overrideLine: 'Pockets are full (4/4)! Put an item down with × or stash something in the dumbwaiter.' };
+          return { overrideLine: 'Pockets are full (8/8)! Put an item down with × or stash something in the dumbwaiter.' };
         }
         g.hasShears = true;
         savePersistedState();
@@ -4838,7 +4838,7 @@ OBJECT:   ${target}`;
         if (!addItem('soggy_note')) {
           addItem('shears');
           AudioFX.playErrorBuzz();
-          return { overrideLine: 'Pockets are full (4/4)!' };
+          return { overrideLine: 'Pockets are full (8/8)!' };
         }
         g.fernTrimmed = true;
         savePersistedState();
@@ -4864,7 +4864,7 @@ OBJECT:   ${target}`;
         if (g.hasBadger) return;
         if (!addItem('badger')) {
           AudioFX.playErrorBuzz();
-          return { overrideLine: 'Pockets are full (4/4)! Put an item down with × or load something into the dumbwaiter first.' };
+          return { overrideLine: 'Pockets are full (8/8)! Put an item down with × or load something into the dumbwaiter first.' };
         }
         g.hasBadger = true;
         savePersistedState();
@@ -5461,7 +5461,7 @@ OBJECT:   ${target}`;
     ) {
       if (!addItem('floppy')) {
         AudioFX.playErrorBuzz();
-        return { line: 'Pockets are full (4/4)! Put an item down with × first.' };
+        return { line: 'Pockets are full (8/8)! Put an item down with × first.' };
       }
       g.hasFloppy = true;
       savePersistedState();
