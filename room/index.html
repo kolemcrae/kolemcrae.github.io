@@ -15,19 +15,31 @@
         <a class="util-link" href="/" title="Back to kolemcrae.com">
           <span aria-hidden="true">←</span> kolemcrae.com
         </a>
+        <span id="act-pill" class="act-pill act-1">ACT I</span>
         <span id="room-badge" class="room-badge">Room 1 · The Cozy Stormy Study</span>
       </div>
       <div class="top-strip-right">
+        <button id="btn-recorder" class="util-btn hidden" type="button" title="Open your 1970s Pocket Field Recorder (0.5x decode & tapes)">Recorder</button>
+        <button id="btn-console" class="util-btn" type="button" title="Zoom into the 89.7 MHz Broadcast Override Console">Console</button>
+        <button id="btn-bunk" class="util-btn" type="button" title="Duck behind the Study curtain into your Porthole Bunk">Bunk</button>
         <button id="btn-map" class="util-btn" type="button" title="View House Map & quick travel">Map</button>
         <button id="btn-notes" class="util-btn" type="button" title="View objective checklist">Notes</button>
         <button id="btn-rocket" class="util-btn" type="button" title="Launch ROCKET.EXE on the CRT">Rocket Game</button>
         <button id="btn-sfx" class="util-btn" type="button" aria-pressed="true" title="Toggle Web Audio sound effects">SFX: On</button>
-        <button id="btn-reset" class="util-btn" type="button" title="Reset room progress">Reset</button>
+        <button id="btn-reset" class="util-btn" type="button" title="Reset entire game &amp; clear saved progress">Reset</button>
       </div>
     </header>
 
     <!-- Main 1344x756 (Stage 1344x628 + SCUMM Panel 1344x128) Cabinet Frame -->
     <main id="game-frame" class="game-frame">
+      <!-- Top-Pinned 28px Station Telemetry LED Ticker (Catppuccin Crust #11111b, 0px corners) -->
+      <div id="led-ticker" class="led-ticker" role="status" aria-live="off" aria-label="Station telemetry ticker">
+        <span id="led-ticker-tag" class="led-ticker-tag">89.7 MHz</span>
+        <div class="led-ticker-track">
+          <div id="led-ticker-text" class="led-ticker-text">89.7 MHz // CARRIER: DEAD AIR // INITIALIZING TELEMETRY BUS...</div>
+        </div>
+      </div>
+
       <!-- 1344x628 Room Stage -->
       <div id="stage-viewport" class="stage-viewport" aria-label="Adventure room stage">
         <img
@@ -40,6 +52,9 @@
           draggable="false"
         />
 
+        <!-- Live Porthole Bunk Window Rain & Glass Droplets Canvas (sits behind Bunk trophies so Captain Duck stays dry!) -->
+        <canvas id="porthole-rain-canvas" class="porthole-rain-canvas hidden" width="800" height="450" aria-hidden="true"></canvas>
+
         <!-- Dynamic Visual Overlays Layer (Nebula window, sunglasses, lighting, LED overdrive, alerts) -->
         <div id="stage-fx-layer" class="stage-fx-layer" aria-hidden="true">
           <!-- Precision 1344x628 SVG FX Layer -->
@@ -50,6 +65,26 @@
                 <polygon points="840,194 894,185 907,264 851,272" />
                 <polygon points="782,300 905,283 899,360 792,369" />
               </clipPath>
+              <clipPath id="bunk-alcove-clip">
+                <path d="M916,166 C944,158 968,170 972,198 L972,392 L916,392 Z" />
+              </clipPath>
+              <clipPath id="living-window-clip">
+                <polygon points="376,184 466,184 466,264 376,264" />
+                <polygon points="376,276 466,276 466,352 376,352" />
+              </clipPath>
+              <clipPath id="kitchen-window-clip">
+                <polygon points="300,126 410,148 412,243 302,245" />
+                <polygon points="302,256 412,253 412,340 304,358" />
+              </clipPath>
+              <linearGradient id="sunny-sky-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#2ea3f2" />
+                <stop offset="58%" stop-color="#7fd3ff" />
+                <stop offset="100%" stop-color="#dbf4ff" />
+              </linearGradient>
+              <linearGradient id="sunbeam-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#fff4b8" stop-opacity="0" />
+              </linearGradient>
               <radialGradient id="nebula-grad" cx="55%" cy="42%" r="65%">
                 <stop offset="0%" stop-color="#c084fc" />
                 <stop offset="32%" stop-color="#6b21a8" />
@@ -67,6 +102,9 @@
             <image id="fx-no-umbrella" class="hidden" href="assets/patch-no-umbrella.png" x="10" y="426" width="88" height="92" />
             <image id="fx-no-key" class="hidden" href="assets/patch-no-key.png" x="1026" y="130" width="34" height="42" />
             <image id="fx-no-wrench" class="hidden" href="assets/patch-no-wrench.png" x="756" y="400" width="82" height="48" />
+
+            <!-- Room 1 Hand-Inked 1970s Pocket Field Recorder resting on Study Desk (syncs with Study Console pickup!) -->
+            <image id="fx-r1-field-recorder" class="hidden" href="assets/patch-r1-field-recorder.png" x="422" y="410" width="68" height="46" />
 
             <!-- Room 1 Grounded Wrench resting on NEON 0.1 box (visible when gravityFixed && !hasWrench) -->
             <g id="fx-grounded-wrench" class="hidden" transform="translate(766, 482) rotate(12)">
@@ -115,6 +153,116 @@
               <polygon points="1322,208 1343,200 1343,328 1324,324" fill="#6b4423" stroke="#1b130e" stroke-width="2.5" />
             </g>
 
+            <!-- Room 1 Hand-Inked Curtained Bunk Alcove + Riveted Brass Porthole Peek (clipped cleanly inside arch!) -->
+            <g id="fx-bunk-alcove" class="hidden">
+              <!-- Wooden arch frame around the recessed Bunk nook -->
+              <path d="M912,162 C944,152 973,166 976,196 L976,396 L912,396 Z" fill="#593a24" stroke="#1b120d" stroke-width="2.5" stroke-linejoin="round" />
+              <!-- Recessed wooden alcove interior (clipped cleanly!) -->
+              <path d="M916,166 C944,158 968,170 972,198 L972,392 L916,392 Z" fill="#1b1615" stroke="#1b120d" stroke-width="2" />
+              <g clip-path="url(#bunk-alcove-clip)">
+                <!-- Curved timber bunk ribs inside the nook -->
+                <path d="M920,188 C944,180 964,190 972,210" fill="none" stroke="#4d3523" stroke-width="3.2" />
+                <path d="M920,218 C944,210 964,220 972,240" fill="none" stroke="#3f2b1c" stroke-width="2.6" />
+                <!-- Riveted brass porthole arc peeking cleanly inside the dark timber alcove -->
+                <circle cx="968" cy="276" r="38" fill="#1d2f3f" stroke="#b98a38" stroke-width="8" />
+                <circle cx="968" cy="276" r="34" fill="none" stroke="#1b140d" stroke-width="2" />
+                <circle cx="968" cy="276" r="42" fill="none" stroke="#1b140d" stroke-width="2" />
+                <circle cx="937" cy="256" r="2.2" fill="#f5cb5c" />
+                <circle cx="930" cy="276" r="2.2" fill="#f5cb5c" />
+                <circle cx="937" cy="296" r="2.2" fill="#f5cb5c" />
+                <line x1="948" y1="258" x2="942" y2="278" stroke="#7dd3fc" stroke-width="1.5" opacity="0.6" />
+                <line x1="960" y1="264" x2="952" y2="290" stroke="#7dd3fc" stroke-width="1.5" opacity="0.5" />
+                <!-- Subtle bunk shelf sill at bottom of alcove -->
+                <rect x="916" y="346" width="58" height="10" fill="#5e3e27" stroke="#1b120d" stroke-width="2" />
+                <!-- Warm amber fairy-light glow inside the nook once Fairy Lights are hung! -->
+                <g id="fx-bunk-curtain-glow" class="hidden">
+                  <rect x="914" y="160" width="64" height="236" fill="#f9e2af" opacity="0.26" />
+                  <circle cx="936" cy="202" r="3.4" fill="#fde047" />
+                  <circle cx="952" cy="194" r="3.4" fill="#fb923c" />
+                  <circle cx="964" cy="205" r="3.4" fill="#fde047" />
+                </g>
+              </g>
+              <!-- Parted heavy burgundy wool curtain draped cleanly on the left side of the alcove -->
+              <path d="M902,158 L954,158 C942,218 930,272 936,396 L904,398 C900,312 898,230 902,158 Z" fill="#6b2d38" stroke="#1b1210" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M916,160 C912,240 912,315 916,396" fill="none" stroke="#4a1d26" stroke-width="2.4" />
+              <path d="M930,160 C922,235 920,312 924,396" fill="none" stroke="#8a3d4a" stroke-width="1.8" opacity="0.8" />
+              <!-- Brass curtain rod & wooden "BUNK" tag -->
+              <line x1="896" y1="156" x2="978" y2="152" stroke="#1b1210" stroke-width="7" stroke-linecap="round" />
+              <line x1="896" y1="156" x2="978" y2="152" stroke="#c89643" stroke-width="3.6" stroke-linecap="round" />
+              <rect x="916" y="128" width="46" height="18" rx="2" fill="#d9c39e" stroke="#1b1210" stroke-width="2" transform="rotate(-3 939 137)" />
+              <text x="939" y="141" text-anchor="middle" fill="#231912" font-family="monospace" font-size="11" font-weight="900" transform="rotate(-3 939 137)">BUNK</text>
+            </g>
+
+            <!-- Act III Blue Sky Sabotage: Classic Rooms Sunny-Day Window Replacements -->
+            <!-- Room 1 Study Sunny Window (hidden if Deep Space Nebula window is active) -->
+            <g id="fx-r1-sunny-window" class="hidden">
+              <g clip-path="url(#r1-window-clip)">
+                <rect x="765" y="180" width="150" height="200" fill="url(#sunny-sky-grad)" />
+                <circle cx="872" cy="218" r="22" fill="#fff7b2" />
+                <circle cx="872" cy="218" r="14" fill="#ffe169" />
+                <g fill="#ffffff" opacity="0.92">
+                  <ellipse cx="812" cy="242" rx="22" ry="10" />
+                  <ellipse cx="826" cy="238" rx="15" ry="9" />
+                  <ellipse cx="852" cy="316" rx="28" ry="11" />
+                  <ellipse cx="872" cy="312" rx="18" ry="9" />
+                </g>
+                <path d="M775,356 Q810,334 845,350 Q880,332 912,348 L912,378 L775,378 Z" fill="#4f9e53" />
+              </g>
+              <polygon points="780,200 905,190 735,515 585,495" fill="url(#sunbeam-grad)" />
+            </g>
+
+            <!-- 2F Living Room Sunny Window -->
+            <g id="fx-living-sunny-window" class="hidden">
+              <g clip-path="url(#living-window-clip)">
+                <rect x="372" y="180" width="100" height="176" fill="url(#sunny-sky-grad)" />
+                <circle cx="442" cy="210" r="18" fill="#fff7b2" />
+                <circle cx="442" cy="210" r="11" fill="#ffe169" />
+                <g fill="#ffffff" opacity="0.94">
+                  <ellipse cx="404" cy="234" rx="20" ry="8" />
+                  <ellipse cx="416" cy="230" rx="13" ry="7" />
+                  <ellipse cx="436" cy="296" rx="22" ry="8" />
+                </g>
+                <path d="M372,334 Q398,314 424,330 Q448,312 472,328 L472,356 L372,356 Z" fill="#4d9b52" />
+              </g>
+              <polygon points="376,186 466,186 640,468 486,474" fill="url(#sunbeam-grad)" />
+            </g>
+
+            <!-- 1F Kitchen Sunny Window + Sunny Solarium Doorway Wash -->
+            <g id="fx-kitchen-sunny-window" class="hidden">
+              <g clip-path="url(#kitchen-window-clip)">
+                <rect x="296" y="122" width="122" height="240" fill="url(#sunny-sky-grad)" />
+                <circle cx="384" cy="176" r="21" fill="#fff7b2" />
+                <circle cx="384" cy="176" r="13" fill="#ffe169" />
+                <g fill="#ffffff" opacity="0.94">
+                  <ellipse cx="336" cy="194" rx="24" ry="9" />
+                  <ellipse cx="352" cy="189" rx="15" ry="8" />
+                  <ellipse cx="372" cy="278" rx="24" ry="9" />
+                </g>
+                <path d="M296,334 Q332,302 368,318 Q396,296 418,314 L418,364 L296,364 Z" fill="#52a457" />
+              </g>
+              <polygon points="304,132 412,150 618,454 452,468" fill="url(#sunbeam-grad)" />
+              <polygon points="1202,146 1288,104 1296,520 1200,502" fill="#fff1a8" opacity="0.22" />
+            </g>
+
+            <!-- 1F Solarium Sunny Greenhouse Dome (preserves dark iron mullions, hanging ferns & funnels!) -->
+            <g id="fx-solarium-sunny-window" class="hidden">
+              <polygon points="0,0 1075,0 960,255 345,212 0,275" fill="#4cc3ff" opacity="0.42" style="mix-blend-mode: screen;" />
+              <polygon points="0,200 320,210 310,415 0,435" fill="#6fd2ff" opacity="0.32" style="mix-blend-mode: screen;" />
+              <polygon points="510,210 925,220 915,405 510,395" fill="#6fd2ff" opacity="0.32" style="mix-blend-mode: screen;" />
+              <!-- Bright midday Tuesday sun shining right through the center-right skylight glass -->
+              <circle cx="566" cy="86" r="54" fill="#fff6b8" opacity="0.58" style="mix-blend-mode: screen;" />
+              <circle cx="566" cy="86" r="26" fill="#fffce0" opacity="0.82" />
+              <g fill="#ffffff" opacity="0.52" style="mix-blend-mode: screen;">
+                <ellipse cx="268" cy="76" rx="68" ry="20" />
+                <ellipse cx="304" cy="68" rx="44" ry="18" />
+                <ellipse cx="775" cy="96" rx="74" ry="22" />
+                <ellipse cx="812" cy="88" rx="48" ry="18" />
+              </g>
+              <!-- Diagonal golden sunbeams pouring across the greenhouse floor -->
+              <polygon points="440,0 645,0 990,628 710,628" fill="url(#sunbeam-grad)" />
+              <polygon points="150,0 320,0 600,628 380,628" fill="url(#sunbeam-grad)" opacity="0.72" />
+            </g>
+
             <!-- Room 1 Loop-Back Gag #1: Deep-Space Nebula Window -->
             <g id="fx-space-window" class="hidden" clip-path="url(#r1-window-clip)">
               <rect x="765" y="180" width="150" height="200" fill="url(#nebula-grad)" />
@@ -157,8 +305,9 @@
               <rect x="20" y="4" width="3" height="2" fill="#e2e8f0" />
             </g>
 
-            <!-- Living Room Clean-Plate Badger Removal Patch (1344x628 coords) -->
+            <!-- Living Room Clean-Plate Badger & Model Glue Removal Patches (1344x628 coords) -->
             <image id="fx-no-badger" class="hidden" href="assets/patch-no-badger.png" x="1134" y="304" width="122" height="88" />
+            <image id="fx-living-no-glue" class="hidden" href="assets/patch-living-no-glue.png" x="1175" y="95" width="50" height="60" />
 
             <!-- Kitchen Clean-Plate Turnip Knife, Leak Sealed Patch & Floating Pot Drop Payoff -->
             <image id="fx-no-turnip-knife" class="hidden" href="assets/patch-no-turnip-knife.png" x="512" y="280" width="62" height="86" />
@@ -189,11 +338,12 @@
               <ellipse cx="660" cy="226" rx="33" ry="7.5" fill="#58616a" stroke="#cfd6dc" stroke-width="1.8" />
             </g>
 
-            <!-- Solarium Skylight Leak Sealed Epoxy Patch + Trimmed Fern Clean-Plate Overlay -->
+            <!-- Solarium Skylight Leak Sealed Epoxy Patch + Trimmed Fern + Removed Shears Clean-Plate Overlays -->
             <g id="fx-solarium-leak-sealed" class="hidden">
               <ellipse cx="232" cy="70" rx="22" ry="9" fill="#d9cbb0" stroke="#3b2f24" stroke-width="2" />
             </g>
             <image id="fx-trimmed-fern" class="hidden" href="assets/patch-trimmed-fern.png" x="728" y="216" width="378" height="404" />
+            <image id="fx-solarium-no-shears" class="hidden" href="assets/patch-solarium-no-shears.png" x="580" y="385" width="95" height="60" />
 
             <!-- Solarium Bonus Gag: Mega-Sprout climbing out of Utility Sink to plug Shattered Window Hole (123, 320) -->
             <g id="fx-mega-plant" class="fx-mega-plant hidden">
@@ -338,10 +488,227 @@
           <div id="fx-pod-music" class="fx-pod-music hidden">♪ TAPE DECK: TRANSMISSIONS LOOP</div>
           <div id="fx-broadcast-ready" class="fx-broadcast-ready hidden">★ WELCOME TO THE SECRET POD · USE BROADCAST MIC TO GO ON AIR!</div>
 
+          <!-- Living Room Voodoo Dollhouse Purple Synthwave Chandelier Tint -->
+          <div id="fx-living-voodoo" class="fx-living-voodoo hidden"></div>
+
           <!-- Expansion Rooms Pixel Atmosphere Canvas (Solarium rain, Kitchen 120 BPM drips, Living Room CRT static/radar) -->
           <canvas id="fx-atmos-canvas" class="fx-atmos-canvas hidden" width="672" height="314"></canvas>
           <div id="fx-lightning" class="fx-lightning hidden"></div>
           <div id="fx-basement-dark" class="fx-basement-dark hidden"></div>
+        </div>
+
+        <!-- Progressive 16:9 Porthole Bunk Trophy & Cozy Upgrade Layer (reveals items 1-by-1 as earned!) -->
+        <svg id="bunk-trophy-svg" class="stage-fx-svg hidden" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+          <image id="fx-bunk-quilt" class="hidden" href="assets/rooms/patch-bunk-quilt.png" x="462" y="540" width="728" height="282" />
+          <image id="fx-bunk-scruffy" class="hidden" href="assets/rooms/patch-bunk-scruffy.png" x="804" y="420" width="180" height="208" />
+          <image id="fx-bunk-wagon" class="hidden" href="assets/rooms/patch-bunk-wagon.png" x="112" y="228" width="206" height="127" />
+          <image id="fx-bunk-duck" class="hidden" href="assets/rooms/patch-bunk-duck.png" x="594" y="206" width="162" height="120" />
+          <image id="fx-bunk-lamp" class="hidden" href="assets/rooms/patch-bunk-lamp.png" x="1092" y="190" width="180" height="140" />
+          <image id="fx-bunk-scotch" class="hidden" href="assets/rooms/patch-bunk-scotch.png" x="340" y="590" width="142" height="188" />
+        </svg>
+
+        <!-- 16:9 Maximal Room Visual Props & Feedback Overlays (Console Field Recorder + DM Red-Slide Projection + Sunny Windows) -->
+        <svg id="maximal-fx-svg" class="stage-fx-svg hidden" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="max-sunny-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#279cf0" />
+              <stop offset="60%" stop-color="#7cd2ff" />
+              <stop offset="100%" stop-color="#daf4ff" />
+            </linearGradient>
+            <linearGradient id="max-sunbeam" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#fff4b8" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="max-sunbeam-lr" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#fff4b8" stop-opacity="0" />
+            </linearGradient>
+            <clipPath id="dm-sky-clip">
+              <polygon points="1008,136 1068,118 1112,179 1052,197" />
+              <polygon points="1084,114 1140,97 1188,162 1128,178" />
+              <polygon points="1062,211 1124,193 1178,266 1116,282" />
+              <polygon points="1140,189 1200,173 1255,250 1194,264" />
+            </clipPath>
+            <clipPath id="attic-sky-clip">
+              <polygon points="452,78 518,0 556,0 492,86" />
+              <polygon points="566,0 622,0 676,58 588,98 508,90" />
+              <polygon points="424,186 488,166 544,234 480,258" />
+              <polygon points="504,162 580,142 624,196 552,226" />
+              <polygon points="296,386 362,332 428,364 364,426" />
+              <polygon points="1056,144 1096,112 1158,162 1118,196" />
+            </clipPath>
+            <clipPath id="garage-sky-clip">
+              <polygon points="1348,118 1403,95 1403,166 1348,187" />
+              <polygon points="1413,90 1473,64 1473,138 1413,162" />
+              <polygon points="1484,58 1545,30 1545,107 1484,134" />
+              <polygon points="1348,197 1403,176 1403,246 1348,266" />
+              <polygon points="1413,172 1473,148 1473,221 1413,243" />
+              <polygon points="1484,144 1545,117 1545,193 1484,218" />
+            </clipPath>
+            <clipPath id="bath-sky-clip">
+              <polygon points="1338,164 1495,148 1495,296 1338,298" />
+              <polygon points="1338,316 1495,314 1495,478 1338,468" />
+            </clipPath>
+            <clipPath id="shed-sky-clip">
+              <polygon points="404,126 476,130 472,182 400,176" />
+              <polygon points="486,131 558,138 552,190 482,183" />
+              <polygon points="568,140 644,148 636,200 562,192" />
+              <polygon points="398,184 470,190 464,244 392,236" />
+              <polygon points="480,191 550,198 542,254 474,246" />
+              <polygon points="560,200 634,210 626,266 552,256" />
+            </clipPath>
+          </defs>
+
+          <!-- Act III Blue Sky Sabotage: Maximal Rooms Sunny-Day Window Replacements -->
+          <!-- DM War Room Slanted Attic Skylight -->
+          <g id="fx-dm-sunny-window" class="hidden">
+            <g clip-path="url(#dm-sky-clip)">
+              <rect x="1000" y="90" width="265" height="200" fill="url(#max-sunny-sky)" />
+              <circle cx="1146" cy="144" r="28" fill="#fff7b2" />
+              <circle cx="1146" cy="144" r="17" fill="#ffe169" />
+              <g fill="#ffffff" opacity="0.93">
+                <ellipse cx="1072" cy="172" rx="34" ry="13" />
+                <ellipse cx="1096" cy="166" rx="22" ry="11" />
+                <ellipse cx="1178" cy="236" rx="38" ry="14" />
+                <ellipse cx="1198" cy="228" rx="24" ry="12" />
+              </g>
+            </g>
+            <polygon points="1010,140 1254,248 920,740 620,620" fill="url(#max-sunbeam)" />
+          </g>
+
+          <!-- Storm Engine Attic Skylights & Louver Vents -->
+          <g id="fx-attic-sunny-window" class="hidden">
+            <g clip-path="url(#attic-sky-clip)">
+              <rect x="290" y="0" width="890" height="440" fill="url(#max-sunny-sky)" />
+              <circle cx="585" cy="48" r="36" fill="#fff7b2" />
+              <circle cx="585" cy="48" r="22" fill="#ffe169" />
+              <g fill="#ffffff" opacity="0.92">
+                <ellipse cx="496" cy="178" rx="44" ry="16" />
+                <ellipse cx="534" cy="172" rx="28" ry="14" />
+                <ellipse cx="366" cy="378" rx="36" ry="14" />
+                <ellipse cx="1116" cy="154" rx="34" ry="13" />
+              </g>
+            </g>
+            <polygon points="440,140 660,55 1030,680 680,720" fill="url(#max-sunbeam-lr)" />
+          </g>
+
+          <!-- Garage Upper-Right 6-Pane Cellar Window -->
+          <g id="fx-garage-sunny-window" class="hidden">
+            <g clip-path="url(#garage-sky-clip)">
+              <rect x="1340" y="24" width="215" height="250" fill="url(#max-sunny-sky)" />
+              <circle cx="1508" cy="86" r="26" fill="#fff7b2" />
+              <circle cx="1508" cy="86" r="16" fill="#ffe169" />
+              <g fill="#ffffff" opacity="0.94">
+                <ellipse cx="1410" cy="134" rx="32" ry="12" />
+                <ellipse cx="1434" cy="128" rx="20" ry="10" />
+                <ellipse cx="1484" cy="196" rx="34" ry="12" />
+              </g>
+            </g>
+            <polygon points="1346,120 1546,192 980,680 730,520" fill="url(#max-sunbeam)" />
+          </g>
+
+          <!-- Steamy Bathroom Right Double-Hung Window -->
+          <g id="fx-bath-sunny-window" class="hidden">
+            <g clip-path="url(#bath-sky-clip)">
+              <rect x="1332" y="144" width="170" height="340" fill="url(#max-sunny-sky)" />
+              <circle cx="1448" cy="212" r="26" fill="#fff7b2" />
+              <circle cx="1448" cy="212" r="16" fill="#ffe169" />
+              <g fill="#ffffff" opacity="0.94">
+                <ellipse cx="1386" cy="252" rx="30" ry="11" />
+                <ellipse cx="1406" cy="246" rx="18" ry="10" />
+                <ellipse cx="1436" cy="364" rx="32" ry="12" />
+              </g>
+              <path d="M1332,440 Q1378,412 1424,430 Q1462,408 1502,424 L1502,482 L1332,482 Z" fill="#52a457" />
+            </g>
+            <polygon points="1340,168 1492,474 960,790 830,560" fill="url(#max-sunbeam)" />
+          </g>
+          <!-- Garden Shed Top-Center Storm Window -> Sunny Day -->
+          <g id="fx-shed-sunny-window" class="hidden">
+            <g clip-path="url(#shed-sky-clip)">
+              <rect x="385" y="118" width="270" height="160" fill="url(#max-sunny-sky)" />
+              <circle cx="592" cy="168" r="24" fill="#fff7b2" />
+              <circle cx="592" cy="168" r="14" fill="#ffe169" />
+              <g fill="#ffffff" opacity="0.94">
+                <ellipse cx="470" cy="176" rx="34" ry="11" />
+                <ellipse cx="496" cy="170" rx="22" ry="9" />
+                <ellipse cx="540" cy="224" rx="36" ry="12" />
+              </g>
+            </g>
+            <polygon points="394,132 642,150 960,720 560,720" fill="url(#max-sunbeam-lr)" />
+          </g>
+
+          <!-- Maximal Rooms Clean-Plate Item Removal Patches (items visually vanish once picked up / retired!) -->
+          <!-- Garage -->
+          <image id="fx-garage-no-wrench" class="hidden" href="assets/rooms/patch-garage-no-wrench.png" x="920" y="260" width="145" height="85" />
+          <image id="fx-garage-no-screwdriver" class="hidden" href="assets/rooms/patch-garage-no-screwdriver.png" x="1055" y="250" width="50" height="165" />
+          <image id="fx-garage-no-fuse" class="hidden" href="assets/rooms/patch-garage-no-fuse.png" x="1345" y="520" width="125" height="65" />
+          <!-- Steamy Bathroom -->
+          <image id="fx-bath-no-bottle" class="hidden" href="assets/rooms/patch-bath-no-bottle.png" x="190" y="390" width="110" height="170" />
+          <image id="fx-bath-no-plunger" class="hidden" href="assets/rooms/patch-bath-no-plunger.png" x="1120" y="260" width="115" height="290" />
+          <image id="fx-bath-no-sponge" class="hidden" href="assets/rooms/patch-bath-no-sponge.png" x="1250" y="535" width="125" height="90" />
+          <image id="fx-bath-no-duck" class="hidden" href="assets/rooms/patch-bath-no-duck.png" x="895" y="505" width="170" height="145" />
+          <!-- Poolroom Annex -->
+          <image id="fx-pool-no-slide" class="hidden" href="assets/rooms/patch-pool-no-slide.png" x="255" y="500" width="105" height="95" />
+          <image id="fx-pool-no-capsule" class="hidden" href="assets/rooms/patch-pool-no-capsule.png" x="985" y="665" width="190" height="130" />
+          <!-- Garden Shed -->
+          <image id="fx-shed-no-paperclip" class="hidden" href="assets/rooms/patch-shed-no-paperclip.png" x="100" y="495" width="170" height="370" />
+          <image id="fx-shed-no-twine" class="hidden" href="assets/rooms/patch-shed-no-twine.png" x="215" y="660" width="275" height="175" />
+          <!-- DM War Room -->
+          <image id="fx-dm-no-scotch" class="hidden" href="assets/rooms/patch-dm-no-scotch.png" x="1030" y="490" width="95" height="205" />
+
+          <!-- Study Broadcast Console: Hand-inked 1970s Pocket Field Recorder resting on lower-right desk corner -->
+          <image id="fx-console-recorder" class="hidden" href="assets/rooms/patch-console-field-recorder.png" x="1236" y="672" width="326" height="218" />
+
+          <!-- DM War Room: Subtle Atmospheric Crimson Projector Beam (reveals hidden red drafting ink: roof mast -> N) -->
+          <g id="fx-dm-red-beam" class="hidden">
+            <polygon points="312,578 398,162 710,162 706,448 398,448" fill="#e63946" opacity="0.2" />
+            <rect x="404" y="168" width="298" height="276" rx="4" fill="#e63946" opacity="0.26" stroke="#ff6b6b" stroke-width="2.5" />
+            <circle cx="566" cy="242" r="32" fill="none" stroke="#ffccd5" stroke-width="2.8" stroke-dasharray="7 5" />
+            <path d="M566,264 L566,220 M556,232 L566,218 L576,232" fill="none" stroke="#ffccd5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="566" y="205" text-anchor="middle" fill="#ffe5ec" font-family="monospace" font-size="16" font-weight="900">N</text>
+          </g>
+
+          <!-- Steamy Bathroom: Subtle Flush Brass Floor Seam (before tubValveOpened) -> Hand-Painted Open Trapdoor (after!) -->
+          <g id="fx-bath-hatch-closed" class="hidden">
+            <!-- Subtle flush weathered brass frame & pull-ring sitting in exact trapdoor perspective -->
+            <polygon points="522,824 646,782 778,844 654,886" fill="#8b7d64" opacity="0.24" stroke="#5c4727" stroke-width="3" stroke-linejoin="round" />
+            <polygon points="522,824 646,782 778,844 654,886" fill="none" stroke="#231a12" stroke-width="1.6" stroke-linejoin="round" />
+            <ellipse cx="654" cy="834" rx="14" ry="7" fill="none" stroke="#231a12" stroke-width="4.5" />
+            <ellipse cx="654" cy="834" rx="14" ry="7" fill="none" stroke="#c89a48" stroke-width="2.2" />
+            <!-- Faint aqua shimmer whispering from the seam -->
+            <polygon points="532,824 646,786 768,844 654,882" fill="none" stroke="#64f0e4" stroke-width="1.6" opacity="0.32" />
+          </g>
+
+          <image id="fx-bath-hatch-open" class="hidden" href="assets/rooms/patch-bath-hatch-open.png" x="465" y="645" width="340" height="253" />
+
+          <!-- Poolroom Annex: Plush Folded Pastel Pool Towels on Left Stone Bench -->
+          <g id="fx-pool-towels-props" class="hidden">
+            <!-- Soft contact shadow across tiled bench top -->
+            <ellipse cx="164" cy="586" rx="64" ry="13" fill="#1a1814" opacity="0.38" />
+            <!-- Bottom folded towel (weathered seafoam-teal) -->
+            <path d="M108,566 L206,554 C214,554 218,568 212,578 L114,590 C105,588 103,572 108,566 Z" fill="#5d8c86" stroke="#28211a" stroke-width="2.4" stroke-linejoin="round" />
+            <line x1="112" y1="576" x2="210" y2="564" stroke="#a6c9c2" stroke-width="2.8" opacity="0.65" />
+            <!-- Middle folded towel (warm aged cream with dusty rose stripe) -->
+            <path d="M112,548 L204,537 C212,538 216,550 208,559 L116,570 C108,568 106,554 112,548 Z" fill="#d9cab0" stroke="#28211a" stroke-width="2.4" stroke-linejoin="round" />
+            <line x1="115" y1="558" x2="206" y2="547" stroke="#c47b84" stroke-width="2.8" opacity="0.78" />
+            <!-- Top folded towel (dusty slate-blue with warm cream stripe) -->
+            <path d="M118,530 L200,520 C208,521 211,532 204,540 L122,550 C114,548 112,536 118,530 Z" fill="#779db8" stroke="#28211a" stroke-width="2.4" stroke-linejoin="round" />
+            <line x1="120" y1="539" x2="202" y2="529" stroke="#e8dec9" stroke-width="2.4" opacity="0.78" />
+          </g>
+        </svg>
+
+        <!-- Act III Blue Sky Sabotage Clear Status Indicator -->
+        <div id="fx-blue-sky-badge" class="fx-blue-sky-badge hidden" aria-live="polite">☀ WEATHER RIG OFFLINE · TUESDAY SUNSHINE</div>
+
+        <!-- 1993 LucasArts Full-Stage Act Title Card Takeover -->
+        <div id="act-card-overlay" class="act-card-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="act-card-title">
+          <div class="act-card-frame">
+            <div class="act-card-kicker">LOST ASTRONAUT RADIO · 89.7 MHz</div>
+            <div id="act-card-num" class="act-card-num">ACT I</div>
+            <h2 id="act-card-title" class="act-card-title">SIGNAL LOST</h2>
+            <p id="act-card-sub" class="act-card-sub"></p>
+            <div class="act-card-prompt">Click anywhere to continue</div>
+          </div>
         </div>
 
         <!-- SVG Hotspot Hit-Testing + ?debug=1 Polygon Editor Layer -->
@@ -395,6 +762,35 @@
         <!-- Toast Feedback Banner -->
         <div id="stage-toast" class="stage-toast hidden" role="status" aria-live="polite"></div>
 
+        <!-- Caretaker's Polaroid 3.2s Non-Blocking Retirement Telegraph -->
+        <div id="polaroid-overlay" class="polaroid-overlay hidden" role="status" aria-live="polite">
+          <div class="polaroid-card">
+            <div id="polaroid-photo" class="polaroid-photo"></div>
+            <div id="polaroid-caption" class="polaroid-caption">Captain Duck: Officially Off Duty!</div>
+          </div>
+        </div>
+
+        <!-- Maximal 16:9 Room Corner Exit Pills -->
+        <div id="maximal-exits" class="maximal-exits hidden" aria-label="Room exits"></div>
+
+        <!-- Step 5: Dynamic SVG Red-Yarn Bunk Rumor Wall Layer (over rumor_wall_blank.webp) -->
+        <div id="rumor-wall-layer" class="rumor-wall-layer hidden" aria-label="Interactive Rumor Wall"></div>
+
+        <!-- Step 4: Analog Cursor VU Meter (follows cursor when Pocket Field Recorder is equipped) -->
+        <div id="vu-cursor" class="vu-cursor hidden" aria-hidden="true">
+          <span class="vu-label">VU</span>
+          <span class="vu-needle"></span>
+        </div>
+
+        <!-- Step 4: Porthole Bunk Chill Mode 4-Track Ambient Soundscape Mixer Bar -->
+        <div id="chill-bar" class="chill-bar hidden" role="region" aria-label="4-Track Ambient Soundscape Mixer">
+          <div class="chill-header">
+            <span id="chill-title" class="chill-title">PORTHOLE BUNK · 4-TRACK COZY SOUNDSCAPE MIXER</span>
+            <button id="chill-exit-btn" class="dbg-btn is-active" type="button">Exit Chill Mode (Esc)</button>
+          </div>
+          <div id="chill-faders" class="chill-faders"></div>
+        </div>
+
         <!-- Room Transition Fade Curtain -->
         <div id="stage-transition" class="stage-transition" aria-hidden="true"></div>
 
@@ -407,48 +803,81 @@
               <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
             </header>
             <div class="modal-body">
-              <p id="notes-intro" class="notes-intro">Step 1 — Unlock the Study hallway door to explore the rest of the house:</p>
+              <p id="notes-intro" class="notes-intro">Step 1 — Get out of the Study:</p>
               <ul id="notes-list" class="notes-list">
                 <li data-obj="hallway">
                   <span class="obj-check">[ ]</span>
                   <div class="obj-copy">
-                    <strong>Unlock the Study hallway door</strong>
-                    <span>Grab the spare brass key hanging high up in the Study</span>
+                    <strong>Open the Study hallway door</strong>
+                    <span>Deadbolted tight—search the Study for a way through</span>
                   </div>
                 </li>
               </ul>
 
               <div id="notes-act2-wrap" class="notes-act2-wrap">
-                <p class="notes-subhead">Step 2 — Clear 3 House Locks to Unlatch the Crooked Bookshelf:</p>
+                <p class="notes-subhead">Act I — Three Relays Holding the Crooked Bookshelf:</p>
                 <ul id="notes-act2-list" class="notes-list">
                   <li data-obj="synth">
                     <span class="obj-check">[ ]</span>
                     <div class="obj-copy">
-                      <strong>Lock 1: Study Synth Override (C–E–G)</strong>
-                      <span>Fix antigravity (<code>Fg = 9.8</code>), repair the turntable, and play the B-side code on the synth</span>
+                      <strong>Study Synth Relay</strong>
+                      <span>Something in the Study knows the right melody</span>
                     </div>
                   </li>
                   <li data-obj="power">
                     <span class="obj-check">[ ]</span>
                     <div class="obj-copy">
-                      <strong>Lock 2: Living Room 7.5V Power Bus</strong>
-                      <span>Explore Solarium, Kitchen &amp; Living Room — dry the fern clue, counterweight the dumbwaiter, dial <code>7.5V</code></span>
+                      <strong>Living Room Power Bus</strong>
+                      <span>The 2F rig is starved for clean power—explore the house for clues</span>
                     </div>
                   </li>
                   <li data-obj="basement">
                     <span class="obj-check">[ ]</span>
                     <div class="obj-copy">
-                      <strong>Lock 3: Basement Breaker Fuse</strong>
-                      <span>Borrow a sharp kitchen tool, chip &amp; defrost the frozen fuse, and revive the Basement sump pump &amp; breaker</span>
+                      <strong>Basement Circuit</strong>
+                      <span>Something downstairs below the Kitchen is offline</span>
                     </div>
                   </li>
                 </ul>
+                <div id="notes-act3-wrap" class="notes-act3-wrap hidden">
+                  <p class="notes-subhead">Acts II &amp; III — Off the Floorplan:</p>
+                  <ul id="notes-act3-list" class="notes-list">
+                    <li data-obj="act2_wings">
+                      <span class="obj-check">[ ]</span>
+                      <div class="obj-copy">
+                        <strong>Explore the Unlatched 2F Wings</strong>
+                        <span>Motor oil, thunder, and way too much steam off the 2F hall</span>
+                      </div>
+                    </li>
+                    <li data-obj="act2_dm">
+                      <span class="obj-check">[ ]</span>
+                      <div class="obj-copy">
+                        <strong>Follow Where the Floorplan Breaks</strong>
+                        <span>Hidden passages seem to keep opening into weirder spaces</span>
+                      </div>
+                    </li>
+                    <li data-obj="act3_attic">
+                      <span class="obj-check">[ ]</span>
+                      <div class="obj-copy">
+                        <strong>Sort Out Whatever’s Going On Upstairs</strong>
+                        <span>Something high in the house is tied to the weather—and the signal</span>
+                      </div>
+                    </li>
+                    <li data-obj="act3_broadcast">
+                      <span class="obj-check">[ ]</span>
+                      <div class="obj-copy">
+                        <strong>Put 89.7 MHz Back On The Air</strong>
+                        <span>Piece together the full override on the Study Broadcast Console</span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
                 <div id="notes-go-live-row" class="notes-go-live-row hidden">
                   <button id="notes-go-live-btn" class="crt-action-btn is-bright" type="button">★ Launch Lost Astronaut Radio Broadcast!</button>
                 </div>
               </div>
 
-              <p id="notes-footer" class="notes-footer">No rush — take your time exploring. Dial <strong>5555</strong> on the Study phone anytime for the Hint Desk.</p>
+              <p id="notes-footer" class="notes-footer">No rush — explore at your own pace. Dial <strong>5555</strong> (Act I) or <strong>411</strong> (Acts II–III) on the phone if you ever want a nudge.</p>
             </div>
           </section>
 
@@ -475,7 +904,8 @@
                   <button type="button" data-digit="0">0</button>
                   <button type="button" id="phone-dial-btn" class="phone-call">CALL</button>
                 </div>
-                <button type="button" id="phone-hint-quick" class="phone-quick-btn">Quick Dial: 5555 (Hint Desk)</button>
+                <button type="button" id="phone-hint-quick" class="phone-quick-btn">Quick Dial: 5555 (Act I Hints)</button>
+                <button type="button" id="phone-411-quick" class="phone-quick-btn">Quick Dial: 411 (Act II/III Hints)</button>
               </div>
               <div class="phone-transcript-col">
                 <div class="phone-status-label">RECEIVER AUDIO</div>
@@ -565,6 +995,7 @@
                   <span id="synth-slot-2" class="synth-led">—</span>
                 </div>
                 <div id="synth-status" class="synth-status">PLAY 3-NOTE OVERRIDE</div>
+                <button id="synth-rec-btn" class="util-btn hidden" type="button" title="Record the override melody onto your Pocket Field Recorder cassette">● REC Melody</button>
                 <button id="synth-clear-btn" class="util-btn" type="button">Clear</button>
               </div>
               <div class="synth-keys" role="group" aria-label="8-key synthesizer keyboard">
@@ -577,7 +1008,7 @@
                 <button type="button" class="synth-key" data-note="B4" data-label="B"><span>B</span><small>J</small></button>
                 <button type="button" class="synth-key" data-note="C5" data-label="C"><span>C</span><small>K</small></button>
               </div>
-              <p class="synth-hint">Click keys or use keyboard <code>A S D F G H J K</code>. Cable runs straight behind the crooked bookshelf.</p>
+              <p class="synth-hint">Click keys or use keyboard <code>A S D F G H J K</code>. Cable runs straight behind the crooked bookshelf. <button id="synth-to-console-btn" class="dbg-btn" type="button" style="margin-left:6px;">Open Full 89.7 MHz Console →</button></p>
             </div>
           </section>
 
@@ -740,7 +1171,7 @@
               </div>
               <input id="xfm-slider" class="radio-slider" type="range" min="0" max="12" step="0.5" value="0" aria-label="Transformer voltage dial" />
               <div class="radio-scale">
-                <span>0V</span><span>3V</span><span>6V</span><span>7.5V</span><span>9V</span><span>12V</span>
+                <span>0V</span><span>3V</span><span>6V</span><span>9V</span><span>12V</span>
               </div>
               <div class="xfm-actions">
                 <button id="xfm-apply-btn" class="crt-action-btn is-bright" type="button">APPLY VOLTAGE</button>
@@ -817,9 +1248,87 @@
               <div class="dw-section-label">TOGGLE HOUSE FLAGS</div>
               <div id="dev-flags" class="dev-chip-grid"></div>
 
-              <div class="dw-section-label">SPAWN ITEM INTO POCKETS (MAX 4 · CLICK CLEAR TO EMPTY)</div>
+              <div class="dw-section-label">SPAWN ITEM INTO POCKETS (MAX 8 · CLICK CLEAR TO EMPTY)</div>
               <div id="dev-items" class="dev-chip-grid"></div>
               <p class="notes-footer">Secret drawer toggled with <strong>Ctrl+Shift+D</strong> or typing <code>iddqd</code>.</p>
+            </div>
+          </section>
+
+          <!-- 13. Step 4: 1970s Pocket Field Recorder Modal (0.5x Half-Speed Decode + Transport) -->
+          <section id="modal-recorder" class="game-modal modal-recorder hidden" aria-labelledby="modal-recorder-title">
+            <header class="modal-header">
+              <h2 id="modal-recorder-title">1970s Pocket Field Recorder · Cassette Deck</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body rec-body">
+              <div class="rec-controls-bar">
+                <span class="rec-sticky">REC = KEEP IT / 0.5x = DECODE IT</span>
+                <button id="recorder-speed-btn" class="dbg-btn" type="button">SPEED: 1.0x (NORMAL)</button>
+              </div>
+              <div id="recorder-list" class="rec-list"></div>
+              <p id="recorder-readout" class="dw-msg">Select a recorded tape to play—flip to 0.5x speed to decode fast chipmunk transmissions.</p>
+            </div>
+          </section>
+
+          <!-- 14. Step 5: Tactile 3-Pin Brass Lockpick Widget (Garage Toolbox Padlock) -->
+          <section id="modal-lockpick" class="game-modal modal-lockpick hidden" aria-labelledby="modal-lockpick-title">
+            <header class="modal-header">
+              <h2 id="modal-lockpick-title">3-Pin Brass Padlock · Garage Red Toolbox</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body lp-body">
+              <div class="lp-visual-row">
+                <div id="lockpick-pins" class="lp-pins"></div>
+                <div class="lp-core-wrap">
+                  <div id="lockpick-core" class="lp-core" title="Brass Lock Core Cylinder">
+                    <div class="lp-keyway"></div>
+                  </div>
+                  <span class="lp-core-label">CORE TENSION</span>
+                </div>
+              </div>
+              <p id="lockpick-msg" class="dw-msg"></p>
+              <button id="lockpick-bypass-btn" class="crt-action-btn is-bright hidden" type="button">Jiggle Tension Wrench Violently (Auto-Pop)</button>
+            </div>
+          </section>
+
+          <!-- 15. Step 6: Study Console FM Tuner Modal (89.7 MHz Knowledge Gate) -->
+          <section id="modal-console-tuner" class="game-modal modal-tuner hidden" aria-labelledby="modal-tuner-title">
+            <header class="modal-header">
+              <h2 id="modal-tuner-title">Study Console · FM Carrier Tuner</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body xfm-body">
+              <div class="xfm-meter-row">
+                <div class="xfm-volt-readout"><span id="console-freq-val">88.4 MHz</span></div>
+                <div id="console-freq-status" class="xfm-relay-badge">SWEEPING FM BAND...</div>
+              </div>
+              <input id="console-freq-slider" class="radio-slider" type="range" min="88.0" max="91.0" step="0.1" value="88.4" aria-label="FM broadcast frequency" />
+              <div class="radio-scale"><span>88.0</span><span>89.0</span><span>89.7</span><span>90.0</span><span>91.0</span></div>
+            </div>
+          </section>
+
+          <!-- 16. Step 6: Study Console 4 Auxiliary Override Toggles (UP/DOWN/DOWN/UP) -->
+          <section id="modal-console-toggles" class="game-modal modal-toggles hidden" aria-labelledby="modal-toggles-title">
+            <header class="modal-header">
+              <h2 id="modal-toggles-title">Study Console · 4 Auxiliary Override Toggles</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body toggles-body">
+              <div id="console-toggles-grid" class="console-toggles-grid"></div>
+              <p id="console-toggles-msg" class="dw-msg"></p>
+            </div>
+          </section>
+
+          <!-- 17. DM War Room Illuminated Voodoo Dollhouse Modal (physically changes real house rooms!) -->
+          <section id="modal-dollhouse" class="game-modal modal-dollhouse hidden" aria-labelledby="modal-dollhouse-title">
+            <header class="modal-header">
+              <h2 id="modal-dollhouse-title">Illuminated Miniature House · Voodoo Replica</h2>
+              <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </header>
+            <div class="modal-body rec-body">
+              <p class="notes-intro">Every tiny wire runs straight into the floorboards. Moving things in here seems to affect the real house downstairs...</p>
+              <div id="dollhouse-controls" class="rec-list"></div>
+              <p id="dollhouse-msg" class="dw-msg"></p>
             </div>
           </section>
         </div>
@@ -846,6 +1355,10 @@
             <button class="inv-slot is-empty" type="button" data-slot="1" aria-label="Empty inventory slot 2" disabled></button>
             <button class="inv-slot is-empty" type="button" data-slot="2" aria-label="Empty inventory slot 3" disabled></button>
             <button class="inv-slot is-empty" type="button" data-slot="3" aria-label="Empty inventory slot 4" disabled></button>
+            <button class="inv-slot is-empty" type="button" data-slot="4" aria-label="Empty inventory slot 5" disabled></button>
+            <button class="inv-slot is-empty" type="button" data-slot="5" aria-label="Empty inventory slot 6" disabled></button>
+            <button class="inv-slot is-empty" type="button" data-slot="6" aria-label="Empty inventory slot 7" disabled></button>
+            <button class="inv-slot is-empty" type="button" data-slot="7" aria-label="Empty inventory slot 8" disabled></button>
           </div>
         </div>
       </section>
@@ -889,6 +1402,8 @@
   </div>
 
   <script src="audio.js" defer></script>
+  <script src="maximal.js" defer></script>
+  <script src="maximal-widgets.js" defer></script>
   <script src="engine.js" defer></script>
 </body>
 </html>

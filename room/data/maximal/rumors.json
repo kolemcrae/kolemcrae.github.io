@@ -1,0 +1,142 @@
+{
+  "canvas": {
+    "background": "assets/rooms/rumor_wall_blank.webp",
+    "safeAreaPercent": {
+      "xMin": 14,
+      "yMin": 16,
+      "xMax": 86,
+      "yMax": 90
+    }
+  },
+  "nodes": [
+    {
+      "id": "node_study_override",
+      "title": "89.7 MHz OVERRIDE",
+      "room": "study_console",
+      "x": 22,
+      "y": 28,
+      "tilt": -3,
+      "unlockFlag": "rumorWallUnlocked",
+      "solvedFlag": "broadcastLive",
+      "summary": "Needs 3 pieces: Freq (89.7 MHz), the Study Synth 3-note chord, and the Attic 4-Toggle Pattern."
+    },
+    {
+      "id": "node_mirror_361",
+      "title": "STEAMY MIRROR: 3-6-1",
+      "room": "steamy_bathroom",
+      "x": 44,
+      "y": 25,
+      "tilt": 2,
+      "unlockFlag": "visitedBathroom",
+      "solvedFlag": "tubValveOpened",
+      "summary": "Tub valve is crusted shut. Mirror steam says 3-6-1. Needs heavy wrench from Garage."
+    },
+    {
+      "id": "node_garage_wagon",
+      "title": "DEAD WAGON (299,999 KM)",
+      "room": "garage",
+      "x": 24,
+      "y": 58,
+      "tilt": 2,
+      "unlockFlag": "visitedGarage",
+      "solvedFlag": "wagonBatteryCharged",
+      "summary": "12V charger fuse is blown. Red toolbox has a 3-pin brass padlock."
+    },
+    {
+      "id": "node_giant_shed",
+      "title": "SHRUNKEN SHED",
+      "room": "garden_shed",
+      "x": 45,
+      "y": 64,
+      "tilt": -4,
+      "unlockFlag": "visitedShed",
+      "solvedFlag": "garageToolboxUnlocked",
+      "summary": "Mouse-scale chaos. Giant silver paperclip + twine spool are absolute goldmines."
+    },
+    {
+      "id": "node_poolroom",
+      "title": "POOLROOM CAPSULE",
+      "room": "poolroom_annex",
+      "x": 64,
+      "y": 32,
+      "tilt": -2,
+      "unlockFlag": "tubValveOpened",
+      "solvedFlag": "capsuleRetrieved",
+      "summary": "Brass capsule floating out of reach. Needs a makeshift grappling rig (suction + long cord)."
+    },
+    {
+      "id": "node_dm_room",
+      "title": "DM WAR ROOM & DOLLHOUSE",
+      "room": "dm_war_room",
+      "x": 76,
+      "y": 56,
+      "tilt": 3,
+      "unlockFlag": "capsuleRetrieved",
+      "solvedFlag": "dollhouseSolved",
+      "summary": "Slide projector needs red-tinted slide. Emergency scotch hidden behind DM screen."
+    },
+    {
+      "id": "node_storm_attic",
+      "title": "PROJECT: COZY STORM",
+      "room": "storm_engine_attic",
+      "x": 62,
+      "y": 78,
+      "tilt": -1,
+      "unlockFlag": "dollhouseSolved",
+      "solvedFlag": "stormRestarted",
+      "summary": "Weather is fake! Clean the oxidized 1978 tape heads, transport the Study synth chord upstairs, and check the Attic wall blueprint for the 4-toggle pattern."
+    }
+  ],
+  "links": [
+    {
+      "from": "node_garage_wagon",
+      "to": "node_giant_shed",
+      "label": "Fuse + Paperclip",
+      "unlockFlag": "visitedShed"
+    },
+    {
+      "from": "node_garage_wagon",
+      "to": "node_mirror_361",
+      "label": "Pipe Wrench -> Valve",
+      "unlockFlag": "visitedBathroom"
+    },
+    {
+      "from": "node_mirror_361",
+      "to": "node_poolroom",
+      "label": "Linen Hatch",
+      "unlockFlag": "tubValveOpened"
+    },
+    {
+      "from": "node_giant_shed",
+      "to": "node_poolroom",
+      "label": "Plunger + Twine",
+      "unlockFlag": "visitedShed"
+    },
+    {
+      "from": "node_poolroom",
+      "to": "node_dm_room",
+      "label": "Red-Filter Slide",
+      "unlockFlag": "capsuleRetrieved"
+    },
+    {
+      "from": "node_dm_room",
+      "to": "node_storm_attic",
+      "label": "Loch Static 18 Swab",
+      "unlockFlag": "dollhouseSolved"
+    },
+    {
+      "from": "node_storm_attic",
+      "to": "node_study_override",
+      "label": "UP/DOWN/DOWN/UP",
+      "unlockFlag": "visitedAttic"
+    }
+  ],
+  "interactionSpec": {
+    "nodeStates": {
+      "mystery": "Dark index card with big orange '?' for teased, unvisited locations.",
+      "active": "Tilted Polaroid with bright orange '?' tab; clicking flips up a 2-line deadpan clue summary.",
+      "solved": "Green pushpin and 'OFF DUTY' stamp; clears orange tab so players never waste time backtracking."
+    },
+    "yarnRendering": "Dynamic SVG red lines (#d93829) drawn behind Polaroid divs between node centers with a crisp pushpin 'thunk' SFX when a cross-room link unlocks."
+  }
+}

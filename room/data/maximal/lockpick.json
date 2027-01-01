@@ -1,0 +1,40 @@
+{
+  "widgetId": "garage_toolbox_padlock",
+  "room": "garage",
+  "hotspot": "red_toolbox",
+  "requiredItems": [
+    "giant_paperclip",
+    "flathead_screwdriver"
+  ],
+  "pins": [
+    {
+      "index": 1,
+      "bindingOrder": 2,
+      "shearLineY": 0.62,
+      "tolerance": 0.08,
+      "isSpool": false
+    },
+    {
+      "index": 2,
+      "bindingOrder": 1,
+      "shearLineY": 0.74,
+      "tolerance": 0.07,
+      "isSpool": true,
+      "falseSetAngleDeg": 8
+    },
+    {
+      "index": 3,
+      "bindingOrder": 3,
+      "shearLineY": 0.55,
+      "tolerance": 0.08,
+      "isSpool": false
+    }
+  ],
+  "audioCues": {
+    "bindingClick": "sharp_brass_click",
+    "falseSet": "core_turn_thunk",
+    "overshoot": "spring_reset_snap",
+    "unlocked": "shackle_pop_victory"
+  },
+  "accessibilityBypass": "After 3 failed resets, offer a deadpan 'Jiggle Tension Wrench Violently' auto-pop button so non-lockpickers never stall."
+}

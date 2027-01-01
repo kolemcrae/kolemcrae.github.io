@@ -1,0 +1,129 @@
+{
+  "style": {
+    "heightPx": 28,
+    "background": "#11111b",
+    "accentAmber": "#f9e2af",
+    "accentCyan": "#89dceb",
+    "alertRed": "#f38ba8",
+    "font": "monospace",
+    "autoHideInChillMode": true
+  },
+  "interrupts": {
+    "fairy_lights_placed": {
+      "severity": "cozy",
+      "durationSec": 8,
+      "text": "BUNK UPGRADE: FAIRY LIGHTS ONLINE // SPIDER POPULATION REDUCED BY 90%"
+    },
+    "field_recorder_found": {
+      "severity": "info",
+      "durationSec": 8,
+      "text": "GEAR ACQUIRED: 1970s POCKET FIELD RECORDER // WATCH THE VU NEEDLE FOR RECORDABLE LOOPS"
+    },
+    "captain_duck_retired": {
+      "severity": "cozy",
+      "durationSec": 8,
+      "text": "POLAROID LOGGED: CAPTAIN DUCK OFFICIALLY OFF DUTY // RETIRED TO PORTHOLE BUNK"
+    },
+    "model_wagon_retired": {
+      "severity": "cozy",
+      "durationSec": 8,
+      "text": "POLAROID LOGGED: 299,999 KM WAGON RETIRED TO BUNK SHELF // ZERO MAINTENANCE"
+    },
+    "blue_sky_triggered": {
+      "severity": "alert",
+      "durationSec": 12,
+      "text": "[CRITICAL ALERT] UNAUTHORIZED TUESDAY SUNSHINE DETECTED // BIRDS CHIRPING: UNACCEPTABLE // RESTART STORM IMMEDIATELY"
+    },
+    "tape_heads_cleaned": {
+      "severity": "cozy",
+      "durationSec": 9,
+      "text": "TAPE HEADS CLEANED WITH 18-YR SINGLE MALT // SIGNAL WARMTH: +40% // SCOTLAND DISAPPROVES"
+    },
+    "storm_restarted": {
+      "severity": "info",
+      "durationSec": 9,
+      "text": "PROJECT COZY STORM: NOMINAL // UNAPPROVED SUNSHINE TERMINATED // RETURN TO STUDY CONSOLE"
+    },
+    "any_percent_clear": {
+      "severity": "alert",
+      "durationSec": 12,
+      "text": "89.7 MHz LOCKED // ATTIC VISITED: FALSE // LINEN CLOSET: UNOPENED // HONESTLY? RUDE."
+    }
+  },
+  "ambientByCondition": [
+    {
+      "condition": "currentAct == 1 && !broadcastLive",
+      "lines": [
+        "89.7 MHz // CARRIER: DEAD AIR // HOUSE LOCKS REMAINING: CHECK STUDY",
+        "BASEMENT DUMBWAITER STATUS: MILDLY HAUNTED",
+        "REMINDER: DO NOT LEAN ON THE CROOKED BOOKSHELF"
+      ]
+    },
+    {
+      "condition": "currentAct == 2 && activeRoom != 'garden_shed'",
+      "lines": [
+        "SIGNAL DRIFT: CRITICAL // GARAGE WAGON: 299,999 KM (DO NOT BREATHE ON IT)",
+        "2F BATHROOM HUMIDITY: 412% // PLUMBING CODE VIOLATIONS: YES",
+        "TIP: CHECK THE BUNK RUMOR WALL WHEN FLOORPLAN RAM EXCEEDS 80%"
+      ]
+    },
+    {
+      "condition": "activeRoom == 'poolroom_annex'",
+      "lines": [
+        "SUBTERRANEAN ANNEX // WATER SLIDE PERMIT: MISSING // BALL PIT SANITATION: DO NOT ASK",
+        "OVERHEAD CRAWL TUBES // HEIGHT LIMIT: 48 INCHES MAX // ECHO REVERB: INFINITE"
+      ]
+    },
+    {
+      "condition": "activeRoom == 'garden_shed'",
+      "lines": [
+        "SCALE ANOMALY: CARETAKER HEIGHT ~7.6 CM // WATERING CAN THREAT LEVEL: HIGH",
+        "MIND THE DANDELION // DO NOT CLIMB THE CORKSCREW"
+      ]
+    },
+    {
+      "condition": "blueSkySabotage == true",
+      "lines": [
+        "[ALERT] UNAPPROVED SUNSHINE DETECTED // COZY INTEGRITY: 11%",
+        "OUTSIDE TEMPERATURE: PLEASANT (DISGUSTING) // FIX ATTIC WEATHER RIG NOW"
+      ]
+    },
+    {
+      "condition": "broadcastLive == true && !anyPercentSpeedrun",
+      "lines": [
+        "\u25cf ON AIR: 89.7 MHz LOST ASTRONAUT RADIO // STORM: ARTIFICIAL (NOMINAL)",
+        "SHIFT COMPLETE // PERMISSION GRANTED TO POUR TWO FINGERS OF LOCH STATIC 18"
+      ]
+    }
+  ],
+  "stealthIdleNudges": {
+    "idleThresholdSeconds": 240,
+    "rules": [
+      {
+        "ifFlagFalse": "wagonBatteryCharged",
+        "ifFlagTrue": "visitedGarage",
+        "text": "MAINTENANCE MEMO: GARAGE CHARGER FUSE STILL BLOWN \u2014 CHECK SHED FOR HEAVY STEEL WIRE"
+      },
+      {
+        "ifFlagFalse": "tubValveOpened",
+        "ifFlagTrue": "visitedBathroom",
+        "text": "MAINTENANCE MEMO: 2F TUB VALVE STILL SEIZED \u2014 HEAVY WRENCH LAST SEEN ON GARAGE PEGBOARD"
+      },
+      {
+        "ifFlagFalse": "capsuleRetrieved",
+        "ifFlagTrue": "tubValveOpened",
+        "text": "MAINTENANCE MEMO: POOLROOM CAPSULE STILL FLOATING \u2014 NEEDS SUCTION + TWINE"
+      },
+      {
+        "ifFlagFalse": "redSlideProjected",
+        "ifFlagTrue": "capsuleRetrieved",
+        "text": "MAINTENANCE MEMO: BLANK 35MM SLIDE NEEDS CRIMSON DYE BEFORE PROJECTOR USE"
+      },
+      {
+        "ifFlagFalse": "tapeHeadsCleaned",
+        "ifFlagTrue": "visitedAttic",
+        "text": "MAINTENANCE MEMO: ATTIC TAPE HEADS OXIDIZED \u2014 HIGH-PROOF ALCOHOL SPOTTED BEHIND DM SCREEN"
+      }
+    ]
+  }
+}

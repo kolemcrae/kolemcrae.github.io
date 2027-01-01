@@ -1,0 +1,85 @@
+{
+  "polaroidTelegraph": {
+    "displayDurationMs": 3200,
+    "sfx": "camera_click_whirrr",
+    "jingle": "cozy_harmonica_sting",
+    "shrinkTarget": "top_right_bunk_shortcut_icon"
+  },
+  "cozyUpgrades": [
+    {
+      "id": "fairy_lights",
+      "name": "Warm String Fairy Lights",
+      "foundIn": "study",
+      "cozyPoints": 2,
+      "swapsBackgroundToUpgraded": true,
+      "polaroidCaption": "String Lights: 90% Fewer Spiders!",
+      "narratorLine": "Upgraded from 'haunted submarine' to 'cozy treehouse.' Officially down to 10% haunted."
+    },
+    {
+      "id": "patchwork_quilt",
+      "name": "Handmade Patchwork Quilt",
+      "foundIn": "living_room",
+      "cozyPoints": 2,
+      "polaroidCaption": "Bedding Upgraded!",
+      "narratorLine": "Goodbye, 1986 damp drywall smell. Hello, dangerously high nap probability."
+    },
+    {
+      "id": "cozy_clip_lamp",
+      "name": "Clip-On Reading Lamp",
+      "foundIn": "garage",
+      "cozyPoints": 1,
+      "polaroidCaption": "Warm Amber Lamp Installed!",
+      "narratorLine": "Perfect tungsten glow for reading suspicious weather blueprints at 2 AM."
+    }
+  ],
+  "retiredTrophies": [
+    {
+      "id": "scruffy",
+      "name": "Scruffy the Bear",
+      "trigger": "act1_scruffy_saved",
+      "polaroidCaption": "Scruffy: Safe & Dry!",
+      "narratorLine": "Back where he belongs. No more damp floors for Scruffy."
+    },
+    {
+      "id": "captain_duck",
+      "name": "Captain Duck",
+      "trigger": "tubValveOpened",
+      "polaroidCaption": "Captain Duck: Officially Off Duty!",
+      "narratorLine": "That duck has seen enough action. He's officially retired to the bubble rim."
+    },
+    {
+      "id": "model_wagon",
+      "name": "299,999 km Model Wagon",
+      "trigger": "wagonBatteryCharged",
+      "polaroidCaption": "299,999 km: Retired to Shelf!",
+      "narratorLine": "Odometer frozen forever on the shelf. Zero maintenance required."
+    },
+    {
+      "id": "red_multitool",
+      "name": "Oversized Multi-Tool",
+      "trigger": "shed_escaped_with_clip",
+      "polaroidCaption": "Multi-Tool: Retired From Heavy Duty!",
+      "narratorLine": "At mouse-scale, that thing was a municipal hazard. Looks great beside the mug."
+    },
+    {
+      "id": "loch_static_18",
+      "name": "Loch Static 18 & Tumbler",
+      "trigger": "tapeHeadsCleaned",
+      "polaroidCaption": "Loch Static 18: Earned Its Pour!",
+      "narratorLine": "Pour two fingers neat. You just used top-shelf single malt to fix a 1978 tape deck."
+    }
+  ],
+  "onboardingLoop": {
+    "strategy": "3-beat zero-modal LucasArts onboarding",
+    "beat1": "Aggressive empty-slot signposting on bare ceiling hooks, damp mattress, and empty lower scotch cubby.",
+    "beat2": "Place Fairy Lights freebie five feet away in the Study tagged as non-puzzle cozy gear.",
+    "beat3": "Hanging Fairy Lights instantly flips warm amber lighting on, clears cobwebs, fires cozy chime + Polaroid telegraph, and swaps derelict -> cozy plate."
+  },
+  "chillMode": {
+    "triggerHotspot": "porthole_window_cozy",
+    "hidesAdventureUI": true,
+    "hidesTelemetryTicker": true,
+    "slidesUpFourTrackMixer": true,
+    "blueSkyTwistBehavior": "During Act III blueSkySabotage, resting at the porthole flashbangs the player with blinding cheerful Tuesday sunshine and loud robins until stormRestarted is true."
+  }
+}

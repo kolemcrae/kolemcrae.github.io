@@ -82,6 +82,10 @@ body {
   gap: 8px;
 }
 
+body.is-widescreen-16x9 .game-cabinet {
+  max-width: min(1240px, calc((100dvh - 188px) * 16 / 9));
+}
+
 body.is-debug .game-cabinet {
   max-width: min(1344px, calc((100dvh - 156px) * 1344 / 756));
 }
@@ -178,10 +182,180 @@ body.is-debug .game-cabinet {
   container-type: inline-size;
   background: var(--scumm-outer);
   border: 2px solid #262936;
-  border-radius: 6px;
+  border-radius: 0;
   overflow: hidden;
   box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04);
   user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Top-Pinned 28px Station Telemetry LED Ticker (0px square corners, Crust)
+   -------------------------------------------------------------------------- */
+.led-ticker {
+  height: 28px;
+  background: #11111b;
+  border-bottom: 1px solid #313244;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: #f9e2af;
+  position: relative;
+  transition: height 0.25s ease, opacity 0.25s ease, border-color 0.2s ease;
+}
+
+.led-ticker.is-hidden-chill {
+  height: 0;
+  opacity: 0;
+  border-bottom-width: 0;
+}
+
+.led-ticker-tag {
+  flex: 0 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  background: #181825;
+  border-right: 1px solid #313244;
+  color: #89dceb;
+  font-weight: 800;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.led-ticker.is-alert {
+  border-bottom-color: #f38ba8;
+  color: #f38ba8;
+}
+
+.led-ticker.is-alert .led-ticker-tag {
+  background: rgba(243, 139, 168, 0.18);
+  color: #f38ba8;
+  border-right-color: #f38ba8;
+}
+
+.led-ticker.is-cozy {
+  border-bottom-color: #a6e3a1;
+  color: #a6e3a1;
+}
+
+.led-ticker.is-cozy .led-ticker-tag {
+  background: rgba(166, 227, 161, 0.16);
+  color: #a6e3a1;
+  border-right-color: #a6e3a1;
+}
+
+.led-ticker.is-info {
+  border-bottom-color: #89dceb;
+  color: #89dceb;
+}
+
+.led-ticker.is-memo {
+  border-bottom-color: #f9e2af;
+  color: #f9e2af;
+}
+
+.led-ticker-track {
+  flex: 1 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.led-ticker-text {
+  display: inline-block;
+  padding-left: 100%;
+  white-space: nowrap;
+  animation: led-marquee 26s linear infinite;
+}
+
+.led-ticker.is-interrupt .led-ticker-text {
+  animation: led-marquee 14s linear infinite;
+  font-weight: 700;
+}
+
+@keyframes led-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Caretaker's Polaroid 3.2s Non-Blocking Retirement Snapshot */
+.polaroid-overlay {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 16;
+  pointer-events: none;
+  transform-origin: top right;
+}
+
+.polaroid-card {
+  width: clamp(148px, 14cqw, 194px);
+  background: #f5f0e2;
+  padding: 9px 9px 14px;
+  border: 2px solid #181825;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
+  transform: rotate(3deg);
+}
+
+.polaroid-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at 50% 42%, #3a3026 0%, #1c1714 100%);
+  border: 1px solid #2b2622;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.polaroid-photo svg {
+  width: 68%;
+  height: 68%;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+}
+
+.polaroid-caption {
+  color: #1e1b18;
+  font-family: "Trebuchet MS", "Comic Sans MS", cursive, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.polaroid-overlay.is-entering {
+  animation: polaroid-pop-in 0.42s cubic-bezier(0.22, 1.32, 0.36, 1) forwards;
+}
+
+.polaroid-overlay.is-shrinking {
+  animation: polaroid-fly-bunk 0.48s ease-in forwards;
+}
+
+@keyframes polaroid-pop-in {
+  0% { opacity: 0; transform: translate(36px, -24px) scale(0.55) rotate(12deg); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+}
+
+@keyframes polaroid-fly-bunk {
+  0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(42px, -58px) scale(0.14) rotate(-8deg); }
+}
+
+/* Drag-and-Drop highlight for SCUMM inventory combining */
+.inv-slot.is-drag-over {
+  border-color: var(--accent-green) !important;
+  background: rgba(166, 227, 161, 0.22) !important;
+  transform: scale(1.06);
 }
 
 .game-frame.is-shaking {
@@ -206,6 +380,54 @@ body.is-debug .game-cabinet {
   background: #0d0e15;
   overflow: hidden;
   cursor: crosshair;
+  transition: filter 0.65s ease;
+}
+
+.stage-viewport.is-widescreen-16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+/* Corner Exit Pills for ALL 15 Rooms */
+.maximal-exits {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 9;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.maximal-exit-btn {
+  pointer-events: auto;
+  appearance: none;
+  background: rgba(17, 17, 27, 0.88);
+  color: var(--accent-yellow);
+  border: 1px solid rgba(249, 226, 175, 0.5);
+  border-radius: 0;
+  padding: 5px 11px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.65rem, 1.05cqw, 0.8rem);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.maximal-exit-btn:hover {
+  background: #222334;
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+.maximal-exit-btn.is-locked {
+  color: var(--text-sub);
+  border-color: rgba(166, 173, 200, 0.25);
+  opacity: 0.72;
 }
 
 .room-bg {
@@ -216,6 +438,31 @@ body.is-debug .game-cabinet {
   display: block;
   object-fit: fill;
   pointer-events: none;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: var(--chill-origin, 50.1% 39%);
+}
+
+.porthole-rain-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: var(--chill-origin, 50.1% 39%);
+}
+
+#bunk-trophy-svg {
+  z-index: 3;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: var(--chill-origin, 50.1% 39%);
+}
+
+.game-frame.is-chill-mode .room-bg,
+.game-frame.is-chill-mode .porthole-rain-canvas,
+.game-frame.is-chill-mode #bunk-trophy-svg {
+  transform: scale(1.82);
 }
 
 .room-bg.is-pixel-art {
@@ -485,6 +732,15 @@ body.is-debug .game-cabinet {
   }
 }
 
+.fx-living-voodoo {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 18%, rgba(203, 166, 247, 0.34) 0%, rgba(137, 180, 250, 0.16) 45%, rgba(45, 18, 72, 0.24) 100%);
+  mix-blend-mode: screen;
+}
+
 .fx-basement-dark {
   position: absolute;
   inset: 0;
@@ -691,19 +947,43 @@ body.is-debug .game-cabinet {
   width: 100%;
   height: 100%;
   display: block;
-  z-index: 3;
+  z-index: 7;
 }
 
 .hotspot-poly {
   fill: transparent;
   stroke: transparent;
   stroke-width: 2;
+  vector-effect: non-scaling-stroke;
   cursor: pointer;
   transition: fill 0.1s ease, stroke 0.1s ease;
 }
 
 .hotspot-poly:hover {
-  fill: rgba(255, 232, 158, 0.07);
+  fill: rgba(249, 226, 175, 0.14);
+  stroke: rgba(249, 226, 175, 0.45);
+}
+
+.hotspot-poly.is-bunk-keepsake:hover {
+  fill: rgba(249, 226, 175, 0.22);
+  stroke: #f9e2af;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+}
+
+.inv-slot.is-bunk-item {
+  border-color: rgba(249, 226, 175, 0.55);
+}
+
+.inv-bunk-star {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 0.65rem;
+  line-height: 1;
+  color: #f9e2af;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
 }
 
 /* Debug Overlay Styling (?debug=1) */
@@ -2314,19 +2594,19 @@ body.is-debug .game-cabinet {
     0 0 0 1px rgba(255, 232, 158, 0.35);
 }
 
-/* 4 Recessed Inventory Slots (Right Side, matching mockup's 4 dark squares) */
+/* 8 Compact Recessed Inventory Slots (Right Side) */
 .inventory-strip {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(8px, 1.4cqw, 18px);
-  margin-right: clamp(0px, 6cqw, 105px);
+  grid-template-columns: repeat(8, 1fr);
+  gap: clamp(4px, 0.7cqw, 10px);
+  margin-right: clamp(0px, 1.2cqw, 20px);
 }
 
 .inv-slot {
   position: relative;
   appearance: none;
-  width: clamp(50px, 5.85cqw, 78px);
-  height: clamp(50px, 5.85cqw, 78px);
+  width: clamp(42px, 5.1cqw, 68px);
+  height: clamp(46px, 5.4cqw, 72px);
   background: var(--scumm-slot-bg);
   border: 2px solid var(--scumm-slot-lo);
   border-radius: 2px;
@@ -2555,6 +2835,602 @@ body.is-debug .game-cabinet {
   opacity: 0.85;
 }
 
+/* Act III "Blue Sky" Sabotage Lighting Swap (clean warm daylight lift — zero hue-shift artifacts!) */
+.game-frame.blue-sky-sabotage .stage-viewport {
+  filter: brightness(1.07) saturate(1.08);
+}
+
+.game-frame.blue-sky-sabotage .stage-viewport::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 65% 12%, rgba(255, 244, 184, 0.16) 0%, rgba(125, 211, 252, 0.06) 48%, transparent 82%);
+}
+
+.fx-blue-sky-badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 15;
+  pointer-events: none;
+  padding: 4px 10px;
+  background: rgba(17, 17, 27, 0.92);
+  border: 1px solid #f9e2af;
+  border-radius: 0;
+  color: #f9e2af;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Top-bar Persistent Act Badge */
+.act-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border: 1px solid #89b4fa;
+  border-radius: 0;
+  background: rgba(137, 180, 250, 0.16);
+  color: #89b4fa;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.act-pill.act-2 {
+  border-color: #94e2d5;
+  background: rgba(148, 226, 213, 0.16);
+  color: #94e2d5;
+}
+
+.act-pill.act-3 {
+  border-color: #f9e2af;
+  background: rgba(249, 226, 175, 0.18);
+  color: #f9e2af;
+}
+
+/* Full-Stage 1993 LucasArts Act Title Card Interstitial */
+.act-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 48;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at center, #181828 0%, #11111b 75%, #090910 100%);
+  cursor: pointer;
+  animation: act-card-in 0.35s ease-out;
+}
+
+@keyframes act-card-in {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.act-card-frame {
+  width: min(640px, 92%);
+  padding: 28px 34px;
+  border: 2px solid #89b4fa;
+  outline: 1px solid rgba(137, 180, 250, 0.35);
+  outline-offset: 6px;
+  background: rgba(17, 17, 27, 0.94);
+  text-align: center;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.8);
+}
+
+.act-card-overlay.is-act-2 .act-card-frame {
+  border-color: #94e2d5;
+  outline-color: rgba(148, 226, 213, 0.35);
+}
+
+.act-card-overlay.is-act-3 .act-card-frame {
+  border-color: #f9e2af;
+  outline-color: rgba(249, 226, 175, 0.4);
+}
+
+.act-card-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #a6adc8;
+  margin-bottom: 10px;
+}
+
+.act-card-num {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.28em;
+  color: #89b4fa;
+  margin-bottom: 6px;
+}
+
+.act-card-overlay.is-act-2 .act-card-num { color: #94e2d5; }
+.act-card-overlay.is-act-3 .act-card-num { color: #f9e2af; }
+
+.act-card-title {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: clamp(1.65rem, 3.8vw, 2.55rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #cdd6f4;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.75);
+}
+
+.act-card-sub {
+  margin: 0 auto 20px;
+  max-width: 52ch;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: #bac2de;
+}
+
+.act-card-prompt {
+  display: inline-block;
+  padding: 5px 14px;
+  border: 1px solid #585b70;
+  color: #f9e2af;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: new-room-pulse 1.6s ease-in-out infinite;
+}
+
+/* Unmissable New-Room Pulsing Wayfinding (Exit Pills, Top Map Button, Map Rows) */
+@keyframes new-room-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(249, 226, 175, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(249, 226, 175, 0.14), 0 0 16px rgba(249, 226, 175, 0.55); }
+}
+
+.maximal-exit-btn.is-new-room-exit {
+  border-color: #f9e2af !important;
+  background: rgba(30, 26, 18, 0.96) !important;
+  color: #f9e2af !important;
+  animation: new-room-pulse 1.4s ease-in-out infinite;
+}
+
+.util-btn.has-new-room {
+  border-color: #f9e2af !important;
+  color: #f9e2af !important;
+  background: rgba(249, 226, 175, 0.15) !important;
+  animation: new-room-pulse 1.5s ease-in-out infinite;
+}
+
+.map-room-btn.is-new-room {
+  border-color: #f9e2af !important;
+  background: rgba(249, 226, 175, 0.12) !important;
+  box-shadow: 0 0 12px rgba(249, 226, 175, 0.25);
+}
+
+.map-room-btn.is-new-room .map-room-meta {
+  color: #f9e2af !important;
+  font-weight: 900;
+}
+
+.map-room-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+}
+
+.map-room-route {
+  font-size: 0.72rem;
+  color: #9399b2;
+  font-weight: 500;
+}
+
+.map-room-btn.is-new-room .map-room-route {
+  color: #f5e0dc;
+}
+
+/* Pulsing Red REC LED on Pocket Field Recorder */
+@keyframes rec-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.rec-led-blink {
+  animation: rec-blink 1.2s ease-in-out infinite;
+}
+
+/* Chill Mode: hide adventure SCUMM chrome cleanly while keeping Bunk porthole full-view */
+.game-frame.is-chill-mode .scumm-panel,
+.game-frame.is-chill-mode .maximal-exits,
+.game-frame.is-chill-mode .dialogue-box {
+  display: none !important;
+}
+
+/* Step 4: Analog Cursor VU Meter */
+.vu-cursor {
+  position: absolute;
+  z-index: 19;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  background: rgba(17, 17, 27, 0.92);
+  border: 1px solid #585b70;
+  color: #a6adc8;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+}
+
+.vu-cursor .vu-needle {
+  display: inline-block;
+  width: 24px;
+  height: 7px;
+  background: linear-gradient(90deg, #a6e3a1 0%, #f9e2af 65%, #f38ba8 100%);
+  transform-origin: left center;
+  transform: scaleX(0.18);
+  transition: transform 0.12s ease;
+}
+
+.vu-cursor.is-hot {
+  border-color: #f38ba8;
+  color: #f38ba8;
+}
+
+.vu-cursor.is-hot .vu-needle {
+  animation: vu-bounce 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes vu-bounce {
+  0% { transform: scaleX(0.45); }
+  100% { transform: scaleX(1); }
+}
+
+/* Step 4: Porthole Bunk Chill Mode 4-Track Mixer Bar */
+.chill-bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 17;
+  background: rgba(17, 17, 27, 0.92);
+  border: 1px solid var(--accent-yellow);
+  padding: 10px 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+}
+
+.chill-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.chill-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--accent-yellow);
+  letter-spacing: 0.04em;
+}
+
+.chill-faders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.chill-fader {
+  flex: 1 1 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-main);
+}
+
+.chill-fader.is-locked {
+  opacity: 0.42;
+}
+
+.chill-fader input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-blue);
+}
+
+/* Step 5: Dynamic SVG Red-Yarn Rumor Wall */
+.rumor-wall-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+}
+
+.rumor-yarn-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
+}
+
+.rumor-node {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+  pointer-events: auto;
+  width: clamp(92px, 11.5cqw, 150px);
+  padding: 12px 7px 9px;
+  border: 2px solid #181825;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.rumor-node:hover {
+  transform: translate(-50%, -50%) rotate(0deg) scale(1.07);
+  z-index: 3;
+}
+
+.rumor-node.is-mystery {
+  background: #222434;
+  color: #fab387;
+}
+
+.rumor-node.is-active,
+.rumor-node.is-solved {
+  background: #f5efe0;
+  color: #181825;
+}
+
+.rumor-pin {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fab387;
+  border: 1.5px solid #181825;
+}
+
+.rumor-pin.is-red { background: #d93829; }
+.rumor-pin.is-green { background: #40a02b; }
+
+.rumor-q {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #fab387;
+}
+
+.rumor-tab {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  background: #fe640b;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border: 1.5px solid #181825;
+}
+
+.rumor-stamp {
+  font-size: 0.62rem;
+  font-weight: 900;
+  color: #c92a2a;
+  border: 1.5px solid #c92a2a;
+  padding: 0 4px;
+  transform: rotate(-6deg);
+}
+
+.rumor-title {
+  font-size: clamp(0.54rem, 0.85cqw, 0.7rem);
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Step 4 & 5 Modals: Field Recorder, 3-Pin Brass Lockpick & Console Toggles */
+.rec-body,
+.lp-body,
+.toggles-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rec-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rec-sticky {
+  background: #f9e2af;
+  color: #181825;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border: 1px solid #181825;
+}
+
+.rec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.rec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #141622;
+  border: 1px solid #313244;
+  padding: 7px 10px;
+}
+
+.rec-row.is-locked { opacity: 0.48; }
+
+.rec-info {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.rec-info span {
+  font-size: 0.66rem;
+  color: var(--text-sub);
+}
+
+.lp-visual-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 16px;
+  background: #131520;
+  border: 1px solid #313244;
+  padding: 14px;
+}
+
+.lp-pins {
+  display: flex;
+  gap: 16px;
+}
+
+.lp-pin-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.lp-chamber {
+  position: relative;
+  width: 34px;
+  height: 112px;
+  background: #24273a;
+  border: 2px solid #8a6d3b;
+  overflow: hidden;
+}
+
+.lp-shear-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #a6e3a1;
+  opacity: 0.75;
+}
+
+.lp-pin-brass {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  height: 24px;
+  background: linear-gradient(180deg, #f9e2af, #c8963e);
+  border: 1.5px solid #181825;
+  transition: bottom 0.14s ease;
+}
+
+.lp-pin-col.is-set .lp-pin-brass {
+  background: linear-gradient(180deg, #a6e3a1, #40a02b);
+}
+
+.lp-pin-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent-yellow);
+}
+
+.lp-core-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.lp-core {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5cb5c, #8a6d3b);
+  border: 3px solid #181825;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.lp-keyway {
+  width: 10px;
+  height: 40px;
+  background: #11111b;
+}
+
+.lp-core-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-sub);
+}
+
+.console-toggles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.toggle-switch-btn {
+  appearance: none;
+  background: #1e2030;
+  border: 2px solid #585b70;
+  color: var(--text-main);
+  padding: 14px 8px;
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.toggle-switch-btn.is-up {
+  background: rgba(166, 227, 161, 0.16);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+.toggle-switch-btn .ts-pos {
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
 /* Secret Dev / Teleport Drawer */
 .modal-dev {
   width: min(640px, 95%);
@@ -2636,6 +3512,7 @@ body.is-debug .game-cabinet {
   }
 
   .inventory-strip {
+    grid-template-columns: repeat(4, 1fr);
     margin-right: 0;
     justify-items: center;
   }

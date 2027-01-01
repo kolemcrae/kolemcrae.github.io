@@ -1,0 +1,76 @@
+{
+  "hardwareSpec": {
+    "name": "1970s Pocket Field Recorder",
+    "foundIn": "study",
+    "stickyNote": "REC = KEEP IT / 0.5x = DECODE IT",
+    "webAudioHalfSpeed": {
+      "playbackRate": 0.5,
+      "preservesPitch": false,
+      "wowFlutterDepth": 0.008
+    },
+    "cursorVuMeter": true
+  },
+  "cozyStems": [
+    {
+      "id": "solarium_rain",
+      "label": "Solarium Rain on Glass",
+      "room": "solarium",
+      "category": "cozy"
+    },
+    {
+      "id": "kitchen_kettle",
+      "label": "Kettle Whistle & Wood Stove",
+      "room": "kitchen",
+      "category": "cozy"
+    },
+    {
+      "id": "poolroom_echo_water",
+      "label": "Poolroom Water Slide & Subterranean Ripples",
+      "room": "poolroom_annex",
+      "category": "cozy"
+    },
+    {
+      "id": "study_tube_hum",
+      "label": "Study Tube Amp & Vinyl Crackle",
+      "room": "study_console",
+      "category": "cozy"
+    },
+    {
+      "id": "attic_sheet_thunder",
+      "label": "Attic Sheet-Metal Thunder",
+      "room": "storm_engine_attic",
+      "category": "cozy"
+    }
+  ],
+  "puzzleStems": [
+    {
+      "id": "shift_log_chipmunk",
+      "label": "SHIFT LOG (DO NOT LOSE)",
+      "room": "study",
+      "requiresHalfSpeed": true,
+      "decodedHint": "Act I Safe Puzzle Rep #2: reveals combination for the crooked bookshelf latch."
+    },
+    {
+      "id": "hotline_897_fast_tape",
+      "label": "EXT 8-9-7 PHANTOM CARRIER",
+      "room": "study_console",
+      "requiresHalfSpeed": true,
+      "decodedHint": "Confirms C-E-G chord and hints at Loch Static 18 behind the DM screen."
+    },
+    {
+      "id": "study_ceg_chord",
+      "label": "STUDY SYNTH: C-E-G RESONANCE",
+      "room": "study_console",
+      "usedInRoom": "storm_engine_attic",
+      "targetHotspot": "attic_broadcast_mic"
+    },
+    {
+      "id": "unauthorized_robins",
+      "label": "TRACK 04: UNAUTHORIZED ROBINS (DELETE IMMEDIATELY)",
+      "room": "porthole_bunk",
+      "onlyDuringFlag": "blueSkySabotage",
+      "category": "gag",
+      "playNearScruffyLine": "Scruffy stares at you in silent betrayal. Turn those cheerful birds off immediately."
+    }
+  ]
+}

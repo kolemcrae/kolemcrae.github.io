@@ -1,0 +1,1091 @@
+{
+  "meta": {
+    "title": "Lost Astronaut Radio: 89.7 MHz (Maximilkious Director's Cut)",
+    "version": "3.0.0-maximal",
+    "saveSchemaVersion": 3,
+    "viewportAspect": "16:9",
+    "coordinateSystem": "percentage_0_to_100",
+    "acts": [
+      {
+        "id": 1,
+        "title": "ACT I: DEAD AIR",
+        "subtitle": "Get your bearings, thaw the bunk, and crack the 3 house locks.",
+        "rooms": [
+          "study",
+          "study_console",
+          "porthole_bunk",
+          "solarium",
+          "living_room",
+          "kitchen",
+          "pirate_pod"
+        ]
+      },
+      {
+        "id": 2,
+        "title": "ACT II: OFF THE FLOORPLAN",
+        "subtitle": "Breach the Linen Closet. Connect wings, shrink down, and improvise hardware crimes.",
+        "rooms": [
+          "garage",
+          "steamy_bathroom",
+          "poolroom_annex",
+          "garden_shed"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "ACT III: EYE OF THE STORM",
+        "subtitle": "Crack the dollhouse, survive unauthorized sunshine, and put 89.7 MHz back on the air.",
+        "rooms": [
+          "dm_war_room",
+          "storm_engine_attic"
+        ]
+      }
+    ],
+    "estimatedPlaytime": {
+      "blindMinutes": "45-75",
+      "anyPercentSeconds": 45
+    }
+  },
+  "initialFlags": {
+    "currentAct": 1,
+    "stormActive": true,
+    "blueSkySabotage": false,
+    "bunkDiscovered": false,
+    "bunkCozyLevel": 0,
+    "rumorWallUnlocked": false,
+    "fieldRecorderOwned": false,
+    "act1LocksCleared": false,
+    "linenClosetBreached": false,
+    "garageToolboxUnlocked": false,
+    "wagonBatteryCharged": false,
+    "tubValveOpened": false,
+    "capsuleRetrieved": false,
+    "redSlideProjected": false,
+    "dollhouseSolved": false,
+    "tapeHeadsCleaned": false,
+    "chordTransportedToAttic": false,
+    "stormRestarted": false,
+    "broadcastLive": false,
+    "visitedAttic": false,
+    "visitedBathroom": false,
+    "visitedGarage": false,
+    "visitedShed": false,
+    "anyPercentSpeedrun": false
+  },
+  "rooms": {
+    "study_console": {
+      "id": "study_console",
+      "name": "Study \u2014 Broadcast Override Console",
+      "act": 1,
+      "background": "assets/rooms/study_broadcast_rack.webp",
+      "ambientStem": "study_tube_hum",
+      "description": "The heart of 89.7 MHz. Warm vacuum tubes, one octave of slightly dusty synth keys, four unmarked toggles, and a rotary phone that looks like it could survive a direct meteor strike.",
+      "hotspots": [
+        {
+          "id": "fm_tuner",
+          "label": "FM Tuner Dial (89.7 MHz)",
+          "rect": {
+            "x": 8,
+            "y": 17,
+            "w": 38,
+            "h": 28
+          },
+          "action": "open_tuner_widget",
+          "targetFreq": 89.7,
+          "examine": "Locked near 89.7 MHz, though the carrier needle is drifting like an untethered weather balloon."
+        },
+        {
+          "id": "vu_meters",
+          "label": "Signal & Carrier VU Meters",
+          "rect": {
+            "x": 47,
+            "y": 10,
+            "w": 25,
+            "h": 22
+          },
+          "examine": "Analog needles twitching nervously. Currently reading 90% static, 10% existential dread."
+        },
+        {
+          "id": "synth_keyboard",
+          "label": "Analog Mini-Synth Keyboard",
+          "rect": {
+            "x": 7,
+            "y": 42,
+            "w": 50,
+            "h": 52
+          },
+          "action": "open_synth_widget",
+          "targetChord": [
+            "C",
+            "E",
+            "G"
+          ],
+          "recordableStem": "study_ceg_chord",
+          "examine": "A chunky mono-plus-poly analog mini-synth wired right into the carrier bus. Hovering the Pocket Field Recorder here makes the VU needle jump."
+        },
+        {
+          "id": "override_toggles",
+          "label": "4 Auxiliary Override Toggles",
+          "rect": {
+            "x": 52,
+            "y": 36,
+            "w": 24,
+            "h": 18
+          },
+          "action": "open_toggle_bank",
+          "targetPattern": [
+            "UP",
+            "DOWN",
+            "DOWN",
+            "UP"
+          ],
+          "examine": "Four unlabeled brushed-steel toggles. Flipping them blind feels like defusing a toaster."
+        },
+        {
+          "id": "broadcast_button",
+          "label": "Guarded Red BROADCAST Button",
+          "rect": {
+            "x": 63,
+            "y": 51,
+            "w": 15,
+            "h": 29
+          },
+          "action": "attempt_broadcast_override",
+          "knowledgeGate": {
+            "freq": 89.7,
+            "chord": [
+              "C",
+              "E",
+              "G"
+            ],
+            "toggles": [
+              "UP",
+              "DOWN",
+              "DOWN",
+              "UP"
+            ]
+          },
+          "examine": "Flip the safety cage and slam it\u2014assuming you actually know the frequency, chord, and toggle sequence."
+        },
+        {
+          "id": "rotary_phone",
+          "label": "Cream Rotary Telephone",
+          "rect": {
+            "x": 78,
+            "y": 10,
+            "w": 22,
+            "h": 37
+          },
+          "action": "open_rotary_dialer",
+          "examine": "Heavy enough to count as structural ballast. Dial 4-1-1 for Maintenance Support, or any 3-digit extension you spot around the house."
+        },
+        {
+          "id": "hintline_note",
+          "label": "Scribbled '4-1-1' Note",
+          "rect": {
+            "x": 83,
+            "y": 50,
+            "w": 12,
+            "h": 21
+          },
+          "examine": "Handwritten in frantic blue ballpoint: '4-1-1 \u2014 STATION SUPPORT. DO NOT CALL UNLESS ACTUALLY STUCK (OR LONELY).'"
+        }
+      ],
+      "exits": [
+        {
+          "id": "back_to_study",
+          "label": "Step Back to Study",
+          "targetRoom": "study",
+          "rect": {
+            "x": 0,
+            "y": 88,
+            "w": 18,
+            "h": 12
+          }
+        }
+      ],
+      "speedrunEasterEgg": {
+        "condition": "!flags.visitedAttic || !flags.visitedBathroom",
+        "stationLogRoast": "SIGNAL LOCKED \u2014 89.7 MHz CLEAR. Wait... you didn't even open the linen closet? You never saw the giant watering can, you never got shrunk in the shed, and you completely skipped the fake weather machine upstairs? Fine. Enjoy your Any% trophy, you absolute menace.",
+        "coldBunkAddendum": " Also, you left the Porthole Bunk cold, damp, and spider-infested. Unbelievable."
+      }
+    },
+    "porthole_bunk": {
+      "id": "porthole_bunk",
+      "name": "The Porthole Bunk",
+      "act": 1,
+      "backgroundByState": {
+        "derelict": "assets/rooms/porthole_bunk_derelict.webp",
+        "upgraded": "assets/rooms/porthole_bunk_lights_only.webp"
+      },
+      "ambientStem": "porthole_storm_rain",
+      "description": "A cramped timber storm-watch berth bolted right onto the outer wall behind the Study curtain. Part submarine cabin, part living trophy rack.",
+      "hotspotsByState": {
+        "derelict": [
+          {
+            "id": "porthole_window_cold",
+            "label": "Bubble Porthole Window",
+            "rect": {
+              "x": 7,
+              "y": 19,
+              "w": 27,
+              "h": 52
+            },
+            "action": "enter_chill_mode",
+            "examine": "Thick curved brass glass overlooking a raging storm. Freezing in here right now, though."
+          },
+          {
+            "id": "bare_rafter_hooks",
+            "label": "Bare Rusty Ceiling Hooks",
+            "rect": {
+              "x": 3,
+              "y": 2,
+              "w": 62,
+              "h": 16
+            },
+            "acceptsItem": "fairy_lights",
+            "examine": "Empty brass hooks. Practically begging for warm string lights and about 90% fewer spiders."
+          },
+          {
+            "id": "stained_mattress",
+            "label": "Damp Stained Mattress",
+            "rect": {
+              "x": 10,
+              "y": 64,
+              "w": 34,
+              "h": 24
+            },
+            "acceptsItem": "patchwork_quilt",
+            "examine": "Smells like 1986 and damp drywall. I am not napping here until we upgrade the bedding."
+          },
+          {
+            "id": "empty_scotch_niche",
+            "label": "Empty Lower Cubby",
+            "rect": {
+              "x": 2,
+              "y": 58,
+              "w": 10,
+              "h": 34
+            },
+            "examine": "Built to hold one very specific bottle of emergency scotch. Currently holding dust."
+          },
+          {
+            "id": "empty_wall_shelves",
+            "label": "Empty Timber Shelves",
+            "rect": {
+              "x": 63,
+              "y": 25,
+              "w": 32,
+              "h": 62
+            },
+            "examine": "Prime real estate for retired puzzle gear and cozy finds."
+          }
+        ],
+        "upgraded": [
+          {
+            "id": "porthole_window_cozy",
+            "label": "Bubble Porthole \u2014 Rest & Watch the Storm",
+            "rect": {
+              "x": 34,
+              "y": 16,
+              "w": 32,
+              "h": 52
+            },
+            "action": "enter_chill_mode",
+            "examine": "Rain hammering curved brass glass. Click to hide the UI and fire up the 4-track ambient soundscape mixer."
+          },
+          {
+            "id": "rumor_wall_trigger",
+            "label": "Pinned Rumor Wall & Notes",
+            "rect": {
+              "x": 65,
+              "y": 11,
+              "w": 31,
+              "h": 56
+            },
+            "action": "open_rumor_wall",
+            "requiresFlag": "rumorWallUnlocked",
+            "examine": "Every clue, Polaroid, and suspicious red-yarn connection in the house, pinned right beside the lamp."
+          },
+          {
+            "id": "walkman_mixer",
+            "label": "1970s Walkman & 4-Track Mixer",
+            "rect": {
+              "x": 75,
+              "y": 70,
+              "w": 12,
+              "h": 13
+            },
+            "action": "open_four_track_mixer",
+            "examine": "Blend up to four field-recorded house loops into your custom rainy-night soundtrack."
+          },
+          {
+            "id": "trophy_captain_duck",
+            "label": "Captain Duck (Off Duty)",
+            "rect": {
+              "x": 39,
+              "y": 24,
+              "w": 9,
+              "h": 11
+            },
+            "requiresTrophy": "captain_duck",
+            "examine": "Retired from 2F tub duty. Still refuses to take off the sunglasses indoors."
+          },
+          {
+            "id": "trophy_scruffy",
+            "label": "Scruffy the Bear",
+            "rect": {
+              "x": 50,
+              "y": 48,
+              "w": 11,
+              "h": 22
+            },
+            "requiresTrophy": "scruffy",
+            "examine": "Dry, warm, and judging the storm from the best seat in the house."
+          },
+          {
+            "id": "trophy_model_wagon",
+            "label": "299,999 km Model Wagon",
+            "rect": {
+              "x": 7,
+              "y": 26,
+              "w": 13,
+              "h": 12
+            },
+            "requiresTrophy": "model_wagon",
+            "examine": "Odometer frozen forever on the shelf. Zero winter-tire swaps required."
+          },
+          {
+            "id": "trophy_loch_static",
+            "label": "Loch Static 18 & Tumbler",
+            "rect": {
+              "x": 21,
+              "y": 67,
+              "w": 9,
+              "h": 20
+            },
+            "requiresTrophy": "loch_static_18",
+            "examine": "Survived being used as electronics contact cleaner. Still tastes like victory and mild audio blasphemy."
+          }
+        ]
+      },
+      "exits": [
+        {
+          "id": "back_to_study_curtain",
+          "label": "Part Wool Curtain \u2192 Study",
+          "targetRoom": "study",
+          "rect": {
+            "x": 0,
+            "y": 86,
+            "w": 18,
+            "h": 14
+          }
+        }
+      ]
+    },
+    "rumor_wall": {
+      "id": "rumor_wall",
+      "name": "Bunk Rumor Wall",
+      "act": 2,
+      "isOverlayView": true,
+      "background": "assets/rooms/rumor_wall_blank.webp",
+      "corkboardBounds": {
+        "xMin": 14,
+        "yMin": 16,
+        "xMax": 86,
+        "yMax": 90
+      },
+      "dataSource": "data/rumors.json",
+      "exits": [
+        {
+          "id": "close_rumor_wall",
+          "label": "Back to Porthole Bunk",
+          "targetRoom": "porthole_bunk",
+          "rect": {
+            "x": 0,
+            "y": 88,
+            "w": 18,
+            "h": 12
+          }
+        }
+      ]
+    },
+    "garage": {
+      "id": "garage",
+      "name": "The Rain-Lashed Garage",
+      "act": 2,
+      "background": "assets/rooms/garage.webp",
+      "ambientStem": "garage_tin_rain",
+      "onEnterFlag": "visitedGarage",
+      "description": "Concrete floor, smell of motor oil, a wood-paneled wagon with a dead battery, and a workbench illuminated by one aggressively swinging amber bulb.",
+      "hotspots": [
+        {
+          "id": "station_wagon",
+          "label": "1980s Wood-Paneled Wagon",
+          "rect": {
+            "x": 2,
+            "y": 34,
+            "w": 52,
+            "h": 60
+          },
+          "examine": "Odometer sits at 299,999 km. Hood's propped open and the 12V battery is deader than terrestrial AM radio."
+        },
+        {
+          "id": "battery_charger",
+          "label": "12V Workbench Battery Charger",
+          "rect": {
+            "x": 49,
+            "y": 46,
+            "w": 9,
+            "h": 12
+          },
+          "acceptsItem": "bypass_fuse",
+          "setsFlag": "wagonBatteryCharged",
+          "retiresTrophy": "model_wagon",
+          "onSuccessLine": "BZZT-HUMMMM! Jammed the Not-Up-To-Code Bypass Fuse into the 12V charger! The wagon's odometer flickers proudly at 299,999 km—and the little Model Wagon retires straight to your Porthole Bunk shelf!",
+          "examine": "Dead as a doornail. The fuse holder on the front is empty and smells faintly of bad decisions."
+        },
+        {
+          "id": "red_toolbox",
+          "label": "Padlocked Red Metal Toolbox",
+          "rect": {
+            "x": 59,
+            "y": 47,
+            "w": 10,
+            "h": 11
+          },
+          "action": "open_lockpick_widget",
+          "requiresItems": [
+            "giant_paperclip",
+            "flathead_screwdriver"
+          ],
+          "setsFlag": "garageToolboxUnlocked",
+          "grantsItem": "cozy_clip_lamp",
+          "examine": "Heavy brass 3-pin padlock. No key in sight\u2014which is fine, because we have a bent paperclip and a flathead screwdriver."
+        },
+        {
+          "id": "heavy_pipe_wrench",
+          "label": "Heavy Pipe Wrench",
+          "rect": {
+            "x": 57,
+            "y": 29,
+            "w": 9,
+            "h": 9
+          },
+          "pickupItem": "pipe_wrench",
+          "examine": "Fourteen inches of cast-iron persuasion. Ideal for seized upstairs plumbing."
+        },
+        {
+          "id": "flathead_screwdriver",
+          "label": "Flathead Screwdriver",
+          "rect": {
+            "x": 65,
+            "y": 27,
+            "w": 6,
+            "h": 17
+          },
+          "pickupItem": "flathead_screwdriver",
+          "examine": "Doubles nicely as a makeshift lockpick tension wrench."
+        },
+        {
+          "id": "blown_fuse",
+          "label": "Blown Glass Fuse",
+          "rect": {
+            "x": 83,
+            "y": 59,
+            "w": 10,
+            "h": 6
+          },
+          "pickupItem": "blown_fuse",
+          "examine": "Filament's scorched clean through. Useless unless you bridge it with something wildly not-up-to-code."
+        },
+        {
+          "id": "winter_tires",
+          "label": "Stack of Unmounted Winter Tires",
+          "rect": {
+            "x": 71,
+            "y": 66,
+            "w": 13,
+            "h": 25
+          },
+          "examine": "Four unmounted winter tires waiting patiently for November. Tucked inside the top rim is a forgotten receipt scribbled with hotline ext. 2-0-4."
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit_garage_to_hall",
+          "label": "Back Inside \u2192 House Hub",
+          "targetRoom": "living_room",
+          "rect": {
+            "x": 0,
+            "y": 86,
+            "w": 18,
+            "h": 14
+          }
+        },
+        {
+          "id": "exit_garage_to_shed",
+          "label": "Side Door \u2192 Garden Shed",
+          "targetRoom": "garden_shed",
+          "rect": {
+            "x": 84,
+            "y": 84,
+            "w": 16,
+            "h": 16
+          }
+        }
+      ]
+    },
+    "steamy_bathroom": {
+      "id": "steamy_bathroom",
+      "name": "The Steamy Upstairs Bathroom",
+      "act": 2,
+      "background": "assets/rooms/steamy_bathroom.webp",
+      "ambientStem": "bathroom_steam_hiss",
+      "onEnterFlag": "visitedBathroom",
+      "description": "Humidity hovering around 412%. Hot water boils out of a clawfoot tub while a sunglasses-wearing duck calmly runs the whole room.",
+      "hotspots": [
+        {
+          "id": "foggy_mirror",
+          "label": "Fogged Mirror ('3-6-1')",
+          "rect": {
+            "x": 12,
+            "y": 11,
+            "w": 17,
+            "h": 39
+          },
+          "unlocksRumor": "mirror_code_361",
+          "examine": "Condensation spells out '3-6-1' in crisp, dripping digits. Sounds like a rotary extension or a valve code\u2014not an area code."
+        },
+        {
+          "id": "red_apothecary_bottle",
+          "label": "Rose Apothecary Bottle",
+          "rect": {
+            "x": 13,
+            "y": 44,
+            "w": 5,
+            "h": 16
+          },
+          "pickupItem": "red_apothecary_bottle",
+          "examine": "Thick crimson tinted dye. Smells vaguely of cinnamon and darkroom chemistry."
+        },
+        {
+          "id": "seized_brass_valve",
+          "label": "Seized Brass Wall Valve",
+          "rect": {
+            "x": 39,
+            "y": 33,
+            "w": 9,
+            "h": 15
+          },
+          "acceptsItem": "pipe_wrench",
+          "setsFlag": "tubValveOpened",
+          "retiresTrophy": "captain_duck",
+          "onSuccessLine": "*CREEEAK-WHOOSH!* Cracked the seized brass valve wide open with the pipe wrench! Scalding steam clears, Captain Duck officially retires to your Porthole Bunk, and the Secret Linen Hatch to the Subterranean Poolroom Annex swings open!",
+          "examine": "Crusted shut with fifty years of mineral deposits. Bare hands won't budge it\u2014needs serious cast-iron leverage."
+        },
+        {
+          "id": "captain_duck",
+          "label": "Captain Duck",
+          "rect": {
+            "x": 57,
+            "y": 57,
+            "w": 8,
+            "h": 13
+          },
+          "examine": "A rubber duck wearing black Wayfarers, bobbing in scalding water like he owns the building. Clear the valve and he can finally retire."
+        },
+        {
+          "id": "wall_plunger",
+          "label": "Classic Red Wall Plunger",
+          "rect": {
+            "x": 71,
+            "y": 26,
+            "w": 6,
+            "h": 33
+          },
+          "pickupItem": "wall_plunger",
+          "examine": "Industrial-grade suction. Give it a tether line and you could fish a submarine out of a kiddie pool."
+        },
+        {
+          "id": "bath_sponge",
+          "label": "Yellow Bath Sponge",
+          "rect": {
+            "x": 79,
+            "y": 60,
+            "w": 6,
+            "h": 8
+          },
+          "pickupItem": "bath_sponge",
+          "examine": "Clean, dry, and absorbent. Currently warming gently on the radiator."
+        },
+        {
+          "id": "damp_socks",
+          "label": "Radiator Socks",
+          "rect": {
+            "x": 85,
+            "y": 65,
+            "w": 6,
+            "h": 15
+          },
+          "examine": "Steaming gently. Leave them alone; they're doing their best."
+        },
+        {
+          "id": "secret_pool_hatch",
+          "label": "Brass Floor Trapdoor (Secret Annex)",
+          "rect": {
+            "x": 30,
+            "y": 74,
+            "w": 20,
+            "h": 25
+          },
+          "action": "use_bath_pool_hatch",
+          "examine": "A weathered brass trapdoor built straight into the hex tiles—faint turquoise pool light shimmers around the seam! Sealed tight by hydraulic steam pressure from that seized brass tub valve."
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit_bath_to_hall",
+          "label": "Downstairs \u2192 House Hub",
+          "targetRoom": "living_room",
+          "rect": {
+            "x": 0,
+            "y": 86,
+            "w": 18,
+            "h": 14
+          }
+        },
+        {
+          "id": "exit_bath_to_pool",
+          "label": "Secret Linen Hatch \u2192 Poolroom Annex",
+          "targetRoom": "poolroom_annex",
+          "requiresFlag": "tubValveOpened",
+          "rect": {
+            "x": 82,
+            "y": 86,
+            "w": 18,
+            "h": 14
+          }
+        }
+      ]
+    },
+    "poolroom_annex": {
+      "id": "poolroom_annex",
+      "name": "The Subterranean Poolroom Annex",
+      "act": 2,
+      "background": "assets/rooms/poolroom_annex.webp",
+      "ambientStem": "poolroom_echo_water",
+      "recordableStem": "poolroom_echo_water",
+      "description": "Vaulted turquoise tile archways that definitely do not appear on the city permit. A fiberglass water slide splashes into the back channel while weathered 1990s play-place crawl tubes, climbing nets, and a dry corner ball pit weave straight through the stone arches.",
+      "hotspots": [
+        {
+          "id": "blank_slide",
+          "label": "Blank 35mm Projector Slide",
+          "rect": {
+            "x": 16,
+            "y": 54,
+            "w": 7,
+            "h": 11
+          },
+          "pickupItem": "blank_slide",
+          "examine": "Clear acetate mounted in a white 35mm frame. Needs a color filter before it'll reveal hidden ink."
+        },
+        {
+          "id": "pool_towels",
+          "label": "Stack of Pastel Pool Towels",
+          "rect": {
+            "x": 6,
+            "y": 57,
+            "w": 8,
+            "h": 10
+          },
+          "examine": "Three neatly folded pastel-striped pool towels—impossibly warm, fluffy, and bone-dry despite the subterranean humidity. Peak 1990s indoor-pool hospitality."
+        },
+        {
+          "id": "pneumatic_terminal",
+          "label": "Brass Pneumatic Tube Terminal",
+          "rect": {
+            "x": 45,
+            "y": 2,
+            "w": 16,
+            "h": 63
+          },
+          "examine": "Old-school pressurized house mail chute. Whistles faintly whenever someone upstairs drops something down it."
+        },
+        {
+          "id": "floating_capsule",
+          "label": "Floating Brass Pneumatic Capsule",
+          "rect": {
+            "x": 61,
+            "y": 74,
+            "w": 12,
+            "h": 13
+          },
+          "acceptsItem": "tethered_plunger",
+          "setsFlag": "capsuleRetrieved",
+          "grantsItem": "attic_blueprint_clue",
+          "onSuccessLine": "*THWOCK-SPLASH!* Snagged the floating brass capsule cleanly with the Tethered Plunger Rig! Inside is a note unlocking the Service Stair straight up to the DM War Room!",
+          "examine": "Bobbing six feet out in the channel\u2014just far enough that wading in means soggy shoes forever. Needs a makeshift grappling rig."
+        },
+        {
+          "id": "echoing_water",
+          "label": "Echoing Turquoise Channel",
+          "rect": {
+            "x": 54,
+            "y": 60,
+            "w": 38,
+            "h": 38
+          },
+          "recordableStem": "poolroom_echo_water",
+          "examine": "Crystal clear, impossibly calm, and acoustically hypnotic. Great candidate for the Pocket Field Recorder."
+        },
+        {
+          "id": "water_slide",
+          "label": "Teal & Yellow Fiberglass Water Slide",
+          "rect": {
+            "x": 58,
+            "y": 39,
+            "w": 8,
+            "h": 25
+          },
+          "recordableStem": "poolroom_echo_water",
+          "examine": "A full-size 1994 waterpark fiberglass slide bolted straight through a subterranean basement archway. Building code compliance: firmly in the negative."
+        },
+        {
+          "id": "crawl_tubes",
+          "label": "Overhead Play-Place Crawl Tubes",
+          "rect": {
+            "x": 26,
+            "y": 24,
+            "w": 14,
+            "h": 15
+          },
+          "examine": "Weathered primary-colored plastic crawl tubes with scuffed bubble portholes threading between the arches. Smells faintly of 1997 birthday pizza and questionable structural engineering."
+        },
+        {
+          "id": "sunken_ball_pit",
+          "label": "Sunken Dry Ball Pit",
+          "rect": {
+            "x": 31,
+            "y": 45,
+            "w": 8,
+            "h": 13
+          },
+          "examine": "A dry corner ball pit wedged right beside a subterranean wading pool. Having survived indoor play-place duty in another life, I refuse to investigate what's at the bottom."
+        },
+        {
+          "id": "climbing_net",
+          "label": "Rope Climbing Net",
+          "rect": {
+            "x": 73,
+            "y": 41,
+            "w": 5,
+            "h": 18
+          },
+          "examine": "Knotted rope ladder hanging down from the far crawl tube. Definitely rated for kids under 48 inches\u2014and I am not testing that warranty today."
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit_pool_to_bath",
+          "label": "Climb Back Up \u2192 Bathroom",
+          "targetRoom": "steamy_bathroom",
+          "rect": {
+            "x": 0,
+            "y": 86,
+            "w": 18,
+            "h": 14
+          }
+        },
+        {
+          "id": "exit_pool_to_dm",
+          "label": "Service Stair \u2192 DM War Room",
+          "targetRoom": "dm_war_room",
+          "requiresFlag": "capsuleRetrieved",
+          "rect": {
+            "x": 80,
+            "y": 86,
+            "w": 20,
+            "h": 14
+          }
+        }
+      ]
+    },
+    "garden_shed": {
+      "id": "garden_shed",
+      "name": "The Oversized Garden Shed",
+      "act": 2,
+      "background": "assets/rooms/garden_shed.webp",
+      "ambientStem": "shed_giant_drips",
+      "onEnterFlag": "visitedShed",
+      "description": "Either the shed was built by giants or the doorframe just compressed you to roughly 7.6 centimeters tall. Mind the watering can.",
+      "hotspots": [
+        {
+          "id": "giant_paperclip",
+          "label": "Colossal Silver Paperclip",
+          "rect": {
+            "x": 6,
+            "y": 56,
+            "w": 11,
+            "h": 38
+          },
+          "pickupItem": "giant_paperclip",
+          "examine": "Tall as a lamp post in here; regular heavy-gauge steel once you step back outside. Ideal for illegal electrical splices AND lockpicking."
+        },
+        {
+          "id": "twine_spool",
+          "label": "Towering Garden Twine Spool",
+          "rect": {
+            "x": 0,
+            "y": 36,
+            "w": 14,
+            "h": 36
+          },
+          "pickupItem": "shed_twine",
+          "examine": "Enough coarse brown twine to rappel down a skyscraper\u2014or tie onto a bathroom plunger."
+        },
+        {
+          "id": "giant_multitool",
+          "label": "Enormous Red Multi-Tool",
+          "rect": {
+            "x": 16,
+            "y": 32,
+            "w": 35,
+            "h": 48
+          },
+          "action": "retire_shed_multitool",
+          "retiresTrophy": "red_multitool",
+          "examine": "Half-open like a steel suspension bridge. At mouse-scale, that corkscrew is a municipal safety hazard."
+        },
+        {
+          "id": "giant_watering_can",
+          "label": "Colossal Green Watering Can",
+          "rect": {
+            "x": 59,
+            "y": 8,
+            "w": 41,
+            "h": 74
+          },
+          "examine": "Every single drip hits the floorboards like a bowling ball. Stay dry."
+        },
+        {
+          "id": "tomato_seeds",
+          "label": "Heirloom Tomato Seed Packet",
+          "rect": {
+            "x": 50,
+            "y": 48,
+            "w": 10,
+            "h": 22
+          },
+          "examine": "Oxheart & Roma Heirloom Seeds. Whoever runs this house clearly takes raised-bed gardening very seriously."
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit_shed_to_garage",
+          "label": "Squeeze Under Door \u2192 Garage",
+          "targetRoom": "garage",
+          "rect": {
+            "x": 0,
+            "y": 86,
+            "w": 20,
+            "h": 14
+          }
+        }
+      ]
+    },
+    "dm_war_room": {
+      "id": "dm_war_room",
+      "name": "The DM War Room",
+      "act": 3,
+      "background": "assets/rooms/dm_war_room.webp",
+      "ambientStem": "attic_rafter_wind",
+      "description": "Hidden beneath slanted rafters: polyhedral dice, hand-inked dungeon maps, a carousel slide projector, an eerie glowing dollhouse replica of this exact house, and one deeply respected bottle of scotch.",
+      "hotspots": [
+        {
+          "id": "slide_projector",
+          "label": "35mm Carousel Slide Projector",
+          "rect": {
+            "x": 2,
+            "y": 63,
+            "w": 22,
+            "h": 26
+          },
+          "acceptsItem": "red_filter_slide",
+          "setsFlag": "redSlideProjected",
+          "onSuccessLine": "*KACHUNK!* The crimson slide drops into the carousel—a deep red beam cuts across the screen and suddenly isolates a hidden architectural detail up under the roof peak!",
+          "examine": "An old 35mm carousel projector aimed squarely at the pull-down screen. Warm halogen bulb, empty slide tray."
+        },
+        {
+          "id": "projection_screen",
+          "label": "Pull-Down Projection Screen",
+          "rect": {
+            "x": 24,
+            "y": 17,
+            "w": 22,
+            "h": 34
+          },
+          "examine": "A faded cross-section of this impossible house. Overlapping faint red-and-blue drafting lines blur together in plain white light—almost like an old 3D decoder map.",
+          "examineAfterRedSlide": "Under the crimson projector beam, the hidden red drafting layer snaps into focus! It diagrams the miniature house's roof: rotate the tiny copper roof antenna mast to NORTH to unjam a concealed attic shingle latch!"
+        },
+        {
+          "id": "loch_static_scotch",
+          "label": "Loch Static 18 Single Malt",
+          "rect": {
+            "x": 65,
+            "y": 56,
+            "w": 8,
+            "h": 21
+          },
+          "pickupItem": "loch_static_18",
+          "examine": "18-Year Peated Single Malt tucked right behind the DM screen. High proof\u2014and about to be used for an unforgivable audio-engineering crime.",
+          "gagUseOnSelfDuringBlueSky": "Tempting\u2014especially with all that aggressively cheerful Tuesday sunshine blasting through the windows\u2014but you've got a fake hurricane to restart first.",
+          "epilogueUnlockLine": "89.7 MHz is punching through clean and the manufactured rain is hammering the roof again. Permission granted to pour two fingers neat."
+        },
+        {
+          "id": "dm_coffee_mug",
+          "label": "Steaming DM Coffee Mug",
+          "rect": {
+            "x": 46,
+            "y": 79,
+            "w": 6,
+            "h": 10
+          },
+          "examine": "Still hot. Do NOT spike the campaign fuel with the scotch\u2014roll for Constitution."
+        },
+        {
+          "id": "voodoo_dollhouse",
+          "label": "Illuminated Miniature House Replica",
+          "rect": {
+            "x": 76,
+            "y": 35,
+            "w": 22,
+            "h": 32
+          },
+          "action": "open_dollhouse_modal",
+          "setsFlag": "dollhouseSolved",
+          "examine": "An eerily accurate scale replica of this exact house—every tiny lamp glows in real time, and tiny movable fixtures inside look suspiciously wired to the real rooms downstairs."
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit_dm_to_pool",
+          "label": "Down Service Stair \u2192 Poolroom",
+          "targetRoom": "poolroom_annex",
+          "rect": {
+            "x": 0,
+            "y": 86,
+            "w": 18,
+            "h": 14
+          }
+        },
+        {
+          "id": "exit_dm_to_attic",
+          "label": "Attic Hatch \u2192 Storm Engine Attic",
+          "targetRoom": "storm_engine_attic",
+          "requiresFlag": "dollhouseSolved",
+          "rect": {
+            "x": 80,
+            "y": 86,
+            "w": 20,
+            "h": 14
+          }
+        }
+      ]
+    },
+    "storm_engine_attic": {
+      "id": "storm_engine_attic",
+      "name": "The Storm Engine Attic",
+      "act": 3,
+      "background": "assets/rooms/storm_engine_attic.webp",
+      "ambientStem": "attic_sheet_thunder",
+      "onEnterFlag": "visitedAttic",
+      "description": "The terrible, magnificent truth: the storm wasn't weather\u2014it's a brass-and-copper DIY cozy-atmosphere rig with sheet-metal thunder plates, lawn sprinklers on the skylight, and a 1978 reel-to-reel tape deck.",
+      "hotspots": [
+        {
+          "id": "reel_to_reel",
+          "label": "1978 1/4-Inch Reel-to-Reel Deck",
+          "rect": {
+            "x": 4,
+            "y": 51,
+            "w": 20,
+            "h": 34
+          },
+          "acceptsItem": "peat_soaked_swab",
+          "setsFlag": "tapeHeadsCleaned",
+          "retiresTrophy": "loch_static_18",
+          "examine": "Playback heads are oxidized solid, smearing the storm sync track into mud. Needs high-proof alcohol on an absorbent swab.",
+          "onSuccessLine": "You just used an 18-year single malt as isopropyl contact cleaner on a 1978 tape deck. Somewhere in the Highlands, a master distiller just woke up in a cold sweat. Station log notes the audio signal now has a noticeably warmer, peatier tone."
+        },
+        {
+          "id": "attic_broadcast_mic",
+          "label": "Chrome Broadcast Microphone",
+          "rect": {
+            "x": 23,
+            "y": 52,
+            "w": 12,
+            "h": 48
+          },
+          "acceptsRecordedStem": "study_ceg_chord",
+          "requiresFlag": "tapeHeadsCleaned",
+          "setsFlag": "chordTransportedToAttic",
+          "examine": "Wired straight into the Storm Engine's resonant phase-lock. Play the Study's recorded 3-note synth chord into this mic via your Pocket Field Recorder."
+        },
+        {
+          "id": "cozy_storm_blueprint",
+          "label": "'PROJECT: COZY STORM' Blueprint",
+          "rect": {
+            "x": 80,
+            "y": 36,
+            "w": 18,
+            "h": 33
+          },
+          "unlocksRumor": "attic_toggles_uddu",
+          "examine": "Taped to the beam: four toggle switches clearly marked UP / DOWN / DOWN / UP. That's the final piece for the Study Broadcast Override Rack."
+        },
+        {
+          "id": "attic_master_console",
+          "label": "Storm Engine Master Restart Lever",
+          "rect": {
+            "x": 73,
+            "y": 68,
+            "w": 19,
+            "h": 32
+          },
+          "requiresFlags": [
+            "tapeHeadsCleaned",
+            "chordTransportedToAttic"
+          ],
+          "setsFlag": "stormRestarted",
+          "clearsFlag": "blueSkySabotage",
+          "examine": "Throw the master lever once the tape heads are clean and the Study synth chord is phase-locked to kill that aggressively cheerful Tuesday sunshine."
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit_attic_to_dm",
+          "label": "Climb Down \u2192 DM War Room",
+          "targetRoom": "dm_war_room",
+          "rect": {
+            "x": 0,
+            "y": 86,
+            "w": 20,
+            "h": 14
+          }
+        },
+        {
+          "id": "quick_return_study",
+          "label": "Fireman's Chute \u2192 Study Console",
+          "targetRoom": "study_console",
+          "requiresFlag": "stormRestarted",
+          "rect": {
+            "x": 78,
+            "y": 86,
+            "w": 22,
+            "h": 14
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "recipes": [
+    {
+      "id": "combo_bypass_fuse",
+      "inputs": [
+        "blown_fuse",
+        "giant_paperclip"
+      ],
+      "output": "bypass_fuse",
+      "outputName": "Not-Up-To-Code Bypass Fuse",
+      "consumesInputs": [
+        "blown_fuse"
+      ],
+      "keepsInputs": [
+        "giant_paperclip"
+      ],
+      "narratorLine": "You wrap heavy-gauge steel right across a dead glass fuse. Every fire marshal in Ontario just felt a disturbance in the Force."
+    },
+    {
+      "id": "combo_tethered_plunger",
+      "inputs": [
+        "wall_plunger",
+        "shed_twine"
+      ],
+      "output": "tethered_plunger",
+      "outputName": "Tethered Plunger Grappling Rig",
+      "consumesInputs": [
+        "wall_plunger",
+        "shed_twine"
+      ],
+      "narratorLine": "One bathroom plunger, ten feet of garden twine, zero dignity. Ready to fish brass hardware out of the Poolroom Annex."
+    },
+    {
+      "id": "combo_red_filter_slide",
+      "inputs": [
+        "blank_slide",
+        "red_apothecary_bottle"
+      ],
+      "output": "red_filter_slide",
+      "outputName": "Red-Filter 35mm Slide",
+      "consumesInputs": [
+        "blank_slide",
+        "red_apothecary_bottle"
+      ],
+      "narratorLine": "A rich crimson tint across clear acetate. Pop this into the DM War Room projector and see what the house is hiding."
+    },
+    {
+      "id": "combo_peat_swab",
+      "inputs": [
+        "loch_static_18",
+        "bath_sponge"
+      ],
+      "output": "peat_soaked_swab",
+      "outputName": "Peat-Soaked Contact Swab",
+      "consumesInputs": [
+        "bath_sponge"
+      ],
+      "keepsInputs": [
+        "loch_static_18"
+      ],
+      "narratorLine": "You just poured 18-year single malt onto a radiator sponge. Somewhere in the Highlands, a master distiller woke up in a cold sweat."
+    }
+  ],
+  "cursedRejections": [
+    {
+      "pair": [
+        "loch_static_18",
+        "dm_coffee_mug"
+      ],
+      "line": "Now is not the time to spike the campaign fuel. Roll for Constitution."
+    },
+    {
+      "pair": [
+        "loch_static_18",
+        "captain_duck"
+      ],
+      "line": "Captain Duck is strictly on duty. Also, he's hollow PVC."
+    },
+    {
+      "pair": [
+        "pipe_wrench",
+        "giant_paperclip"
+      ],
+      "line": "You whack the paperclip with a cast-iron wrench. Congratulations, you invented modern art."
+    },
+    {
+      "pair": [
+        "wall_plunger",
+        "loch_static_18"
+      ],
+      "line": "No. I am not letting you plunge a bottle of 18-year single malt."
+    },
+    {
+      "pair": [
+        "blown_fuse",
+        "bath_sponge"
+      ],
+      "line": "Wet sponge plus electrical hardware. What are we trying to build here, an early credits screen?"
+    }
+  ],
+  "fallbackRejections": [
+    "Even by 1993 adventure-game logic, those two have zero business touching.",
+    "I respect the audacity, but combining those just makes a slightly worse mess.",
+    "You mash them together optimistically. Physics declines your request.",
+    "Nope. Save the cursed engineering for something that actually has a circuit diagram."
+  ]
+}

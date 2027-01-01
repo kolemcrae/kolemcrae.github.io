@@ -1,0 +1,54 @@
+{
+  "extensions": {
+    "411": {
+      "name": "Station Maintenance Hintline (3-Stage Escalation)",
+      "dynamicStateDriven": true,
+      "puzzles": {
+        "wagonBatteryCharged": [
+          "Maintenance Desk: Seeing an open 12V power fault down in the Garage. If the charger fuse is dead, you might need to improvise something slightly illegal out of household steel.",
+          "Still stuck? Look, I am legally barred from endorsing bypassing a blown fuse with an oversized paperclip from the garden shed, so definitely don't combine those.",
+          "Alright, fine\u2014combine the Blown Fuse with the Giant Paperclip in your inventory, jam it into the Garage 12V charger, and pretend we never spoke."
+        ],
+        "tubValveOpened": [
+          "Maintenance Desk: 2F Bathroom humidity is breaching code. That brass tub valve won't budge by hand\u2014check the Garage pegboard for cast-iron leverage.",
+          "Grab the Heavy Pipe Wrench off the Garage pegboard and bring it upstairs to the Steamy Bathroom.",
+          "Use the Heavy Pipe Wrench directly on the Seized Brass Valve above the clawfoot tub."
+        ],
+        "capsuleRetrieved": [
+          "Maintenance Desk: A pneumatic brass capsule splashed down in the Poolroom Annex. Don't wade in\u2014build a makeshift grappling rig.",
+          "Combine something with strong suction from the Bathroom with a long cord from the Oversized Shed.",
+          "Combine the Wall Plunger + Garden Shed Twine to make the Tethered Plunger, then use it on the floating capsule in the Poolroom."
+        ],
+        "redSlideProjected": [
+          "Maintenance Desk: The DM War Room projector needs a colored 35mm slide to isolate hidden Attic blueprint ink.",
+          "Find the blank 35mm slide on the Poolroom bench and tint it with crimson dye from the Bathroom sink.",
+          "Combine Blank Slide + Rose Apothecary Bottle -> Red-Filter Slide, then load it into the DM War Room slide projector."
+        ],
+        "tapeHeadsCleaned": [
+          "Maintenance Desk: The 1978 Attic reel-to-reel heads are oxidized solid. You need high-proof alcohol and something absorbent.",
+          "Check behind the DM screen for a very nice bottle of scotch, and grab the dry bath sponge off the Bathroom radiator.",
+          "Combine Loch Static 18 + Bath Sponge -> Peat-Soaked Swab, and use it on the Attic reel-to-reel tape deck."
+        ],
+        "chordTransportedToAttic": [
+          "Maintenance Desk: The Storm Engine needs the Study's C-E-G synth chord up in the Attic\u2014and no, you can't carry a synthesizer up a ladder.",
+          "Use your Pocket Field Recorder at the Study Console while playing C-E-G, then bring the tape upstairs.",
+          "Record the C-E-G chord on the Study synth using the Field Recorder, then play that tape into the Attic chrome microphone."
+        ]
+      }
+    },
+    "361": {
+      "name": "Automated Weather Conspiracy Helpdesk",
+      "transcript": "Thank you for calling Project Cozy Storm. Press 1 to report unauthorized sunshine. Press 2 to report excessively cheerful robins. Note: all atmospheric integrity overrides require toggle pattern verification in the Attic."
+    },
+    "204": {
+      "name": "Confused Municipal Building Inspector",
+      "transcript": "Hello, City Permits? Look, I am staring at your floorplan. There is NO subterranean turquoise poolroom under your bathroom, and you cannot shrink a garden shed to avoid property tax. Please call me back."
+    },
+    "897": {
+      "name": "Lost Astronaut Radio Dead-Air Loop",
+      "transcript": "[Garbled high-pitched chipmunk tape chatter \u2014 wait. Record this with the Pocket Field Recorder and flip it to 0.5x speed!]",
+      "recordableStem": "hotline_897_fast_tape",
+      "decodedHalfSpeedTranscript": "If anyone finds this station... don't trust the sun. The storm keeps the signal clean. Play C-E-G on the Study synth, and check behind my DM screen if you need a drink."
+    }
+  }
+}

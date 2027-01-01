@@ -58,7 +58,7 @@
           "ifFlag:bookshelfUnlocked": "All three relay LEDs are glowing green! Pulling that ajar crimson book will swing the entire secret doorway wide open!"
         },
         "use": {
-          "default": "The ajar book won't budge yet—the secret door needs all 3 house locks cleared (Study Synth C–E–G, Living Room 7.5V Power Bus, and Basement Breaker Fuse). Check Notes!",
+          "default": "The ajar book won't budge yet—three house relays are holding it shut (the Study Synth override, the Living Room Power Bus, and the Basement Breaker). Check Notes!",
           "ifFlag:bookshelfUnlocked": "CLUNK! The whole crooked bookshelf groans and swings wide open into the Secret Broadcast Pod...",
           "actionIfUnlocked": "enter_room2"
         },
@@ -210,6 +210,23 @@
       }
     },
     {
+      "id": "bunk_curtain",
+      "name": "heavy bunk curtain",
+      "points": "894,142 970,142 972,402 904,402",
+      "verbs": {
+        "look": {
+          "default": "A thick heavy curtain hanging beside the armchair—wait, there's a hidden timber storm-watch berth tucked right behind it!",
+          "ifFlag:fairyLightsPlaced": "Warm amber fairy-light glow peeks right around the edges of the heavy curtain—your cozy Porthole Bunk is waiting behind it!"
+        },
+        "use": {
+          "default": "Parting the heavy curtain into the Porthole Bunk...",
+          "action": "enter_porthole_bunk"
+        },
+        "pickup": "Attached to the curtain rod—and it's the only thing keeping the draft out of the Study.",
+        "talk": "Smells faintly of sea salt and cedar rafters behind there."
+      }
+    },
+    {
       "id": "neon_rig",
       "name": "NEON 0.1 antigravity rig",
       "points": "732,396 846,396 846,542 732,542",
@@ -336,17 +353,22 @@
       "name": "cardboard box of parts",
       "points": "786,518 972,518 972,625 786,625",
       "verbs": {
-        "look": "An open cardboard box stuffed with spare gears, coils, and a tiny pastel-blue safety-pin sticker on the front panel.",
-        "look2": "A box of old parts, packing material, and... wait, is that a faint crinkling sound? Must be packing peanuts.",
+        "look": {
+          "default": "An open cardboard box stuffed with spare gears, coils, and a tangled strand of warm string fairy lights tucked underneath.",
+          "ifFlag:hasGear": "Still has a tangled strand of Warm Fairy Lights tucked underneath—tagged 'NON-PUZZLE COZY GEAR — HANG IN PORTHOLE BUNK!'"
+        },
+        "look2": "A box of old parts, fairy lights, and packing peanuts.",
         "pickup": {
           "default": "Rummaged through the parts and pulled out a shiny Brass Gear!",
           "action": "pickup_gear",
-          "ifFlag:hasGear": "Just tangled wires and packing peanuts left in here."
+          "ifFlag:hasGear": "Reached deeper into the box and pulled out the Warm String Fairy Lights!",
+          "actionIfHasGear": "pickup_fairy_lights"
         },
         "use": {
           "default": "Rummaged through the parts and pulled out a shiny Brass Gear!",
           "action": "pickup_gear",
-          "ifFlag:hasGear": "Already grabbed the useful gear."
+          "ifFlag:hasGear": "Reached deeper into the box and pulled out the Warm String Fairy Lights!",
+          "actionIfHasGear": "pickup_fairy_lights"
         },
         "talk": "Hello, box of forgotten weekend projects."
       }
@@ -427,6 +449,23 @@
           "ifFlag:hasTrophy": "I'll leave the alien mesa painting hanging—already took the treasure behind it."
         },
         "talk": "Nice mesa. Terrible real estate."
+      }
+    },
+    {
+      "id": "study_field_recorder",
+      "name": "pocket field recorder",
+      "points": "418,412 484,412 484,462 418,462",
+      "verbs": {
+        "look": "A chunky 1970s silver Pocket Field Recorder sitting right on the Study desk—blinking red REC LED, analog VU meter, and a 0.5x half-speed tape switch.",
+        "pickup": {
+          "default": "Snagged the 1970s Pocket Field Recorder! Open it anytime from the top bar (or Use it on sounds & synth chords around the house!).",
+          "action": "pickup_field_recorder"
+        },
+        "use": {
+          "default": "Picked up the 1970s Pocket Field Recorder! Open it anytime from the top bar (or Use it on sounds & synth chords around the house!).",
+          "action": "pickup_field_recorder"
+        },
+        "talk": "Check, check... one, two. Better pick it up first!"
       }
     }
   ]

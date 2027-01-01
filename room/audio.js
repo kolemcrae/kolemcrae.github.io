@@ -35,6 +35,7 @@
   let rainSource = null;
   let rainFilter = null;
   let rainGainNode = null;
+  let blueSkyActive = false;
   let humOsc = null;
   let humGain = null;
   let dripTimer = null;
@@ -170,7 +171,7 @@
 
       rainGainNode.gain.cancelScheduledValues(now);
       rainGainNode.gain.setValueAtTime(Math.max(0.0001, rainGainNode.gain.value), now);
-      rainGainNode.gain.linearRampToValueAtTime(enabled ? profile.rainGain : 0.0001, now + 0.35);
+      rainGainNode.gain.linearRampToValueAtTime(enabled && !blueSkyActive ? profile.rainGain : 0.0001, now + 0.35);
     }
 
     if (ctx && humGain) {
@@ -489,6 +490,240 @@
     }
   }
 
+  function playPolaroidSnap() {
+    // Vintage camera shutter click + motor ejection whirrr + warm cozy harmonica sting
+    playNoiseBurst({ duration: 0.045, gain: 0.14, centerFreq: 2600, q: 1.5, delay: 0 });
+    playTone({ freq: 240, type: 'sawtooth', duration: 0.28, gain: 0.05, slideTo: 310, delay: 0.06 });
+    playNoiseBurst({ duration: 0.24, gain: 0.045, centerFreq: 900, q: 1.1, delay: 0.08 });
+    // Warm 4-note cozy acoustic/harmonica chord arpeggio
+    const sting = [
+      { freq: 329.63, delay: 0.34, dur: 0.38 },
+      { freq: 392.0, delay: 0.48, dur: 0.38 },
+      { freq: 493.88, delay: 0.62, dur: 0.44 },
+      { freq: 659.25, delay: 0.78, dur: 0.75 },
+    ];
+    for (const n of sting) {
+      playTone({ freq: n.freq, type: 'triangle', duration: n.dur, gain: 0.085, delay: n.delay });
+    }
+  }
+
+  function playTickerBlip(isAlert = false) {
+    if (isAlert) {
+      playTone({ freq: 880, type: 'square', duration: 0.09, gain: 0.06, delay: 0 });
+      playTone({ freq: 660, type: 'square', duration: 0.09, gain: 0.06, delay: 0.11 });
+    } else {
+      playTone({ freq: 1046.5, type: 'sine', duration: 0.06, gain: 0.05, delay: 0 });
+    }
+  }
+
+  /* --- Step 4/5/6 Web Audio: Lockpick Brass, Pushpin Yarn, 0.5x Tape, 4-Track Mixer, Blue Sky Robins --- */
+
+  function playLockpickCue(kind) {
+    if (kind === 'bindingClick') {
+      playTone({ freq: 2150, type: 'triangle', duration: 0.035, gain: 0.12 });
+      playNoiseBurst({ duration: 0.025, gain: 0.08, centerFreq: 3400, q: 2.2 });
+    } else if (kind === 'falseSet') {
+      playTone({ freq: 340, type: 'triangle', duration: 0.09, gain: 0.13, slideTo: 240 });
+      playNoiseBurst({ duration: 0.05, gain: 0.08, centerFreq: 1200, q: 1.5 });
+    } else if (kind === 'overshoot') {
+      playTone({ freq: 620, type: 'sawtooth', duration: 0.07, gain: 0.08, slideTo: 180 });
+      playNoiseBurst({ duration: 0.06, gain: 0.06, centerFreq: 1800, q: 1.8 });
+    } else if (kind === 'unlocked') {
+      playTone({ freq: 520, type: 'triangle', duration: 0.1, gain: 0.14, slideTo: 980 });
+      playTone({ freq: 784, type: 'sine', duration: 0.22, gain: 0.12, delay: 0.08 });
+      playTone({ freq: 1046.5, type: 'sine', duration: 0.34, gain: 0.12, delay: 0.16 });
+    }
+  }
+
+  function playPushpinThunk() {
+    playTone({ freq: 190, type: 'sine', duration: 0.07, gain: 0.12, slideTo: 95 });
+    playNoiseBurst({ duration: 0.04, gain: 0.07, centerFreq: 850, q: 1.4 });
+  }
+
+  function playCassetteClunk() {
+    playNoiseBurst({ duration: 0.05, gain: 0.1, centerFreq: 1100, q: 1.6, delay: 0 });
+    playTone({ freq: 210, type: 'square', duration: 0.045, gain: 0.06, slideTo: 140, delay: 0.04 });
+  }
+
+  // Real AudioBuffer playback with playbackRate = 0.5 & preservesPitch = false (+ wow/flutter)
+  function playTapeSample(halfSpeed = false, isChord = false) {
+    if (!enabled) return;
+    const c = ensureContext();
+    if (!c) return;
+    const sr = c.sampleRate;
+    const dur = isChord ? 1.5 : 1.3;
+    const buf = c.createBuffer(1, Math.floor(sr * dur), sr);
+    const ch = buf.getChannelData(0);
+
+    if (isChord) {
+      // Warm analog C4-E4-G4 triad with tape hiss
+      for (let i = 0; i < ch.length; i++) {
+        const t = i / sr;
+        const env = Math.min(1, t * 12) * Math.max(0, 1 - t / dur);
+        const s =
+          Math.sin(2 * Math.PI * 261.63 * t) * 0.34 +
+          Math.sin(2 * Math.PI * 329.63 * t) * 0.3 +
+          Math.sin(2 * Math.PI * 392.0 * t) * 0.28 +
+          (Math.random() * 2 - 1) * 0.03;
+        ch[i] = s * env * 0.42;
+      }
+    } else {
+      // Fast-encoded voice-like formant syllables (sounds chipmunk at 1.0x, warm baritone at 0.5x!)
+      const notes = [880, 1120, 960, 1280, 820, 1040, 1180, 900];
+      for (let i = 0; i < ch.length; i++) {
+        const t = i / sr;
+        const step = Math.floor(t * 9) % notes.length;
+        const f = notes[step] * (1 + 0.008 * Math.sin(2 * Math.PI * 5.2 * t));
+        const pulse = Math.sin(2 * Math.PI * 9 * t) > -0.35 ? 1 : 0.15;
+        ch[i] = (Math.sin(2 * Math.PI * f * t) * 0.5 + Math.sin(2 * Math.PI * f * 1.5 * t) * 0.22) * pulse * 0.25;
+      }
+    }
+
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    src.playbackRate.value = halfSpeed ? 0.5 : 1.0;
+    if ('preservesPitch' in src) src.preservesPitch = false;
+
+    const filt = c.createBiquadFilter();
+    filt.type = 'bandpass';
+    filt.frequency.value = halfSpeed ? 950 : 1850;
+    filt.Q.value = 0.85;
+
+    const gain = c.createGain();
+    gain.gain.value = 0.42;
+
+    src.connect(filt);
+    filt.connect(gain);
+    gain.connect(c.destination);
+    src.start();
+  }
+
+  // 4-Track Bunk Ambient Soundscape Mixer (real live Web Audio GainNodes per stem!)
+  const mixerNodes = {};
+  let mixerThunderTimer = null;
+
+  function ensureMixerStem(stemId) {
+    if (mixerNodes[stemId]) return mixerNodes[stemId];
+    const c = ensureContext();
+    if (!c) return null;
+
+    const gain = c.createGain();
+    gain.gain.value = 0;
+    gain.connect(c.destination);
+
+    // Build synthesized continuous ambient loop per stem
+    const sr = c.sampleRate;
+    const len = sr * 3;
+    const buf = c.createBuffer(1, len, sr);
+    const data = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < len; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.997 * b0 + white * 0.029;
+      b1 = 0.985 * b1 + white * 0.032;
+      b2 = 0.95 * b2 + white * 0.048;
+      let sample = (b0 + b1 + b2) * 0.5;
+      if (stemId === 'study_tube_hum') {
+        const t = i / sr;
+        sample = Math.sin(2 * Math.PI * 60 * t) * 0.25 + (Math.random() < 0.0015 ? (Math.random() * 2 - 1) * 0.7 : 0) + sample * 0.15;
+      } else if (stemId === 'kitchen_kettle') {
+        const t = i / sr;
+        sample = Math.sin(2 * Math.PI * 1480 * t) * 0.08 + sample * 0.35;
+      } else if (stemId === 'poolroom_echo_water') {
+        const t = i / sr;
+        sample = sample * (0.45 + 0.35 * Math.sin(2 * Math.PI * 0.65 * t));
+      } else if (stemId === 'attic_sheet_thunder') {
+        const t = i / sr;
+        sample = sample * (0.4 + 0.45 * Math.sin(2 * Math.PI * 0.33 * t)) + Math.sin(2 * Math.PI * 52 * t) * 0.22;
+      }
+      data[i] = sample;
+    }
+
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+
+    const filt = c.createBiquadFilter();
+    filt.type = stemId === 'poolroom_echo_water' ? 'bandpass' : 'lowpass';
+    filt.frequency.value =
+      stemId === 'solarium_rain' ? 3200
+      : stemId === 'kitchen_kettle' ? 2100
+      : stemId === 'poolroom_echo_water' ? 780
+      : stemId === 'study_tube_hum' ? 950
+      : 320;
+    filt.Q.value = stemId === 'poolroom_echo_water' ? 1.4 : 0.7;
+
+    src.connect(filt);
+    filt.connect(gain);
+    src.start();
+
+    mixerNodes[stemId] = { src, filt, gain, level: 0 };
+    return mixerNodes[stemId];
+  }
+
+  function setMixerStemGain(stemId, value0to1) {
+    const clamped = Math.max(0, Math.min(1, Number(value0to1) || 0));
+    const node = ensureMixerStem(stemId);
+    if (!node || !ctx) return;
+    node.level = clamped;
+    const target = enabled ? clamped * 0.22 : 0;
+    node.gain.gain.setTargetAtTime(target, ctx.currentTime, 0.08);
+  }
+
+  function stopAllMixerStems() {
+    for (const id of Object.keys(mixerNodes)) {
+      if (ctx && mixerNodes[id]) {
+        mixerNodes[id].gain.gain.setTargetAtTime(0, ctx.currentTime, 0.12);
+      }
+    }
+    if (mixerThunderTimer) {
+      window.clearInterval(mixerThunderTimer);
+      mixerThunderTimer = null;
+    }
+  }
+
+  // Aggressively Cheerful Tuesday Robins (Act III Blue Sky Sabotage)
+  let robinTimer = null;
+
+  function playRobinChirp() {
+    if (!enabled) return;
+    const base = 2400 + Math.random() * 700;
+    playTone({ freq: base, type: 'sine', duration: 0.08, gain: 0.055, slideTo: base * 1.32, delay: 0 });
+    playTone({ freq: base * 1.15, type: 'sine', duration: 0.09, gain: 0.05, slideTo: base * 0.88, delay: 0.11 });
+    playTone({ freq: base * 1.25, type: 'sine', duration: 0.07, gain: 0.045, slideTo: base * 1.45, delay: 0.24 });
+  }
+
+  function setBlueSkyBirds(active) {
+    blueSkyActive = Boolean(active);
+    if (blueSkyActive) {
+      if (rainGainNode && ctx) {
+        rainGainNode.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25);
+      }
+      if (!robinTimer) {
+        playRobinChirp();
+        robinTimer = window.setInterval(() => {
+          if (enabled) playRobinChirp();
+        }, 2800);
+      }
+    } else {
+      if (robinTimer) {
+        window.clearInterval(robinTimer);
+        robinTimer = null;
+      }
+      setRoomAmbience(currentRoomId);
+    }
+  }
+
+  // Wake Web Audio cleanly on the very first click or keypress after a page refresh
+  function unlockOnFirstGesture() {
+    if (enabled) {
+      ensureContext();
+      setRoomAmbience(currentRoomId);
+    }
+  }
+  window.addEventListener('pointerdown', unlockOnFirstGesture, { once: true, passive: true });
+  window.addEventListener('keydown', unlockOnFirstGesture, { once: true, passive: true });
+
   function startPodMusicTimer() {
     stopPodMusicTimer();
     const pattern = [196.0, 246.94, 293.66, 392.0, 293.66, 246.94, 220.0, 293.66];
@@ -566,6 +801,16 @@
     playSubBassBoom,
     playPlantGrow,
     playPhoneRing,
+    playPolaroidSnap,
+    playTickerBlip,
+    playLockpickCue,
+    playPushpinThunk,
+    playCassetteClunk,
+    playTapeSample,
+    setMixerStemGain,
+    stopAllMixerStems,
+    playRobinChirp,
+    setBlueSkyBirds,
     togglePodMusic,
     stopPodMusic,
     isPodMusicPlaying,

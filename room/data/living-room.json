@@ -54,7 +54,7 @@
           "action": "open_transformer"
         },
         "pickup": "Wired directly into the train table and the auxiliary wall bus.",
-        "talk": "Give me 7.5 volts of pure analog glory."
+        "talk": "Give me the exact right voltage of pure analog glory."
       }
     },
     {
@@ -161,9 +161,16 @@
       "name": "newspaper-covered sofa",
       "points": "455,305 820,305 820,460 455,460",
       "verbs": {
-        "look": "A sagging couch buried in yellowed newspapers and unread manuals. If I sit down I may never resurface.",
+        "look": {
+          "default": "A sagging couch buried in yellowed newspapers, unread manuals, and a folded Handmade Patchwork Quilt draped over the back cushion.",
+          "ifFlag:hasQuilt": "A sagging couch buried in yellowed newspapers and unread manuals. Already grabbed the cozy patchwork quilt."
+        },
         "use": "Sitting on this couch feels like filing a missing-persons report on myself.",
-        "pickup": "I'm not moving a haunted sofa.",
+        "pickup": {
+          "default": "Grabbed the Handmade Patchwork Quilt off the sofa back! That damp Porthole Bunk mattress is about to get a massive upgrade.",
+          "action": "pickup_quilt",
+          "ifFlag:hasQuilt": "I'm not moving the whole haunted sofa—already got the quilt."
+        },
         "talk": "Don't tempt me."
       }
     }
